@@ -16582,6 +16582,333 @@
       "unilateral": true,
       "plane": "transverse",
       "hip_focus": true
+    },
+    {
+      "id": "coach-90-90-hip-switch-to-tall-kneel",
+      "name": "90/90 Hip Switch to Tall Kneel",
+      "video_url": "https://www.facebook.com/reel/2122378578634832",
+      "sources": [
+        "coach"
+      ],
+      "aliases": [],
+      "fallback_search": "https://www.youtube.com/results?search_query=90/90+Hip+Switch+to+Tall+Kneel+form",
+      "video_own": true,
+      "cues": [
+        "Sit in 90/90. Switch the knees to the other side under control, hands off the floor if you can.",
+        "From the 90/90, squeeze the glutes and drive the hips up into a tall kneel, then lower back down with control.",
+        "Hip rotation you own, not just reach. A coached set: the tall-kneel drive is from about 2:00. 5-6 each side."
+      ],
+      "credit": "JAH Wellness",
+      "primary_muscle": "glutes",
+      "muscles": [
+        "glutes",
+        "hip_flexors",
+        "adductors",
+        "abductors"
+      ],
+      "pattern": "mobility",
+      "role": "warmup",
+      "equipment": [
+        "bodyweight"
+      ],
+      "level": 2,
+      "unilateral": true,
+      "plane": "transverse",
+      "hip_focus": true
+    },
+    {
+      "id": "coach-double-banded-lateral-staggered-stance-walks",
+      "name": "Double-Banded Lateral Staggered-Stance Walks",
+      "video_url": "https://www.facebook.com/reel/1028555249972362",
+      "sources": [
+        "coach"
+      ],
+      "aliases": [],
+      "fallback_search": "https://www.youtube.com/results?search_query=Double-Banded+Lateral+Staggered-Stance+Walks+form",
+      "video_own": true,
+      "cues": [
+        "One mini band above the knees, one around the ankles. Athletic stance with one foot slightly ahead.",
+        "Step sideways, keeping tension in both bands and the knees over the toes. Do the way back with the other foot ahead.",
+        "Harder than a monster walk: the ankle band makes each leg hold its line. 2 × 8-10 steps each way."
+      ],
+      "credit": "JAH Wellness",
+      "primary_muscle": "abductors",
+      "muscles": [
+        "abductors",
+        "glutes",
+        "quads"
+      ],
+      "pattern": "isolation_lower",
+      "role": "accessory",
+      "equipment": [
+        "mini_band"
+      ],
+      "level": 2,
+      "unilateral": false,
+      "plane": "frontal",
+      "hip_focus": true
+    },
+    {
+      "id": "coach-double-banded-staggered-walks-lateral-forward-back",
+      "name": "Double-Banded Staggered Walks (Lateral + Forward/Back)",
+      "video_url": "https://www.facebook.com/reel/2175239213050359",
+      "sources": [
+        "coach"
+      ],
+      "aliases": [],
+      "fallback_search": "https://www.youtube.com/results?search_query=Double-Banded+Staggered+Walks+(Lateral+++Forward/Back)+form",
+      "video_own": true,
+      "cues": [
+        "Bands above the knees and around the ankles, staggered athletic stance.",
+        "Walk sideways, then forward and back on diagonals, never letting the bands go slack or the knees cave.",
+        "Each leg stabilises on its own in two planes. 2 × 20-30 s."
+      ],
+      "credit": "JAH Wellness",
+      "primary_muscle": "abductors",
+      "muscles": [
+        "abductors",
+        "glutes",
+        "quads"
+      ],
+      "pattern": "isolation_lower",
+      "role": "accessory",
+      "equipment": [
+        "mini_band"
+      ],
+      "level": 2,
+      "unilateral": false,
+      "plane": "frontal",
+      "hip_focus": true
+    },
+    {
+      "id": "coach-single-leg-banded-get-up",
+      "name": "Single-Leg Banded Get Up",
+      "video_url": "https://www.facebook.com/reel/2194197284544129",
+      "sources": [
+        "coach"
+      ],
+      "aliases": [],
+      "fallback_search": "https://www.youtube.com/results?search_query=Single-Leg+Banded+Get+Up+form",
+      "video_own": true,
+      "cues": [
+        "Sit on a box with one foot planted and the other hovering. Hold a band anchored in front at chest height, arms in a wide Y.",
+        "Stand up on the planted leg, then lower slowly back to the box on the same leg. The free foot stays off the floor.",
+        "Pelvis level, knee over the middle toes, band tight the whole time. 5-6 each side."
+      ],
+      "credit": "JAH Wellness",
+      "primary_muscle": "quads",
+      "muscles": [
+        "quads",
+        "glutes",
+        "abductors",
+        "upper_back"
+      ],
+      "pattern": "lunge_single_leg",
+      "role": "secondary",
+      "equipment": [
+        "box",
+        "band"
+      ],
+      "level": 3,
+      "unilateral": true,
+      "plane": "sagittal",
+      "hip_focus": true
+    },
+    {
+      "id": "coach-loaded-half-kneeling-get-up",
+      "name": "Loaded Half-Kneeling Get-Up",
+      "video_url": "https://www.facebook.com/reel/1540896291391302",
+      "sources": [
+        "coach"
+      ],
+      "aliases": [],
+      "fallback_search": "https://www.youtube.com/results?search_query=Loaded+Half-Kneeling+Get-Up+form",
+      "video_own": true,
+      "cues": [
+        "Stand tall holding a dumbbell straight out in front (a pad under the back knee).",
+        "Lower under control onto the back knee into half-kneeling, then drive through the front foot back to standing.",
+        "The weight out front is the counterbalance. Front knee tracks the toes. 6-8 each side."
+      ],
+      "credit": "JAH Wellness",
+      "primary_muscle": "quads",
+      "muscles": [
+        "quads",
+        "glutes",
+        "abs"
+      ],
+      "pattern": "lunge_single_leg",
+      "role": "secondary",
+      "equipment": [
+        "dumbbell"
+      ],
+      "level": 3,
+      "unilateral": true,
+      "plane": "sagittal",
+      "hip_focus": true
+    },
+    {
+      "id": "coach-single-leg-hurdle-flow",
+      "name": "Single-Leg Hurdle Flow",
+      "video_url": "https://www.facebook.com/reel/2323757061697186",
+      "sources": [
+        "coach"
+      ],
+      "aliases": [],
+      "fallback_search": "https://www.youtube.com/results?search_query=Single-Leg+Hurdle+Flow+form",
+      "video_own": true,
+      "cues": [
+        "Stand on one leg beside a low hurdle (a box or cones with a stick work).",
+        "Lift the other knee up, out and over the hurdle, then back, standing tall the whole time.",
+        "Standing knee stays out, pelvis level. Hold a wall to start. 6 each way, each side."
+      ],
+      "credit": "JAH Wellness",
+      "primary_muscle": "hip_flexors",
+      "muscles": [
+        "hip_flexors",
+        "glutes",
+        "abductors",
+        "adductors"
+      ],
+      "pattern": "balance",
+      "role": "warmup",
+      "equipment": [
+        "bodyweight"
+      ],
+      "level": 2,
+      "unilateral": true,
+      "plane": "transverse",
+      "hip_focus": true
+    },
+    {
+      "id": "coach-banded-four-corner-skips",
+      "name": "Banded Four-Corner Skips",
+      "video_url": "https://www.facebook.com/reel/1561246688871024",
+      "sources": [
+        "coach"
+      ],
+      "aliases": [],
+      "fallback_search": "https://www.youtube.com/results?search_query=Banded+Four-Corner+Skips+form",
+      "video_own": true,
+      "cues": [
+        "A mini band around the legs. Set four cones in a square.",
+        "Skip or hop to each corner (forward, side, back, diagonal) and stick each landing before the next.",
+        "Multi-direction footwork against the band. 3-4 rounds each way."
+      ],
+      "credit": "JAH Wellness",
+      "primary_muscle": "calves",
+      "muscles": [
+        "calves",
+        "glutes",
+        "abductors",
+        "quads"
+      ],
+      "pattern": "plyo_bound_hop",
+      "role": "power",
+      "equipment": [
+        "mini_band"
+      ],
+      "level": 2,
+      "unilateral": false,
+      "plane": "frontal",
+      "hip_focus": false
+    },
+    {
+      "id": "coach-banded-plank-reaches",
+      "name": "Banded Plank Reaches",
+      "video_url": "https://www.facebook.com/reel/1771582370591627",
+      "sources": [
+        "coach"
+      ],
+      "aliases": [],
+      "fallback_search": "https://www.youtube.com/results?search_query=Banded+Plank+Reaches+form",
+      "video_own": true,
+      "cues": [
+        "High plank with a mini band around the wrists, feet a bit wider than the hips.",
+        "Reach one hand forward or out against the band and tap, then back. Hips stay square and still.",
+        "Anti-rotation core. Drop to the knees to regress. 6-8 each side."
+      ],
+      "credit": "JAH Wellness",
+      "primary_muscle": "abs",
+      "muscles": [
+        "abs",
+        "obliques",
+        "front_delts"
+      ],
+      "pattern": "anti_rotation",
+      "role": "core",
+      "equipment": [
+        "mini_band"
+      ],
+      "level": 2,
+      "unilateral": false,
+      "plane": "transverse",
+      "hip_focus": false
+    },
+    {
+      "id": "coach-pendulum-lunge",
+      "name": "Pendulum Lunge",
+      "video_url": "https://www.facebook.com/reel/1608094164255879",
+      "sources": [
+        "coach"
+      ],
+      "aliases": [],
+      "fallback_search": "https://www.youtube.com/results?search_query=Pendulum+Lunge+form",
+      "video_own": true,
+      "cues": [
+        "Stand on one leg. Step forward into a lunge, drive back to the middle without putting the foot down.",
+        "Go straight into a reverse lunge with the same leg, then forward again. The standing leg does the work.",
+        "Hold dumbbells to progress. 6-8 each side."
+      ],
+      "credit": "JAH Wellness",
+      "primary_muscle": "quads",
+      "muscles": [
+        "quads",
+        "glutes",
+        "hamstrings"
+      ],
+      "pattern": "lunge_single_leg",
+      "role": "secondary",
+      "equipment": [
+        "bodyweight"
+      ],
+      "level": 3,
+      "unilateral": true,
+      "plane": "sagittal",
+      "hip_focus": true
+    },
+    {
+      "id": "coach-split-stance-kettlebell-halo",
+      "name": "Split-Stance Kettlebell Halo",
+      "video_url": "https://www.facebook.com/reel/2279080799494350",
+      "sources": [
+        "coach"
+      ],
+      "aliases": [],
+      "fallback_search": "https://www.youtube.com/results?search_query=Split-Stance+Kettlebell+Halo+form",
+      "video_own": true,
+      "cues": [
+        "Hold a lunge (split squat bottom or a half-way hold) with a kettlebell at the chest, horns down.",
+        "Slowly circle the bell around your head while the lunge stays still. Torso tall, ribs down.",
+        "Then the other way. 5 each direction, each leg forward."
+      ],
+      "credit": "JAH Wellness",
+      "primary_muscle": "abs",
+      "muscles": [
+        "abs",
+        "obliques",
+        "side_delts",
+        "quads",
+        "glutes"
+      ],
+      "pattern": "anti_rotation",
+      "role": "core",
+      "equipment": [
+        "kettlebell"
+      ],
+      "level": 2,
+      "unilateral": true,
+      "plane": "transverse",
+      "hip_focus": false
     }
   ],
   "programs": {
@@ -53465,6 +53792,9 @@
                     "notes": "Short split stance, hand on a counter if you want it. Shift your weight forward onto the front foot over 2 s."
                   },
                   {
+                    "alternates": [
+                      "Single-Leg Hurdle Flow"
+                    ],
                     "name": "Single-Leg Balance on BOSU / Pad + Weight Pass-Arounds",
                     "round_group": null,
                     "is_alternate": false,
@@ -53496,7 +53826,8 @@
                     "alternates": [
                       "Two-Bench Clamshell Dips",
                       "Mini Band Monster Walk",
-                      "Standing Fire Hydrant"
+                      "Standing Fire Hydrant",
+                      "Double-Banded Lateral Staggered-Stance Walks"
                     ],
                     "name": "Banded Side Plank Clamshell",
                     "round_group": null,
@@ -53660,6 +53991,9 @@
                     "notes": "Short split stance, hand on a counter if you want it. Shift your weight forward onto the front foot over 2 s."
                   },
                   {
+                    "alternates": [
+                      "Single-Leg Hurdle Flow"
+                    ],
                     "name": "Single-Leg Balance on BOSU / Pad + Weight Pass-Arounds",
                     "round_group": null,
                     "is_alternate": false,
@@ -53721,7 +54055,8 @@
                   },
                   {
                     "alternates": [
-                      "Prone Banded Hip IR"
+                      "Prone Banded Hip IR",
+                      "90/90 Hip Switch to Tall Kneel"
                     ],
                     "name": "Side-Lying Hip IR Lift with Roller",
                     "round_group": null,
@@ -53748,7 +54083,8 @@
                   },
                   {
                     "alternates": [
-                      "Side Step-Ups"
+                      "Side Step-Ups",
+                      "Single-Leg Banded Get Up"
                     ],
                     "name": "Elevated Sit-to-Stand",
                     "round_group": null,
@@ -53894,6 +54230,9 @@
                     "notes": "Short split stance, hand on a counter if you want it. Shift your weight forward onto the front foot over 2 s."
                   },
                   {
+                    "alternates": [
+                      "Single-Leg Hurdle Flow"
+                    ],
                     "name": "Single-Leg Balance on BOSU / Pad + Weight Pass-Arounds",
                     "round_group": null,
                     "is_alternate": false,
@@ -53925,7 +54264,8 @@
                     "alternates": [
                       "Two-Bench Clamshell Dips",
                       "Mini Band Monster Walk",
-                      "Standing Fire Hydrant"
+                      "Standing Fire Hydrant",
+                      "Double-Banded Lateral Staggered-Stance Walks"
                     ],
                     "name": "Banded Side Plank Clamshell",
                     "round_group": null,
@@ -54094,6 +54434,9 @@
                     "notes": "Short split stance, hand on a counter if you want it. Shift your weight forward onto the front foot over 2 s."
                   },
                   {
+                    "alternates": [
+                      "Single-Leg Hurdle Flow"
+                    ],
                     "name": "Single-Leg Balance on BOSU / Pad + Weight Pass-Arounds",
                     "round_group": null,
                     "is_alternate": false,
@@ -54155,7 +54498,8 @@
                   },
                   {
                     "alternates": [
-                      "Prone Banded Hip IR"
+                      "Prone Banded Hip IR",
+                      "90/90 Hip Switch to Tall Kneel"
                     ],
                     "name": "Side-Lying Hip IR Lift with Roller",
                     "round_group": null,
@@ -54182,7 +54526,8 @@
                   },
                   {
                     "alternates": [
-                      "Side Step-Ups"
+                      "Side Step-Ups",
+                      "Single-Leg Banded Get Up"
                     ],
                     "name": "Elevated Sit-to-Stand",
                     "round_group": null,
@@ -54328,6 +54673,9 @@
                     "notes": "Short split stance, hand on a counter if you want it. Shift your weight forward onto the front foot over 2 s."
                   },
                   {
+                    "alternates": [
+                      "Single-Leg Hurdle Flow"
+                    ],
                     "name": "Single-Leg Balance on BOSU / Pad + Weight Pass-Arounds",
                     "round_group": null,
                     "is_alternate": false,
@@ -54359,7 +54707,8 @@
                     "alternates": [
                       "Two-Bench Clamshell Dips",
                       "Mini Band Monster Walk",
-                      "Standing Fire Hydrant"
+                      "Standing Fire Hydrant",
+                      "Double-Banded Lateral Staggered-Stance Walks"
                     ],
                     "name": "Banded Side Plank Clamshell",
                     "round_group": null,
@@ -54523,6 +54872,9 @@
                     "notes": "Short split stance, hand on a counter if you want it. Shift your weight forward onto the front foot over 2 s."
                   },
                   {
+                    "alternates": [
+                      "Single-Leg Hurdle Flow"
+                    ],
                     "name": "Single-Leg Balance on BOSU / Pad + Weight Pass-Arounds",
                     "round_group": null,
                     "is_alternate": false,
@@ -54584,7 +54936,8 @@
                   },
                   {
                     "alternates": [
-                      "Prone Banded Hip IR"
+                      "Prone Banded Hip IR",
+                      "90/90 Hip Switch to Tall Kneel"
                     ],
                     "name": "Side-Lying Hip IR Lift with Roller",
                     "round_group": null,
@@ -54611,7 +54964,8 @@
                   },
                   {
                     "alternates": [
-                      "Side Step-Ups"
+                      "Side Step-Ups",
+                      "Single-Leg Banded Get Up"
                     ],
                     "name": "Elevated Sit-to-Stand",
                     "round_group": null,
@@ -54762,6 +55116,9 @@
                     "notes": "Step forward, land on the whole foot and stand on that leg for 2–3 s, the back foot just off the floor."
                   },
                   {
+                    "alternates": [
+                      "Single-Leg Hurdle Flow"
+                    ],
                     "name": "Single-Leg Pad Balance + Clock Reaches",
                     "round_group": null,
                     "is_alternate": false,
@@ -54793,7 +55150,8 @@
                     "alternates": [
                       "Two-Bench Clamshell Dips",
                       "Mini Band Monster Walk",
-                      "Standing Fire Hydrant"
+                      "Standing Fire Hydrant",
+                      "Double-Banded Lateral Staggered-Stance Walks"
                     ],
                     "name": "Side Plank with Top-Leg Raise",
                     "round_group": null,
@@ -54957,6 +55315,9 @@
                     "notes": "Step forward, land on the whole foot and stand on that leg for 2–3 s, the back foot just off the floor."
                   },
                   {
+                    "alternates": [
+                      "Single-Leg Hurdle Flow"
+                    ],
                     "name": "Single-Leg Pad Balance + Clock Reaches",
                     "round_group": null,
                     "is_alternate": false,
@@ -55018,7 +55379,8 @@
                   },
                   {
                     "alternates": [
-                      "Prone Banded Hip IR"
+                      "Prone Banded Hip IR",
+                      "90/90 Hip Switch to Tall Kneel"
                     ],
                     "name": "Hip Flexor + IR Combo",
                     "round_group": null,
@@ -55045,7 +55407,8 @@
                   },
                   {
                     "alternates": [
-                      "Side Step-Ups"
+                      "Side Step-Ups",
+                      "Single-Leg Banded Get Up"
                     ],
                     "name": "Box Squat",
                     "round_group": null,
@@ -55191,6 +55554,9 @@
                     "notes": "Step forward, land on the whole foot and stand on that leg for 2–3 s, the back foot just off the floor."
                   },
                   {
+                    "alternates": [
+                      "Single-Leg Hurdle Flow"
+                    ],
                     "name": "Single-Leg Pad Balance + Clock Reaches",
                     "round_group": null,
                     "is_alternate": false,
@@ -55222,7 +55588,8 @@
                     "alternates": [
                       "Two-Bench Clamshell Dips",
                       "Mini Band Monster Walk",
-                      "Standing Fire Hydrant"
+                      "Standing Fire Hydrant",
+                      "Double-Banded Lateral Staggered-Stance Walks"
                     ],
                     "name": "Side Plank with Top-Leg Raise",
                     "round_group": null,
@@ -55391,6 +55758,9 @@
                     "notes": "Step forward, land on the whole foot and stand on that leg for 2–3 s, the back foot just off the floor."
                   },
                   {
+                    "alternates": [
+                      "Single-Leg Hurdle Flow"
+                    ],
                     "name": "Single-Leg Pad Balance + Clock Reaches",
                     "round_group": null,
                     "is_alternate": false,
@@ -55452,7 +55822,8 @@
                   },
                   {
                     "alternates": [
-                      "Prone Banded Hip IR"
+                      "Prone Banded Hip IR",
+                      "90/90 Hip Switch to Tall Kneel"
                     ],
                     "name": "Hip Flexor + IR Combo",
                     "round_group": null,
@@ -55479,7 +55850,8 @@
                   },
                   {
                     "alternates": [
-                      "Side Step-Ups"
+                      "Side Step-Ups",
+                      "Single-Leg Banded Get Up"
                     ],
                     "name": "Box Squat",
                     "round_group": null,
@@ -55625,6 +55997,9 @@
                     "notes": "Step forward, land on the whole foot and stand on that leg for 2–3 s, the back foot just off the floor."
                   },
                   {
+                    "alternates": [
+                      "Single-Leg Hurdle Flow"
+                    ],
                     "name": "Single-Leg Pad Balance + Clock Reaches",
                     "round_group": null,
                     "is_alternate": false,
@@ -55656,7 +56031,8 @@
                     "alternates": [
                       "Two-Bench Clamshell Dips",
                       "Mini Band Monster Walk",
-                      "Standing Fire Hydrant"
+                      "Standing Fire Hydrant",
+                      "Double-Banded Lateral Staggered-Stance Walks"
                     ],
                     "name": "Side Plank with Top-Leg Raise",
                     "round_group": null,
@@ -55820,6 +56196,9 @@
                     "notes": "Step forward, land on the whole foot and stand on that leg for 2–3 s, the back foot just off the floor."
                   },
                   {
+                    "alternates": [
+                      "Single-Leg Hurdle Flow"
+                    ],
                     "name": "Single-Leg Pad Balance + Clock Reaches",
                     "round_group": null,
                     "is_alternate": false,
@@ -55881,7 +56260,8 @@
                   },
                   {
                     "alternates": [
-                      "Prone Banded Hip IR"
+                      "Prone Banded Hip IR",
+                      "90/90 Hip Switch to Tall Kneel"
                     ],
                     "name": "Hip Flexor + IR Combo",
                     "round_group": null,
@@ -55908,7 +56288,8 @@
                   },
                   {
                     "alternates": [
-                      "Side Step-Ups"
+                      "Side Step-Ups",
+                      "Single-Leg Banded Get Up"
                     ],
                     "name": "Box Squat",
                     "round_group": null,
@@ -56059,6 +56440,9 @@
                     "notes": "Big step sideways, stick on the landing leg for 2–3 s."
                   },
                   {
+                    "alternates": [
+                      "Single-Leg Hurdle Flow"
+                    ],
                     "name": "Single-Leg Pad Balance + Ball Catches",
                     "round_group": null,
                     "is_alternate": false,
@@ -56090,7 +56474,8 @@
                     "alternates": [
                       "Two-Bench Clamshell Dips",
                       "Mini Band Monster Walk",
-                      "Standing Fire Hydrant"
+                      "Standing Fire Hydrant",
+                      "Double-Banded Lateral Staggered-Stance Walks"
                     ],
                     "name": "Side Plank with Top-Leg Raise",
                     "round_group": null,
@@ -56254,6 +56639,9 @@
                     "notes": "Big step sideways, stick on the landing leg for 2–3 s."
                   },
                   {
+                    "alternates": [
+                      "Single-Leg Hurdle Flow"
+                    ],
                     "name": "Single-Leg Pad Balance + Ball Catches",
                     "round_group": null,
                     "is_alternate": false,
@@ -56315,7 +56703,8 @@
                   },
                   {
                     "alternates": [
-                      "Prone Banded Hip IR"
+                      "Prone Banded Hip IR",
+                      "90/90 Hip Switch to Tall Kneel"
                     ],
                     "name": "Biased IR Split Squat",
                     "round_group": null,
@@ -56342,7 +56731,8 @@
                   },
                   {
                     "alternates": [
-                      "Side Step-Ups"
+                      "Side Step-Ups",
+                      "Single-Leg Banded Get Up"
                     ],
                     "name": "Staggered-Stance Squat",
                     "round_group": null,
@@ -56488,6 +56878,9 @@
                     "notes": "Big step sideways, stick on the landing leg for 2–3 s."
                   },
                   {
+                    "alternates": [
+                      "Single-Leg Hurdle Flow"
+                    ],
                     "name": "Single-Leg Pad Balance + Ball Catches",
                     "round_group": null,
                     "is_alternate": false,
@@ -56519,7 +56912,8 @@
                     "alternates": [
                       "Two-Bench Clamshell Dips",
                       "Mini Band Monster Walk",
-                      "Standing Fire Hydrant"
+                      "Standing Fire Hydrant",
+                      "Double-Banded Lateral Staggered-Stance Walks"
                     ],
                     "name": "Side Plank with Top-Leg Raise",
                     "round_group": null,
@@ -56688,6 +57082,9 @@
                     "notes": "Big step sideways, stick on the landing leg for 2–3 s."
                   },
                   {
+                    "alternates": [
+                      "Single-Leg Hurdle Flow"
+                    ],
                     "name": "Single-Leg Pad Balance + Ball Catches",
                     "round_group": null,
                     "is_alternate": false,
@@ -56749,7 +57146,8 @@
                   },
                   {
                     "alternates": [
-                      "Prone Banded Hip IR"
+                      "Prone Banded Hip IR",
+                      "90/90 Hip Switch to Tall Kneel"
                     ],
                     "name": "Biased IR Split Squat",
                     "round_group": null,
@@ -56776,7 +57174,8 @@
                   },
                   {
                     "alternates": [
-                      "Side Step-Ups"
+                      "Side Step-Ups",
+                      "Single-Leg Banded Get Up"
                     ],
                     "name": "Staggered-Stance Squat",
                     "round_group": null,
@@ -56922,6 +57321,9 @@
                     "notes": "Big step sideways, stick on the landing leg for 2–3 s."
                   },
                   {
+                    "alternates": [
+                      "Single-Leg Hurdle Flow"
+                    ],
                     "name": "Single-Leg Pad Balance + Ball Catches",
                     "round_group": null,
                     "is_alternate": false,
@@ -56953,7 +57355,8 @@
                     "alternates": [
                       "Two-Bench Clamshell Dips",
                       "Mini Band Monster Walk",
-                      "Standing Fire Hydrant"
+                      "Standing Fire Hydrant",
+                      "Double-Banded Lateral Staggered-Stance Walks"
                     ],
                     "name": "Side Plank with Top-Leg Raise",
                     "round_group": null,
@@ -57117,6 +57520,9 @@
                     "notes": "Big step sideways, stick on the landing leg for 2–3 s."
                   },
                   {
+                    "alternates": [
+                      "Single-Leg Hurdle Flow"
+                    ],
                     "name": "Single-Leg Pad Balance + Ball Catches",
                     "round_group": null,
                     "is_alternate": false,
@@ -57178,7 +57584,8 @@
                   },
                   {
                     "alternates": [
-                      "Prone Banded Hip IR"
+                      "Prone Banded Hip IR",
+                      "90/90 Hip Switch to Tall Kneel"
                     ],
                     "name": "Biased IR Split Squat",
                     "round_group": null,
@@ -57205,7 +57612,8 @@
                   },
                   {
                     "alternates": [
-                      "Side Step-Ups"
+                      "Side Step-Ups",
+                      "Single-Leg Banded Get Up"
                     ],
                     "name": "Staggered-Stance Squat",
                     "round_group": null,
@@ -57482,6 +57890,8 @@
                       "Deficit Reverse Lunge",
                       "Front Foot Elevated Reverse Lunge",
                       "Walking Lunges (quad focus)",
+                      "Pendulum Lunge",
+                      "Loaded Half-Kneeling Get-Up",
                       "Back Leg Lunge (Peterson Lunge)"
                     ]
                   },
@@ -57534,7 +57944,9 @@
                       "Suitcase Carry",
                       "Kneeling Dumbbell Diagonal Chop",
                       "Half Kneeling Lateral Bend",
-                      "Core Rotation Pallof Press"
+                      "Core Rotation Pallof Press",
+                      "Banded Plank Reaches",
+                      "Split-Stance Kettlebell Halo"
                     ]
                   },
                   {
@@ -57629,7 +58041,8 @@
                     "notes": "Each side. For today's glutes (Standing Wall Hip-Abduction Isometric, Split-Stance Weight Shift).",
                     "alternates": [
                       "Brettzel Stretch",
-                      "90/90 Hip Opener"
+                      "90/90 Hip Opener",
+                      "90/90 Hip Switch to Tall Kneel"
                     ]
                   },
                   {
@@ -57711,6 +58124,8 @@
                       "Weighted Side Step-Ups",
                       "High Box Step Up",
                       "Lateral Step-Down",
+                      "Single-Leg Banded Get Up",
+                      "Loaded Half-Kneeling Get-Up",
                       "Knee Step Overs"
                     ]
                   },
@@ -57853,7 +58268,8 @@
                     "alternates": [
                       "Prone Banded Hip IR",
                       "Seated Banded Hip IR",
-                      "Biased IR Split Squat"
+                      "Biased IR Split Squat",
+                      "90/90 Hip Switch to Tall Kneel"
                     ]
                   },
                   {
@@ -57870,6 +58286,7 @@
                     "alternates": [
                       "Bird Dog with Ankle Weight or Band",
                       "RKC Plank",
+                      "Banded Plank Reaches",
                       "Bear Crawl (Movement)"
                     ]
                   },
@@ -57967,7 +58384,8 @@
                     "notes": "Each side. For today's glutes (Single-Leg Hip Thrust, Side-Lying Hip IR Lift with Roller).",
                     "alternates": [
                       "Brettzel Stretch",
-                      "90/90 Hip Opener"
+                      "90/90 Hip Opener",
+                      "90/90 Hip Switch to Tall Kneel"
                     ]
                   },
                   {
@@ -58057,7 +58475,8 @@
                     "alternates": [
                       "Lateral Hops",
                       "Double Lateral Extensive Hops",
-                      "Mutli-direction Bounds"
+                      "Mutli-direction Bounds",
+                      "Banded Four-Corner Skips"
                     ]
                   },
                   {
@@ -58146,7 +58565,8 @@
                     "notes": "On the BOSU. Go straight into the next exercise; rest after the last one in the superset.",
                     "alternates": [
                       "Single-Leg Pad Balance + Ball Catches",
-                      "Weighted Hip Airplane"
+                      "Weighted Hip Airplane",
+                      "Single-Leg Hurdle Flow"
                     ]
                   },
                   {
@@ -58293,7 +58713,8 @@
                     "notes": "Each side. For today's glutes (Kettlebell Swing, Dumbbell Lateral Lunge).",
                     "alternates": [
                       "Brettzel Stretch",
-                      "90/90 Hip Opener"
+                      "90/90 Hip Opener",
+                      "90/90 Hip Switch to Tall Kneel"
                     ]
                   },
                   {
@@ -58383,7 +58804,9 @@
                     "rest": "0s",
                     "notes": null,
                     "alternates": [
-                      "Resistance Band Side Steps"
+                      "Resistance Band Side Steps",
+                      "Double-Banded Lateral Staggered-Stance Walks",
+                      "Double-Banded Staggered Walks (Lateral + Forward/Back)"
                     ]
                   },
                   {
@@ -58480,7 +58903,8 @@
                     "notes": "Each side. For today's glutes (Banded Glute Bridge, Mini Band Monster Walk); hip flexors (Kettlebell Loaded Hip Flexor Lift).",
                     "alternates": [
                       "Brettzel Stretch",
-                      "90/90 Hip Opener"
+                      "90/90 Hip Opener",
+                      "90/90 Hip Switch to Tall Kneel"
                     ]
                   },
                   {
@@ -58663,6 +59087,8 @@
                       "Deficit Reverse Lunge",
                       "Front Foot Elevated Reverse Lunge",
                       "Walking Lunges (quad focus)",
+                      "Pendulum Lunge",
+                      "Loaded Half-Kneeling Get-Up",
                       "Back Leg Lunge (Peterson Lunge)"
                     ]
                   },
@@ -58715,7 +59141,9 @@
                       "Suitcase Carry",
                       "Kneeling Dumbbell Diagonal Chop",
                       "Half Kneeling Lateral Bend",
-                      "Core Rotation Pallof Press"
+                      "Core Rotation Pallof Press",
+                      "Banded Plank Reaches",
+                      "Split-Stance Kettlebell Halo"
                     ]
                   },
                   {
@@ -58810,7 +59238,8 @@
                     "notes": "Each side. For today's glutes (Standing Wall Hip-Abduction Isometric, Split-Stance Weight Shift).",
                     "alternates": [
                       "Brettzel Stretch",
-                      "90/90 Hip Opener"
+                      "90/90 Hip Opener",
+                      "90/90 Hip Switch to Tall Kneel"
                     ]
                   },
                   {
@@ -58892,6 +59321,8 @@
                       "Weighted Side Step-Ups",
                       "High Box Step Up",
                       "Lateral Step-Down",
+                      "Single-Leg Banded Get Up",
+                      "Loaded Half-Kneeling Get-Up",
                       "Knee Step Overs"
                     ]
                   },
@@ -59034,7 +59465,8 @@
                     "alternates": [
                       "Prone Banded Hip IR",
                       "Seated Banded Hip IR",
-                      "Biased IR Split Squat"
+                      "Biased IR Split Squat",
+                      "90/90 Hip Switch to Tall Kneel"
                     ]
                   },
                   {
@@ -59051,6 +59483,7 @@
                     "alternates": [
                       "Bird Dog with Ankle Weight or Band",
                       "RKC Plank",
+                      "Banded Plank Reaches",
                       "Bear Crawl (Movement)"
                     ]
                   },
@@ -59148,7 +59581,8 @@
                     "notes": "Each side. For today's glutes (Single-Leg Hip Thrust, Side-Lying Hip IR Lift with Roller).",
                     "alternates": [
                       "Brettzel Stretch",
-                      "90/90 Hip Opener"
+                      "90/90 Hip Opener",
+                      "90/90 Hip Switch to Tall Kneel"
                     ]
                   },
                   {
@@ -59238,7 +59672,8 @@
                     "alternates": [
                       "Lateral Hops",
                       "Double Lateral Extensive Hops",
-                      "Mutli-direction Bounds"
+                      "Mutli-direction Bounds",
+                      "Banded Four-Corner Skips"
                     ]
                   },
                   {
@@ -59327,7 +59762,8 @@
                     "notes": "On the BOSU. Go straight into the next exercise; rest after the last one in the superset.",
                     "alternates": [
                       "Single-Leg Pad Balance + Ball Catches",
-                      "Weighted Hip Airplane"
+                      "Weighted Hip Airplane",
+                      "Single-Leg Hurdle Flow"
                     ]
                   },
                   {
@@ -59474,7 +59910,8 @@
                     "notes": "Each side. For today's glutes (Kettlebell Swing, Dumbbell Lateral Lunge).",
                     "alternates": [
                       "Brettzel Stretch",
-                      "90/90 Hip Opener"
+                      "90/90 Hip Opener",
+                      "90/90 Hip Switch to Tall Kneel"
                     ]
                   },
                   {
@@ -59564,7 +60001,9 @@
                     "rest": "0s",
                     "notes": null,
                     "alternates": [
-                      "Resistance Band Side Steps"
+                      "Resistance Band Side Steps",
+                      "Double-Banded Lateral Staggered-Stance Walks",
+                      "Double-Banded Staggered Walks (Lateral + Forward/Back)"
                     ]
                   },
                   {
@@ -59661,7 +60100,8 @@
                     "notes": "Each side. For today's glutes (Banded Glute Bridge, Mini Band Monster Walk); hip flexors (Kettlebell Loaded Hip Flexor Lift).",
                     "alternates": [
                       "Brettzel Stretch",
-                      "90/90 Hip Opener"
+                      "90/90 Hip Opener",
+                      "90/90 Hip Switch to Tall Kneel"
                     ]
                   },
                   {
@@ -59851,6 +60291,8 @@
                       "Deficit Reverse Lunge",
                       "Front Foot Elevated Reverse Lunge",
                       "Walking Lunges (quad focus)",
+                      "Pendulum Lunge",
+                      "Loaded Half-Kneeling Get-Up",
                       "Back Leg Lunge (Peterson Lunge)"
                     ]
                   },
@@ -59997,7 +60439,8 @@
                     "notes": "Each side. For today's glutes (Standing Wall Hip-Abduction Isometric, Step and Stick).",
                     "alternates": [
                       "Brettzel Stretch",
-                      "90/90 Hip Opener"
+                      "90/90 Hip Opener",
+                      "90/90 Hip Switch to Tall Kneel"
                     ]
                   },
                   {
@@ -60086,6 +60529,8 @@
                       "Weighted Side Step-Ups",
                       "High Box Step Up",
                       "Lateral Step-Down",
+                      "Single-Leg Banded Get Up",
+                      "Loaded Half-Kneeling Get-Up",
                       "Knee Step Overs"
                     ]
                   },
@@ -60242,6 +60687,7 @@
                     "alternates": [
                       "Bird Dog with Ankle Weight or Band",
                       "RKC Plank",
+                      "Banded Plank Reaches",
                       "Bear Crawl (Movement)"
                     ]
                   },
@@ -60339,7 +60785,8 @@
                     "notes": "Each side. For today's glutes (Single-Leg Hip Thrust, Weighted Step-Ups); hip flexors (Hip Flexor + IR Combo).",
                     "alternates": [
                       "Brettzel Stretch",
-                      "90/90 Hip Opener"
+                      "90/90 Hip Opener",
+                      "90/90 Hip Switch to Tall Kneel"
                     ]
                   },
                   {
@@ -60429,7 +60876,8 @@
                     "alternates": [
                       "Lateral Hops",
                       "Double Lateral Extensive Hops",
-                      "Mutli-direction Bounds"
+                      "Mutli-direction Bounds",
+                      "Banded Four-Corner Skips"
                     ]
                   },
                   {
@@ -60666,7 +61114,8 @@
                     "notes": "Each side. For today's glutes (Kettlebell Swing, Facing Wall Hip Airplane).",
                     "alternates": [
                       "Brettzel Stretch",
-                      "90/90 Hip Opener"
+                      "90/90 Hip Opener",
+                      "90/90 Hip Switch to Tall Kneel"
                     ]
                   },
                   {
@@ -60756,7 +61205,9 @@
                     "rest": "0s",
                     "notes": null,
                     "alternates": [
-                      "Resistance Band Side Steps"
+                      "Resistance Band Side Steps",
+                      "Double-Banded Lateral Staggered-Stance Walks",
+                      "Double-Banded Staggered Walks (Lateral + Forward/Back)"
                     ]
                   },
                   {
@@ -60853,7 +61304,8 @@
                     "notes": "Each side. For today's glutes (Banded Bridge Hold Abductions, Mini Band Monster Walk); hip flexors (Kettlebell Loaded Hip Flexor Lift).",
                     "alternates": [
                       "Brettzel Stretch",
-                      "90/90 Hip Opener"
+                      "90/90 Hip Opener",
+                      "90/90 Hip Switch to Tall Kneel"
                     ]
                   },
                   {
@@ -61043,6 +61495,8 @@
                       "Deficit Reverse Lunge",
                       "Front Foot Elevated Reverse Lunge",
                       "Walking Lunges (quad focus)",
+                      "Pendulum Lunge",
+                      "Loaded Half-Kneeling Get-Up",
                       "Back Leg Lunge (Peterson Lunge)"
                     ]
                   },
@@ -61189,7 +61643,8 @@
                     "notes": "Each side. For today's glutes (Standing Wall Hip-Abduction Isometric, Step and Stick).",
                     "alternates": [
                       "Brettzel Stretch",
-                      "90/90 Hip Opener"
+                      "90/90 Hip Opener",
+                      "90/90 Hip Switch to Tall Kneel"
                     ]
                   },
                   {
@@ -61278,6 +61733,8 @@
                       "Weighted Side Step-Ups",
                       "High Box Step Up",
                       "Lateral Step-Down",
+                      "Single-Leg Banded Get Up",
+                      "Loaded Half-Kneeling Get-Up",
                       "Knee Step Overs"
                     ]
                   },
@@ -61434,6 +61891,7 @@
                     "alternates": [
                       "Bird Dog with Ankle Weight or Band",
                       "RKC Plank",
+                      "Banded Plank Reaches",
                       "Bear Crawl (Movement)"
                     ]
                   },
@@ -61531,7 +61989,8 @@
                     "notes": "Each side. For today's glutes (Single-Leg Hip Thrust, Weighted Step-Ups); hip flexors (Hip Flexor + IR Combo).",
                     "alternates": [
                       "Brettzel Stretch",
-                      "90/90 Hip Opener"
+                      "90/90 Hip Opener",
+                      "90/90 Hip Switch to Tall Kneel"
                     ]
                   },
                   {
@@ -61621,7 +62080,8 @@
                     "alternates": [
                       "Lateral Hops",
                       "Double Lateral Extensive Hops",
-                      "Mutli-direction Bounds"
+                      "Mutli-direction Bounds",
+                      "Banded Four-Corner Skips"
                     ]
                   },
                   {
@@ -61858,7 +62318,8 @@
                     "notes": "Each side. For today's glutes (Kettlebell Swing, Facing Wall Hip Airplane).",
                     "alternates": [
                       "Brettzel Stretch",
-                      "90/90 Hip Opener"
+                      "90/90 Hip Opener",
+                      "90/90 Hip Switch to Tall Kneel"
                     ]
                   },
                   {
@@ -61948,7 +62409,9 @@
                     "rest": "0s",
                     "notes": null,
                     "alternates": [
-                      "Resistance Band Side Steps"
+                      "Resistance Band Side Steps",
+                      "Double-Banded Lateral Staggered-Stance Walks",
+                      "Double-Banded Staggered Walks (Lateral + Forward/Back)"
                     ]
                   },
                   {
@@ -62045,7 +62508,8 @@
                     "notes": "Each side. For today's glutes (Banded Bridge Hold Abductions, Mini Band Monster Walk); hip flexors (Kettlebell Loaded Hip Flexor Lift).",
                     "alternates": [
                       "Brettzel Stretch",
-                      "90/90 Hip Opener"
+                      "90/90 Hip Opener",
+                      "90/90 Hip Switch to Tall Kneel"
                     ]
                   },
                   {
@@ -62217,7 +62681,8 @@
                     "alternates": [
                       "Reverse Lunges",
                       "Deficit Reverse Lunge",
-                      "Dumbbell Lateral Lunge"
+                      "Dumbbell Lateral Lunge",
+                      "Pendulum Lunge"
                     ]
                   },
                   {
@@ -62362,7 +62827,8 @@
                     "notes": "Each side. For today's glutes (Standing Wall Hip-Abduction Isometric, Curtsy Lunge).",
                     "alternates": [
                       "Brettzel Stretch",
-                      "90/90 Hip Opener"
+                      "90/90 Hip Opener",
+                      "90/90 Hip Switch to Tall Kneel"
                     ]
                   },
                   {
@@ -62594,6 +63060,7 @@
                     "alternates": [
                       "Bird Dog with Ankle Weight or Band",
                       "RKC Plank",
+                      "Banded Plank Reaches",
                       "Bear Crawl (Movement)"
                     ]
                   },
@@ -62679,7 +63146,8 @@
                     "notes": "Each side. For today's glutes (Weighted Step Up with Leg Raise, Single-Leg Hip Thrust); hip flexors (Hip Flexor + IR Combo, Weighted Step Up with Leg Raise).",
                     "alternates": [
                       "Brettzel Stretch",
-                      "90/90 Hip Opener"
+                      "90/90 Hip Opener",
+                      "90/90 Hip Switch to Tall Kneel"
                     ]
                   },
                   {
@@ -62767,7 +63235,8 @@
                     "notes": "Stick each landing for a 1-count. Quiet feet.",
                     "alternates": [
                       "Lateral Bounds",
-                      "Lateral Hops"
+                      "Lateral Hops",
+                      "Banded Four-Corner Skips"
                     ]
                   },
                   {
@@ -63003,7 +63472,8 @@
                     "notes": "Each side. For today's glutes (Single Leg Kettlebell Swing, Loaded Hip Airplane).",
                     "alternates": [
                       "Brettzel Stretch",
-                      "90/90 Hip Opener"
+                      "90/90 Hip Opener",
+                      "90/90 Hip Switch to Tall Kneel"
                     ]
                   },
                   {
@@ -63107,7 +63577,9 @@
                     "rest": "0s",
                     "notes": null,
                     "alternates": [
-                      "Resistance Band Side Steps"
+                      "Resistance Band Side Steps",
+                      "Double-Banded Lateral Staggered-Stance Walks",
+                      "Double-Banded Staggered Walks (Lateral + Forward/Back)"
                     ]
                   },
                   {
@@ -63200,7 +63672,8 @@
                     "notes": "Each side. For today's glutes (Single-Leg Hip Thrust Hold, Mini Band Monster Walk).",
                     "alternates": [
                       "Brettzel Stretch",
-                      "90/90 Hip Opener"
+                      "90/90 Hip Opener",
+                      "90/90 Hip Switch to Tall Kneel"
                     ]
                   },
                   {
@@ -63372,7 +63845,8 @@
                     "alternates": [
                       "Reverse Lunges",
                       "Deficit Reverse Lunge",
-                      "Dumbbell Lateral Lunge"
+                      "Dumbbell Lateral Lunge",
+                      "Pendulum Lunge"
                     ]
                   },
                   {
@@ -63517,7 +63991,8 @@
                     "notes": "Each side. For today's glutes (Standing Wall Hip-Abduction Isometric, Curtsy Lunge).",
                     "alternates": [
                       "Brettzel Stretch",
-                      "90/90 Hip Opener"
+                      "90/90 Hip Opener",
+                      "90/90 Hip Switch to Tall Kneel"
                     ]
                   },
                   {
@@ -63749,6 +64224,7 @@
                     "alternates": [
                       "Bird Dog with Ankle Weight or Band",
                       "RKC Plank",
+                      "Banded Plank Reaches",
                       "Bear Crawl (Movement)"
                     ]
                   },
@@ -63834,7 +64310,8 @@
                     "notes": "Each side. For today's glutes (Weighted Step Up with Leg Raise, Single-Leg Hip Thrust); hip flexors (Hip Flexor + IR Combo, Weighted Step Up with Leg Raise).",
                     "alternates": [
                       "Brettzel Stretch",
-                      "90/90 Hip Opener"
+                      "90/90 Hip Opener",
+                      "90/90 Hip Switch to Tall Kneel"
                     ]
                   },
                   {
@@ -63922,7 +64399,8 @@
                     "notes": "Stick each landing for a 1-count. Quiet feet.",
                     "alternates": [
                       "Lateral Bounds",
-                      "Lateral Hops"
+                      "Lateral Hops",
+                      "Banded Four-Corner Skips"
                     ]
                   },
                   {
@@ -64158,7 +64636,8 @@
                     "notes": "Each side. For today's glutes (Single Leg Kettlebell Swing, Loaded Hip Airplane).",
                     "alternates": [
                       "Brettzel Stretch",
-                      "90/90 Hip Opener"
+                      "90/90 Hip Opener",
+                      "90/90 Hip Switch to Tall Kneel"
                     ]
                   },
                   {
@@ -64262,7 +64741,9 @@
                     "rest": "0s",
                     "notes": null,
                     "alternates": [
-                      "Resistance Band Side Steps"
+                      "Resistance Band Side Steps",
+                      "Double-Banded Lateral Staggered-Stance Walks",
+                      "Double-Banded Staggered Walks (Lateral + Forward/Back)"
                     ]
                   },
                   {
@@ -64355,7 +64836,8 @@
                     "notes": "Each side. For today's glutes (Single-Leg Hip Thrust Hold, Mini Band Monster Walk).",
                     "alternates": [
                       "Brettzel Stretch",
-                      "90/90 Hip Opener"
+                      "90/90 Hip Opener",
+                      "90/90 Hip Switch to Tall Kneel"
                     ]
                   },
                   {

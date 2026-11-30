@@ -1470,6 +1470,66 @@ const SOURCE_SECTIONS = [
         search: 'box hip opener to knee tuck',
       },
       {
+        id: 'jah-9090-tall-kneel',
+        name: '90/90 Hip Switch to Tall Kneel',
+        subtitle: '90/90 switch, then drive up to a tall kneel: rotation you control (JAH Wellness)',
+        sets: '2 × 5–6 per side',
+        freq: 'Swap',
+        cues: [
+          'Sit in 90/90, switch the knees side to side under control.',
+          'From the 90/90, squeeze the glutes and drive up to a tall kneel, lower back with control. Tall-kneel part from about 2:00.',
+        ],
+        video_url: 'https://www.facebook.com/reel/2122378578634832',
+        videoTitle: '90/90 Hip Switch to Tall Kneel',
+        channel: 'JAH Wellness',
+        search: '90/90 hip switch to tall kneel',
+      },
+      {
+        id: 'jah-double-band-walk',
+        name: 'Double-Banded Lateral Staggered-Stance Walks',
+        subtitle: 'Bands at knees and ankles, staggered stance: a harder monster walk (JAH Wellness)',
+        sets: '2 × 8–10 steps each way',
+        freq: 'Swap',
+        cues: [
+          'One mini band above the knees, one at the ankles, one foot slightly ahead.',
+          'Step sideways with both bands tight and knees over toes; switch the front foot for the way back.',
+        ],
+        video_url: 'https://www.facebook.com/reel/1028555249972362',
+        videoTitle: 'Double-Banded Lateral Staggered-Stance Walks',
+        channel: 'JAH Wellness',
+        search: 'double banded lateral walk staggered stance',
+      },
+      {
+        id: 'jah-sl-banded-getup',
+        name: 'Single-Leg Banded Get Up',
+        subtitle: 'Stand up and sit down on one leg from a box, arms in a Y against a band (JAH Wellness)',
+        sets: '2 × 5–6 per side',
+        freq: 'Swap',
+        cues: [
+          'Sit on a box, one foot down, the other hovering; band anchored in front, arms in a wide Y.',
+          'Stand on the one leg and lower slowly back to the box. Pelvis level, knee over the middle toes.',
+        ],
+        video_url: 'https://www.facebook.com/reel/2194197284544129',
+        videoTitle: 'Single-Leg Banded Get Up',
+        channel: 'JAH Wellness',
+        search: 'single leg box get up band',
+      },
+      {
+        id: 'jah-hurdle-flow',
+        name: 'Single-Leg Hurdle Flow',
+        subtitle: 'Knee up and over a low hurdle while balancing on the other leg (JAH Wellness)',
+        sets: '2 × 6 each way, per side',
+        freq: 'Swap',
+        cues: [
+          'Stand on one leg beside a low hurdle (a box or a stick on cones). Hold a wall to start.',
+          'Lift the other knee up, out and over, then back. Stand tall; standing knee stays out, pelvis level.',
+        ],
+        video_url: 'https://www.facebook.com/reel/2323757061697186',
+        videoTitle: 'Single-Leg Hurdle Flow',
+        channel: 'JAH Wellness',
+        search: 'single leg hurdle step over balance',
+      },
+      {
         id: 'pf-cossack',
         name: 'Cossack Squat',
         subtitle: 'Side-to-side range and strength for cutting',
@@ -2079,7 +2139,7 @@ export const HIP_SWAPS = {
   'mrc-seated-banded-ir':     ['pf-supine-band-ir', 'pf-prone-banded-ir', 'mrc-tfl-ir-stretch'],
   'mrc-quadruped-hip-hike':   ['pf-kneel-band-rot-ext', 'pt-bird-dog'],
   'mrc-elevated-ham-bridge':  ['lh-bridge-band-abd', 'pt-prone-ext'],
-  'mrc-side-plank-clamshell': ['pf-clamshell-dips', 'mrc-monster-walk', 'pt-fire-hydrant'],
+  'mrc-side-plank-clamshell': ['pf-clamshell-dips', 'mrc-monster-walk', 'pt-fire-hydrant', 'jah-double-band-walk'],
   'pt-sl-rdl':                ['pf-bench-pigeon-hinge'],
   'mrc-hip-flexor-march':     ['pf-hip-flexor-ir', 'pt-slr'],
   'pt-step-ups':              ['pt-posterior-lunge'],
@@ -2088,9 +2148,10 @@ export const HIP_SWAPS = {
   'pf-abduction-lift-overs':  ['jah-box-hip-opener'],
   'pf-two-bench-side-plank':  ['jah-box-hip-opener'],
   'mrc-standing-hip-hike':    ['pt-fire-hydrant'],
-  'pf-side-lying-ir-lift':    ['pf-prone-banded-ir'],
-  'lh-sit-to-stand':          ['pt-lateral-step-ups'],
+  'pf-side-lying-ir-lift':    ['pf-prone-banded-ir', 'jah-9090-tall-kneel'],
+  'lh-sit-to-stand':          ['pt-lateral-step-ups', 'jah-sl-banded-getup'],
   'mrc-adductor-slider-lunge': ['pf-adduction-rdl', 'pt-lateral-step-ups'],
+  'pt-sl-balance-pad':       ['jah-hurdle-flow'],
 };
 
 /** Pool work isn't happening right now — kept at the end, marked optional. */
@@ -2306,7 +2367,7 @@ export const SIDE_HIP_IDS = new Set([
   'mrc-monster-walk', 'mrc-quadruped-hip-hike', 'mrc-standing-hip-hike',
   'mrc-side-plank-clamshell', 'mrc-copenhagen-knee', 'ps-abduction',
   'lh-wall-abd-iso', 'lh-supine-abd-iso', 'lh-bridge-band-abd',
-  'pf-two-bench-side-plank', 'pf-abduction-lift-overs', 'jah-box-hip-opener',
+  'pf-two-bench-side-plank', 'pf-abduction-lift-overs', 'jah-box-hip-opener', 'jah-double-band-walk',
 ]);
 
 /** Side-hip exercises checked off in the Sun–Sat week containing `date`. */

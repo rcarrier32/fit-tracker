@@ -3544,6 +3544,62 @@
    "plane": "transverse",
    "hip_focus": true
   },
+  "coach-90-90-hip-switch-to-tall-kneel": {
+   "name": "90/90 Hip Switch to Tall Kneel",
+   "primary_muscle": "glutes",
+   "muscles": [
+    "glutes",
+    "hip_flexors",
+    "adductors",
+    "abductors"
+   ],
+   "pattern": "mobility",
+   "role": "warmup",
+   "equipment": [
+    "bodyweight"
+   ],
+   "level": 2,
+   "unilateral": true,
+   "plane": "transverse",
+   "hip_focus": true
+  },
+  "coach-banded-four-corner-skips": {
+   "name": "Banded Four-Corner Skips",
+   "primary_muscle": "calves",
+   "muscles": [
+    "calves",
+    "glutes",
+    "abductors",
+    "quads"
+   ],
+   "pattern": "plyo_bound_hop",
+   "role": "power",
+   "equipment": [
+    "mini_band"
+   ],
+   "level": 2,
+   "unilateral": false,
+   "plane": "frontal",
+   "hip_focus": false
+  },
+  "coach-banded-plank-reaches": {
+   "name": "Banded Plank Reaches",
+   "primary_muscle": "abs",
+   "muscles": [
+    "abs",
+    "obliques",
+    "front_delts"
+   ],
+   "pattern": "anti_rotation",
+   "role": "core",
+   "equipment": [
+    "mini_band"
+   ],
+   "level": 2,
+   "unilateral": false,
+   "plane": "transverse",
+   "hip_focus": false
+  },
   "coach-box-hip-opener-to-knee-tuck": {
    "name": "Box Hip Opener to Knee Tuck",
    "primary_muscle": "abductors",
@@ -3562,6 +3618,137 @@
    "unilateral": true,
    "plane": "transverse",
    "hip_focus": true
+  },
+  "coach-double-banded-lateral-staggered-stance-walks": {
+   "name": "Double-Banded Lateral Staggered-Stance Walks",
+   "primary_muscle": "abductors",
+   "muscles": [
+    "abductors",
+    "glutes",
+    "quads"
+   ],
+   "pattern": "isolation_lower",
+   "role": "accessory",
+   "equipment": [
+    "mini_band"
+   ],
+   "level": 2,
+   "unilateral": false,
+   "plane": "frontal",
+   "hip_focus": true
+  },
+  "coach-double-banded-staggered-walks-lateral-forward-back": {
+   "name": "Double-Banded Staggered Walks (Lateral + Forward/Back)",
+   "primary_muscle": "abductors",
+   "muscles": [
+    "abductors",
+    "glutes",
+    "quads"
+   ],
+   "pattern": "isolation_lower",
+   "role": "accessory",
+   "equipment": [
+    "mini_band"
+   ],
+   "level": 2,
+   "unilateral": false,
+   "plane": "frontal",
+   "hip_focus": true
+  },
+  "coach-loaded-half-kneeling-get-up": {
+   "name": "Loaded Half-Kneeling Get-Up",
+   "primary_muscle": "quads",
+   "muscles": [
+    "quads",
+    "glutes",
+    "abs"
+   ],
+   "pattern": "lunge_single_leg",
+   "role": "secondary",
+   "equipment": [
+    "dumbbell"
+   ],
+   "level": 3,
+   "unilateral": true,
+   "plane": "sagittal",
+   "hip_focus": true
+  },
+  "coach-pendulum-lunge": {
+   "name": "Pendulum Lunge",
+   "primary_muscle": "quads",
+   "muscles": [
+    "quads",
+    "glutes",
+    "hamstrings"
+   ],
+   "pattern": "lunge_single_leg",
+   "role": "secondary",
+   "equipment": [
+    "bodyweight"
+   ],
+   "level": 3,
+   "unilateral": true,
+   "plane": "sagittal",
+   "hip_focus": true
+  },
+  "coach-single-leg-banded-get-up": {
+   "name": "Single-Leg Banded Get Up",
+   "primary_muscle": "quads",
+   "muscles": [
+    "quads",
+    "glutes",
+    "abductors",
+    "upper_back"
+   ],
+   "pattern": "lunge_single_leg",
+   "role": "secondary",
+   "equipment": [
+    "box",
+    "band"
+   ],
+   "level": 3,
+   "unilateral": true,
+   "plane": "sagittal",
+   "hip_focus": true
+  },
+  "coach-single-leg-hurdle-flow": {
+   "name": "Single-Leg Hurdle Flow",
+   "primary_muscle": "hip_flexors",
+   "muscles": [
+    "hip_flexors",
+    "glutes",
+    "abductors",
+    "adductors"
+   ],
+   "pattern": "balance",
+   "role": "warmup",
+   "equipment": [
+    "bodyweight"
+   ],
+   "level": 2,
+   "unilateral": true,
+   "plane": "transverse",
+   "hip_focus": true
+  },
+  "coach-split-stance-kettlebell-halo": {
+   "name": "Split-Stance Kettlebell Halo",
+   "primary_muscle": "abs",
+   "muscles": [
+    "abs",
+    "obliques",
+    "side_delts",
+    "quads",
+    "glutes"
+   ],
+   "pattern": "anti_rotation",
+   "role": "core",
+   "equipment": [
+    "kettlebell"
+   ],
+   "level": 2,
+   "unilateral": true,
+   "plane": "transverse",
+   "hip_focus": false
   },
   "complex-landmine-or-db": {
    "name": "Complex (Landmine or DB)",

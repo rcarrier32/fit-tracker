@@ -19,6 +19,7 @@ lib = Library()
 
 PORTIA = 'Portia Mitchell (FramedFIT)'
 PROFORMANCE = 'Proformance'
+JAH = 'JAH Wellness'
 REEL = lambda rid: f'https://www.facebook.com/reel/{rid}'
 # Her YouTube short of the hip-IR reel (FB 4146226679040642): same four moves, plays in the app.
 PF_IR = 'https://youtu.be/iQhEqtez11k'
@@ -300,11 +301,63 @@ MOVES = {
         'Active hip internal rotation. 8 each side, then switch the 90/90.'],
         T('glutes', ['glutes', 'abductors', 'hip_flexors'], 'mobility', 'warmup', ['bodyweight'], 2, plane='transverse')),
     # Sent by the user 2026-11-29 ("Great exercise"): JAH Wellness reel, one move, plays inline (v225).
-    'Box Hip Opener to Knee Tuck': ('coach', REEL('1136200405567071'), 'JAH Wellness', [
+    'Box Hip Opener to Knee Tuck': ('coach', REEL('1136200405567071'), JAH, [
         'On hands and one knee, the other leg straight out to the side with the foot up on a box (or the bench).',
         'Lift the foot off the box, sweep the leg in under you into a knee tuck, then reverse it back out onto the box.',
         'Slow and controlled, hips and torso still; range over height. 6-8 each side.'],
         T('abductors', ['abductors', 'hip_flexors', 'glutes', 'abs'], 'isolation_lower', 'accessory', ['box'], 3, plane='transverse')),
+    # JAH Wellness round 2 (docs/research/jah-wellness.md, user said "All", 2026-11-29), v226. His reels are
+    # coached sets of 1-2.5 min (him cueing a client), each frame-checked; they play inline like the Box Hip Opener.
+    '90/90 Hip Switch to Tall Kneel': ('coach', REEL('2122378578634832'), JAH, [
+        'Sit in 90/90. Switch the knees to the other side under control, hands off the floor if you can.',
+        'From the 90/90, squeeze the glutes and drive the hips up into a tall kneel, then lower back down with control.',
+        'Hip rotation you own, not just reach. A coached set: the tall-kneel drive is from about 2:00. 5-6 each side.'],
+        T('glutes', ['glutes', 'hip_flexors', 'adductors', 'abductors'], 'mobility', 'warmup', ['bodyweight'], 2, plane='transverse')),
+    'Double-Banded Lateral Staggered-Stance Walks': ('coach', REEL('1028555249972362'), JAH, [
+        'One mini band above the knees, one around the ankles. Athletic stance with one foot slightly ahead.',
+        'Step sideways, keeping tension in both bands and the knees over the toes. Do the way back with the other foot ahead.',
+        'Harder than a monster walk: the ankle band makes each leg hold its line. 2 × 8-10 steps each way.'],
+        T('abductors', ['abductors', 'glutes', 'quads'], 'isolation_lower', 'accessory', ['mini_band'], 2, unilateral=False, plane='frontal')),
+    'Double-Banded Staggered Walks (Lateral + Forward/Back)': ('coach', REEL('2175239213050359'), JAH, [
+        'Bands above the knees and around the ankles, staggered athletic stance.',
+        'Walk sideways, then forward and back on diagonals, never letting the bands go slack or the knees cave.',
+        'Each leg stabilises on its own in two planes. 2 × 20-30 s.'],
+        T('abductors', ['abductors', 'glutes', 'quads'], 'isolation_lower', 'accessory', ['mini_band'], 2, unilateral=False, plane='frontal')),
+    'Single-Leg Banded Get Up': ('coach', REEL('2194197284544129'), JAH, [
+        'Sit on a box with one foot planted and the other hovering. Hold a band anchored in front at chest height, arms in a wide Y.',
+        'Stand up on the planted leg, then lower slowly back to the box on the same leg. The free foot stays off the floor.',
+        'Pelvis level, knee over the middle toes, band tight the whole time. 5-6 each side.'],
+        T('quads', ['quads', 'glutes', 'abductors', 'upper_back'], 'lunge_single_leg', 'secondary', ['box', 'band'], 3)),
+    'Loaded Half-Kneeling Get-Up': ('coach', REEL('1540896291391302'), JAH, [
+        'Stand tall holding a dumbbell straight out in front (a pad under the back knee).',
+        'Lower under control onto the back knee into half-kneeling, then drive through the front foot back to standing.',
+        'The weight out front is the counterbalance. Front knee tracks the toes. 6-8 each side.'],
+        T('quads', ['quads', 'glutes', 'abs'], 'lunge_single_leg', 'secondary', ['dumbbell'], 3)),
+    'Single-Leg Hurdle Flow': ('coach', REEL('2323757061697186'), JAH, [
+        'Stand on one leg beside a low hurdle (a box or cones with a stick work).',
+        'Lift the other knee up, out and over the hurdle, then back, standing tall the whole time.',
+        'Standing knee stays out, pelvis level. Hold a wall to start. 6 each way, each side.'],
+        T('hip_flexors', ['hip_flexors', 'glutes', 'abductors', 'adductors'], 'balance', 'warmup', ['bodyweight'], 2, plane='transverse')),
+    'Banded Four-Corner Skips': ('coach', REEL('1561246688871024'), JAH, [
+        'A mini band around the legs. Set four cones in a square.',
+        'Skip or hop to each corner (forward, side, back, diagonal) and stick each landing before the next.',
+        'Multi-direction footwork against the band. 3-4 rounds each way.'],
+        T('calves', ['calves', 'glutes', 'abductors', 'quads'], 'plyo_bound_hop', 'power', ['mini_band'], 2, unilateral=False, plane='frontal', hip_focus=False)),
+    'Banded Plank Reaches': ('coach', REEL('1771582370591627'), JAH, [
+        'High plank with a mini band around the wrists, feet a bit wider than the hips.',
+        'Reach one hand forward or out against the band and tap, then back. Hips stay square and still.',
+        'Anti-rotation core. Drop to the knees to regress. 6-8 each side.'],
+        T('abs', ['abs', 'obliques', 'front_delts'], 'anti_rotation', 'core', ['mini_band'], 2, unilateral=False, plane='transverse', hip_focus=False)),
+    'Pendulum Lunge': ('coach', REEL('1608094164255879'), JAH, [
+        'Stand on one leg. Step forward into a lunge, drive back to the middle without putting the foot down.',
+        'Go straight into a reverse lunge with the same leg, then forward again. The standing leg does the work.',
+        'Hold dumbbells to progress. 6-8 each side.'],
+        T('quads', ['quads', 'glutes', 'hamstrings'], 'lunge_single_leg', 'secondary', ['bodyweight'], 3, progresses_by='load')),
+    'Split-Stance Kettlebell Halo': ('coach', REEL('2279080799494350'), JAH, [
+        'Hold a lunge (split squat bottom or a half-way hold) with a kettlebell at the chest, horns down.',
+        'Slowly circle the bell around your head while the lunge stays still. Torso tall, ribs down.',
+        'Then the other way. 5 each direction, each leg forward.'],
+        T('abs', ['abs', 'obliques', 'side_delts', 'quads', 'glutes'], 'anti_rotation', 'core', ['kettlebell'], 2, plane='transverse', hip_focus=False)),
 }
 
 for name, (src, video, credit, cues, tags) in MOVES.items():
