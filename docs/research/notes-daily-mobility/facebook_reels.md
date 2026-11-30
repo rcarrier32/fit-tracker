@@ -148,3 +148,5 @@ seen anywhere: #3, #6, #7, #11, #12, #14, #16 (#16 only partly, Igor reel).
 | Saved | Link | User's note | Move(s) | Creator | Used for |
 |---|---|---|---|---|---|
 | 2026-11-20 (read 2026-11-21) | https://www.facebook.com/share/r/1CSLk3j8vu/ (reel 1673545644151032) | "Looks like a good Daily Mobility or warm-up" | One 8 s move, "One Flow To Open Up Everything": half-kneeling, hands behind the head; rotate the chest open, reach the elbow down toward the floor, side-bend, back up. No reps given | Uncle Shen | Same move as **Half Kneeling Thoracic Rotations** (already in Daily Mobility, 5 each side, and a swap for World's Greatest Stretch). User (2026-11-21): both. Also in the **Basketball Warm-up** (Mobilise, 5 each side, after World's Greatest Stretch), v203 |
+
+**v225 (2026-11-29):** the user sent https://www.facebook.com/share/v/1AA3voPPiE/ ("Great exercise"): JAH Wellness, *Box Hip Opener to Knee Tuck* (reel 1136200405567071, embeds logged out). Added in `data/build_coach_moves.py` as a coach move, and as a swap for the side-hip slot (side-lying abduction → lift-overs → two-bench side plank) in the Hip Plan (`jah-box-hip-opener`) and Lean & Tone.

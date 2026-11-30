@@ -1455,6 +1455,21 @@ const SOURCE_SECTIONS = [
         search: 'quadruped hip abduction lift over foam roller',
       },
       {
+        id: 'jah-box-hip-opener',
+        name: 'Box Hip Opener to Knee Tuck',
+        subtitle: 'Leg out on a box, sweep it in to a knee tuck and back: active hip control (JAH Wellness)',
+        sets: '2 × 6–8 per side',
+        freq: 'Swap / later step',
+        cues: [
+          'Hands and one knee down, the other leg straight out to the side, foot on a box or the bench.',
+          'Lift the foot, sweep the leg in to a knee tuck, reverse back onto the box. Hips and torso still; range over height.',
+        ],
+        video_url: 'https://www.facebook.com/reel/1136200405567071',
+        videoTitle: 'Box Hip Opener to Knee Tuck',
+        channel: 'JAH Wellness',
+        search: 'box hip opener to knee tuck',
+      },
+      {
         id: 'pf-cossack',
         name: 'Cossack Squat',
         subtitle: 'Side-to-side range and strength for cutting',
@@ -2069,7 +2084,9 @@ export const HIP_SWAPS = {
   'mrc-hip-flexor-march':     ['pf-hip-flexor-ir', 'pt-slr'],
   'pt-step-ups':              ['pt-posterior-lunge'],
   'pt-bridge-squeeze':        ['lh-bridge-band-abd', 'pt-prone-ext-bent'],
-  'pt-side-lying-abduction':  ['mrc-monster-walk', 'mrc-side-plank-clamshell'],
+  'pt-side-lying-abduction':  ['mrc-monster-walk', 'mrc-side-plank-clamshell', 'jah-box-hip-opener'],
+  'pf-abduction-lift-overs':  ['jah-box-hip-opener'],
+  'pf-two-bench-side-plank':  ['jah-box-hip-opener'],
   'mrc-standing-hip-hike':    ['pt-fire-hydrant'],
   'pf-side-lying-ir-lift':    ['pf-prone-banded-ir'],
   'lh-sit-to-stand':          ['pt-lateral-step-ups'],
@@ -2289,7 +2306,7 @@ export const SIDE_HIP_IDS = new Set([
   'mrc-monster-walk', 'mrc-quadruped-hip-hike', 'mrc-standing-hip-hike',
   'mrc-side-plank-clamshell', 'mrc-copenhagen-knee', 'ps-abduction',
   'lh-wall-abd-iso', 'lh-supine-abd-iso', 'lh-bridge-band-abd',
-  'pf-two-bench-side-plank', 'pf-abduction-lift-overs',
+  'pf-two-bench-side-plank', 'pf-abduction-lift-overs', 'jah-box-hip-opener',
 ]);
 
 /** Side-hip exercises checked off in the Sun–Sat week containing `date`. */

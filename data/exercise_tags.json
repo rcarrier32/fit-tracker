@@ -3544,6 +3544,25 @@
    "plane": "transverse",
    "hip_focus": true
   },
+  "coach-box-hip-opener-to-knee-tuck": {
+   "name": "Box Hip Opener to Knee Tuck",
+   "primary_muscle": "abductors",
+   "muscles": [
+    "abductors",
+    "hip_flexors",
+    "glutes",
+    "abs"
+   ],
+   "pattern": "isolation_lower",
+   "role": "accessory",
+   "equipment": [
+    "box"
+   ],
+   "level": 3,
+   "unilateral": true,
+   "plane": "transverse",
+   "hip_focus": true
+  },
   "complex-landmine-or-db": {
    "name": "Complex (Landmine or DB)",
    "primary_muscle": "full_body",

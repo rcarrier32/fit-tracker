@@ -200,9 +200,9 @@ ALTS = {
     'Lateral Step and Stick': ['Step and Stick', 'Lateral Bounds'],
     'Side-Lying Hip IR Lift with Roller': ['Prone Banded Hip IR', 'Seated Banded Hip IR', 'Biased IR Split Squat'],
     'Hip Flexor + IR Combo': ['Side-Lying Hip IR Lift with Roller', 'Bench IR Knee Taps', 'Biased IR Split Squat', 'Bulgarian IR Lunge'],
-    'Side-Lying Hip Abduction': ['Quadruped Abduction Lift-Overs', 'Mini Band Monster Walk'],
-    'Quadruped Abduction Lift-Overs': ['Side-Lying Hip Abduction', 'Standing Fire Hydrant'],
-    'Two-Bench Side Plank with Top-Leg Abduction': ['Side Plank with Top-Leg Raise', 'Quadruped Abduction Lift-Overs'],
+    'Side-Lying Hip Abduction': ['Quadruped Abduction Lift-Overs', 'Mini Band Monster Walk', 'Box Hip Opener to Knee Tuck'],
+    'Quadruped Abduction Lift-Overs': ['Box Hip Opener to Knee Tuck', 'Side-Lying Hip Abduction', 'Standing Fire Hydrant'],
+    'Two-Bench Side Plank with Top-Leg Abduction': ['Side Plank with Top-Leg Raise', 'Quadruped Abduction Lift-Overs', 'Box Hip Opener to Knee Tuck'],
 }
 # PJF's Durability Code Prime: mobility-strength versions, offered as swaps (the plan's picks stay first).
 for k, extra in {

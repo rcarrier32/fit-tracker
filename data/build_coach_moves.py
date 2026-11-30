@@ -299,6 +299,12 @@ MOVES = {
         'Lift the back foot off the floor (the back hip turns in) and tap that heel toward the front foot, then lower it. Keep both sit bones down.',
         'Active hip internal rotation. 8 each side, then switch the 90/90.'],
         T('glutes', ['glutes', 'abductors', 'hip_flexors'], 'mobility', 'warmup', ['bodyweight'], 2, plane='transverse')),
+    # Sent by the user 2026-11-29 ("Great exercise"): JAH Wellness reel, one move, plays inline (v225).
+    'Box Hip Opener to Knee Tuck': ('coach', REEL('1136200405567071'), 'JAH Wellness', [
+        'On hands and one knee, the other leg straight out to the side with the foot up on a box (or the bench).',
+        'Lift the foot off the box, sweep the leg in under you into a knee tuck, then reverse it back out onto the box.',
+        'Slow and controlled, hips and torso still; range over height. 6-8 each side.'],
+        T('abductors', ['abductors', 'hip_flexors', 'glutes', 'abs'], 'isolation_lower', 'accessory', ['box'], 3, plane='transverse')),
 }
 
 for name, (src, video, credit, cues, tags) in MOVES.items():
