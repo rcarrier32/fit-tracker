@@ -125,17 +125,21 @@ export const AB_SLOTS = [
 // beginner/intermediate moves rank above bodyweight and advanced ones. Warm-up and mobility moves are left out.
 const SKIP_ROLES = new Set(['warmup', 'cooldown', 'conditioning', 'power']);
 const LOADED = new Set(['barbell', 'dumbbell', 'cable', 'machine', 'kettlebell', 'trap_bar', 'smith', 'landmine']);
+const isHold = (e) => e.pattern === 'isometric' || /\bhold\b|\biso(metric)?\b/i.test(e.name);
+/** Exercises your equipment can do (Build My Plan used to pick barbell and cable moves for a home gym). */
+export const fitsKit = (e, kit) => (e.equipment || ['bodyweight']).every(q => q === 'bodyweight' || kit.includes(q));
 export function suggestForSlot(muscle, allExercises, usedInDay = new Set(), label = '', favs = new Set()) {
   // Big-muscle slots without an isolation word want a compound (RDL for "Hamstrings", a row for "Back (upper)").
   const compound = /compound|overhead|vertical|horizontal|incline|^back|^upper back|^hamstrings|^chest$|^shoulders$|^quads$/i.test(label)
     && !/accessory|iso|fly|curl|extension|lats\)/i.test(label);
   const move = /^(leg curls|leg extensions|calves)$/i.test(label.trim()) ? label.trim().replace(/s$/i, '').replace(/^calve$/i, 'calf raise') : '';
-  const named = move ? new RegExp(move.replace(/\s+/g, '\\s*'), 'i') : null;
+  const named = move ? new RegExp(move.replace(/\s+/g, '\\s*'), 'i') : /incline/i.test(label) ? /\bincline/i : null;
   const score = (e) => {
     const roleFit = compound ? { main: 3, secondary: 2.5, accessory: 0.5 } : muscle === 'abs' ? { core: 3, accessory: 1.5 } : { accessory: 3, secondary: 1.5, main: 0.5, core: 1 };
     return (roleFit[e.role] || 0) + ((e.equipment || []).some(q => LOADED.has(q)) ? 1 : 0)
       + ((e.level || 2) <= 2 ? 0.5 : 0) + (e.sources?.includes('bws') ? 0.3 : 0)
       - (['mobility', 'balance'].includes(e.pattern) ? 2 : 0)
+      - (muscle !== 'abs' && isHold(e) ? 4 : 0)   // slots are written in reps: a hold is the last resort
       + (named && named.test(e.name) ? 2 : 0)    // "Leg Curls" slot → a leg curl
       + (favs.has(e.name) ? 3 : 0);               // ♡ favourites first
   };

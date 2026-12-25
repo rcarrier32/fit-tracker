@@ -2,7 +2,7 @@
  * Body view: log weight + body comp daily, view trend chart.
  */
 import { put, get, getAll, pref } from '../db.js';
-import { profile, actualTdeeForWeek, bfPctNavy, bmiFromImperial, bmiCategory } from '../lib/tdee.js';
+import { profile, actualTdee, bfPctNavy, bmiFromImperial, bmiCategory } from '../lib/tdee.js';
 import { toast, openSheet, navigate } from '../app.js';
 import { localDateStr } from '../lib/date.js';
 import { renderProgressCard } from './progress.js';
@@ -154,7 +154,7 @@ export async function renderBody(app, date) {
     const $res = app.querySelector('#bf-result');
     if (!waist || !neck || !height) { $res.textContent = 'Enter waist, neck, and height.'; return; }
     const bf = bfPctNavy({ height_in: height, waist_in: waist, neck_in: neck });
-    if (bf === null) { $res.textContent = 'Could not calculate.'; return; }
+    if (bf === null) { $res.textContent = 'Could not calculate: waist should be bigger than neck.'; return; }
     const bmiNow = bmiFromImperial(weightForBmi, height);
     $res.innerHTML = `Estimated body fat: <strong style="color:var(--fg)">${bf}%</strong>` +
       (bmiNow != null ? ` · BMI <strong style="color:var(--fg)">${bmiNow}</strong>` : '');
@@ -209,26 +209,15 @@ function renderTrendCard(all, prof) {
 }
 
 async function renderWeeklyCard(all) {
-  const { getByIndex } = await import('../db.js');
-  const days = [];
-  for (let i = 0; i <= 6; i++) days.push(daysAgo(i));
-  const meals = [];
-  for (const d of days) {
-    const m = await getByIndex('meals', 'date', d);
-    meals.push({ date: d, total: m.reduce((s, x) => s + (x.calories || 0), 0) });
-  }
-  const dailyCalAvg = meals.reduce((s, m) => s + m.total, 0) / 7;
-  const start = all.find(e => e.date >= daysAgo(7));
-  const end = all[all.length - 1];
-  if (!start || !end || start.date === end.date) return '';
-  const weightChange = end.weight_lb - start.weight_lb;
-  const tdee = actualTdeeForWeek(dailyCalAvg, weightChange);
+  const { getAll } = await import('../db.js');
+  const r = actualTdee(all, await getAll('meals'), localDateStr());
+  if (!r) return '';
   return `
     <div class="card">
       <h2>Actual TDEE (last 7 days)</h2>
-      <div class="muted">Avg intake ${Math.round(dailyCalAvg)} kcal · Δweight ${weightChange.toFixed(1)} lb</div>
-      <div style="font-size:28px;font-weight:700;margin-top:6px">${tdee} kcal/day</div>
-      <div class="muted" style="font-size:11px">Calculated from your real intake + scale change. Use this to retune your target.</div>
+      <div class="muted">Avg intake ${r.intake} kcal (${r.logged} days logged) · Δweight ${r.change > 0 ? '+' : ''}${r.change.toFixed(1)} lb in ${r.span} days</div>
+      <div style="font-size:28px;font-weight:700;margin-top:6px">${r.tdee} kcal/day</div>
+      <div class="muted" style="font-size:11px">Calculated from your real intake + scale change. One week is a rough guide: water weight moves it.</div>
     </div>
   `;
 }

@@ -272,7 +272,11 @@ function openLogSheet(weight_lb, dateKey, onSaved) {
         calories_burned: kcal,
       });
       // Basketball here is the game too: Today's card shows it Played and tomorrow drops its jumps.
-      if (selectedActivity === GAME_ID && !(await gameOn(dateKey))) await setGame(true, dateKey);
+      if (selectedActivity === GAME_ID) {
+        // Finish game's own estimate would count the same game twice; a watch number stays.
+        for (const c of await getByIndex('cardio', 'date', dateKey)) if (c.auto_game && c.source !== 'watch') await del('cardio', c.id);
+        if (!(await gameOn(dateKey))) await setGame(true, dateKey);
+      }
       toast('Activity logged');
       close();
       onSaved();

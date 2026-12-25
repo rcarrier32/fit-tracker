@@ -100,7 +100,9 @@ export function bmiCategory(bmi) {
 /* Body fat % from Navy circumference method */
 export function bfPctNavy({ height_in, waist_in, neck_in, gender = 'M' }) {
   if (gender === 'M') {
-    return Math.round(495 / (1.0324 - 0.19077 * Math.log10(waist_in - neck_in) + 0.15456 * Math.log10(height_in)) - 450);
+    if (!(waist_in > neck_in) || !(height_in > 0)) return null;
+    const cm = 2.54;   // these constants are the metric version of the formula
+    return Math.round(495 / (1.0324 - 0.19077 * Math.log10((waist_in - neck_in) * cm) + 0.15456 * Math.log10(height_in * cm)) - 450);
   } else {
     // would need hip too — leave for later
     return null;
@@ -108,10 +110,31 @@ export function bfPctNavy({ height_in, waist_in, neck_in, gender = 'M' }) {
 }
 
 /**
- * Weekly TDEE back-calc from actual weight change vs intake.
- * If you ate avg X cal/day for 7 days and lost Y lb,
- * actual TDEE = X + (Y * 3500 / 7).
+ * TDEE back-calc from actual weight change vs intake: ate avg X kcal/day over N days and lost Y lb →
+ * X + Y * 3500 / N. `weight_change_lb` is end minus start, so a loss is negative and raises the result.
  */
-export function actualTdeeForWeek(avg_daily_cal, weight_change_lb) {
-  return Math.round(avg_daily_cal + (weight_change_lb * 3500) / 7);
+export function actualTdeeForWeek(avg_daily_cal, weight_change_lb, days = 7) {
+  return Math.round(avg_daily_cal - (weight_change_lb * 3500) / days);
+}
+
+/**
+ * The last 7 days' "actual TDEE" (Today and Body use the same number), or null without enough to go on:
+ * two weigh-ins at least 5 days apart (day-to-day water swings swamp anything shorter) and 3 days of logged
+ * food. Days with no food logged are left out, not counted as zero, and so is today (still being eaten).
+ * @param body [{ date, weight_lb }]  @param meals [{ date, calories }]  @param today 'YYYY-MM-DD'
+ */
+export function actualTdee(body, meals, today) {
+  const at = (d) => Date.parse(d + 'T12:00:00Z') / 864e5;
+  const recent = (d) => at(today) - at(d) <= 7 && d <= today;
+  const w = (body || []).filter(e => recent(e.date) && e.weight_lb > 0).sort((a, b) => a.date.localeCompare(b.date));
+  if (w.length < 2) return null;
+  const first = w[0], last = w[w.length - 1], span = Math.round(at(last.date) - at(first.date));
+  if (span < 5) return null;
+  const byDay = {};
+  for (const m of meals || []) if (recent(m.date) && m.date !== today) byDay[m.date] = (byDay[m.date] || 0) + (m.calories || 0);
+  const cals = Object.values(byDay).filter(c => c > 0);
+  if (cals.length < 3) return null;
+  const intake = cals.reduce((s, c) => s + c, 0) / cals.length;
+  const change = last.weight_lb - first.weight_lb;
+  return { tdee: actualTdeeForWeek(intake, change, span), intake: Math.round(intake), change, span, logged: cals.length };
 }

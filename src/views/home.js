@@ -16,7 +16,7 @@ function macroPercents(p, c, f) {
     f: Math.round(fCal / total * 100),
   };
 }
-import { profile, actualTdeeForWeek } from '../lib/tdee.js';
+import { profile, actualTdee } from '../lib/tdee.js';
 import { navigate, openSheet, toast } from '../app.js';
 import { openScheduleEditor, todaysWorkout, dailyWorkout, DAILY_ID, selectSingleProgram, positionLabel, programName, catchUpOffer, setCatchUp } from './schedule.js';
 import { dailyStreak, activeStreak, dailyState, rowTarget, prevDay } from '../lib/daily_card.js';
@@ -37,22 +37,7 @@ import { gameOn, setGame } from '../lib/game.js';
 
 const today = () => localDateStr();
 
-function computeActualTdee(allBody, allMeals) {
-  const cutoff = new Date();
-  cutoff.setDate(cutoff.getDate() - 7);
-  const cutoffStr = localDateStr(cutoff);
-  const recentBody = allBody.filter(e => e.date >= cutoffStr).sort((a, b) => a.date.localeCompare(b.date));
-  if (recentBody.length < 2) return null;
-  const weightChange = recentBody[recentBody.length - 1].weight_lb - recentBody[0].weight_lb;
-  const calByDay = {};
-  for (const m of allMeals) {
-    if (m.date < cutoffStr) continue;
-    calByDay[m.date] = (calByDay[m.date] || 0) + (m.calories || 0);
-  }
-  const days = Object.values(calByDay);
-  if (days.length < 3) return null;
-  return actualTdeeForWeek(days.reduce((s, c) => s + c, 0) / days.length, weightChange);
-}
+const computeActualTdee = (allBody, allMeals) => actualTdee(allBody, allMeals, today())?.tdee ?? null;
 
 function getExercisePreview(today_w) {
   if (today_w.type !== 'program' || !today_w.program) return [];
@@ -376,6 +361,9 @@ export async function renderHome(app) {
     pref('tos_progress'),
     pref('tos_logs'),
   ]);
+  // Basketball week: Saturday's Day 3 also does Day 4's band circuit (workout.js), so the card says so.
+  const mg = today_w.type === 'program' && today_w.program?.basketball_week?.merge;
+  if (mg && today_w.day === mg.into_day && schedule?.slots?.some(sl => sl?.label === 'Basketball')) today_w.mergeWith = mg;
   const [hipProgress, hipLogs, hipCustom] = await Promise.all([
     pref('hip_progress'),
     pref('hip_logs').then(v => v || {}),
@@ -848,8 +836,11 @@ function renderTodayBody(today_w, schedule, workoutDoneToday = false, hipFirst =
     const day = today_w.day_index != null ? p.days?.[today_w.day_index]
       : p.weeks?.find(w => w.week_num === today_w.week)?.days?.find(d => d.day_num === today_w.day);
     const title = String(day?.day_name || day?.focus || `Week ${today_w.week}, Day ${today_w.day}`).split(' · ')[0];
-    const moves = (day?.exercises || []).filter(e => !e.is_alternate && !isHeaderRow(e.name)).length;
-    const line = [p.program_name || p.name || p.id, moves ? `${moves} moves` : '', hipFirst ? 'hip + plan warm-up' : ''].filter(Boolean).join(' · ');
+    const mw = today_w.mergeWith;
+    const extra = mw ? (p.weeks?.find(w => w.week_num === today_w.week)?.days?.find(d => d.day_num === mw.add_day)?.exercises || [])
+      .filter(e => mw.add_groups.includes(e.round_group)) : [];
+    const moves = [...(day?.exercises || []), ...extra].filter(e => !e.is_alternate && !isHeaderRow(e.name)).length;
+    const line = [p.program_name || p.name || p.id, extra.length ? `+ Day ${mw.add_day}'s ${mw.add_groups.join(', ').toLowerCase()}` : '', moves ? `${moves} moves` : '', hipFirst ? 'hip + plan warm-up' : ''].filter(Boolean).join(' · ');
     return `
       <div style="font-size:17px;font-weight:600;margin-top:6px">${escH(title)}${workoutDoneToday ? ' ✓' : ''}</div>
       <div class="muted" style="font-size:12px">${escH(line)}</div>

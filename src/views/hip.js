@@ -75,10 +75,13 @@ export async function renderHip(app) {
   } catch { planHip = null; }
   // Side-hip moves logged in workouts this Sun–Sat week (the Hip tab's own check-offs are counted separately).
   const weekStart = (() => { const d = new Date(); d.setDate(d.getDate() - d.getDay()); return localDateStr(d); })();
-  const liftSideHip = (await getAll('sessions'))
-    .filter(x => x.done && !x.skipped && x.date >= weekStart)
+  const lastWeekStart = (() => { const d = new Date(weekStart + 'T12:00:00'); d.setDate(d.getDate() - 7); return localDateStr(d); })();
+  const allSessions = await getAll('sessions');
+  const sideHipLifts = (from, to) => new Set(allSessions
+    .filter(x => x.done && !x.skipped && x.date >= from && (!to || x.date < to))
     .flatMap(x => (x.exercises || []).filter(e => sideHipNames.has(String(e.name).toLowerCase()) && (e.sets || []).some(st => st?.done))
-      .map(e => `${x.date}|${String(e.name).toLowerCase()}`));
+      .map(e => `${x.date}|${String(e.name).toLowerCase()}`))).size;
+  const liftSideHip = sideHipLifts(weekStart), liftSideHipLast = sideHipLifts(lastWeekStart, weekStart);
   const progNames = {};
   if (weekSlots?.some(sl => sl?.program_id)) {
     try {
@@ -360,6 +363,20 @@ export async function renderHip(app) {
       lines.push('');
     }
 
+    // Hip strength lives in the workouts, so a PT needs those too.
+    const lifted = {}, liftDays = new Set();
+    for (const s of allSessions) {
+      if (!s.done || s.skipped) continue;
+      const names = new Set((s.exercises || []).filter(e => hipNameSet.has(String(e.name).toLowerCase()) && (e.sets || []).some(st => st?.done)).map(e => e.name));
+      for (const n of names) lifted[n] = (lifted[n] || 0) + 1;
+      if (names.size) liftDays.add(s.date);
+    }
+    if (liftDays.size) {
+      lines.push(`HIP MOVES IN WORKOUTS — ${liftDays.size} day(s)`);
+      for (const [n, c] of Object.entries(lifted).sort((a, b) => b[1] - a[1])) lines.push(`  ${c}x  ${n}`);
+      lines.push('');
+    }
+
     const noteDates = dates.filter(d => allNotes[d]);
     if (noteDates.length) {
       lines.push('SYMPTOM NOTES');
@@ -402,7 +419,7 @@ export async function renderHip(app) {
 
   function weekNum() {
     if (!started) return null;
-    const days = Math.floor((Date.now() - new Date(started + 'T12:00:00')) / 864e5);
+    const days = Math.round((new Date(day + 'T12:00:00') - new Date(started + 'T12:00:00')) / 864e5);
     return Math.max(1, Math.floor(days / 7) + 1);
   }
 
@@ -870,11 +887,13 @@ export async function renderHip(app) {
   function sideHipHTML() {
     const extra = custom.filter(c => c.sideHip).map(c => c.id);
     // allLogs is the load-time snapshot; overlay today's live check-offs.
-    const logs = { ...allLogs, [day]: completed };
+    // Moves credited from a workout are left out: the workout count below already has them.
+    const own = Object.fromEntries(Object.entries(completed).filter(([id, v]) => v && !(credited[id] && allLogs[day]?.[id] === undefined)));
+    const logs = { ...allLogs, [day]: own };
     const now = new Date();
     const lastWeek = new Date(now); lastWeek.setDate(now.getDate() - 7);
-    const thisN = sideHipCount(logs, now, extra) + new Set(liftSideHip).size;
-    const lastN = sideHipCount(logs, lastWeek, extra);
+    const thisN = sideHipCount(logs, now, extra) + liftSideHip;
+    const lastN = sideHipCount(logs, lastWeek, extra) + liftSideHipLast;
     // Planned: the side-hip moves in your active plan's week, plus Pelvic Reset's daily side-hip hold.
     const dailySide = (SECTIONS.find(x => x.id === 'pelvic-reset')?.exercises || []).filter(e => SIDE_HIP_IDS.has(e.id)).length * 7;
     const planned = planHip ? planHip.days.reduce((n, d) => n + d.side, 0) + dailySide : plannedSideHip(now);
@@ -1097,9 +1116,15 @@ export async function renderHip(app) {
       await pref('hip_surgery_procedure', surgeryProc || null);
     });
 
-    // Saved on change (blur/enter), and the card re-renders so the % updates.
+    // Saved on change. The card re-renders (so the % updates) once you leave the boxes: doing it between
+    // boxes would close the keyboard and drop the one you just tapped.
+    let checkDirty = false;
     app.querySelectorAll('[data-check]').forEach(inp => {
-      inp.addEventListener('change', async () => { await saveCheck(inp.dataset.check, inp.dataset.cside, inp.value.trim()); mount(); });
+      inp.addEventListener('change', () => { checkDirty = true; saveCheck(inp.dataset.check, inp.dataset.cside, inp.value.trim()); });
+      inp.addEventListener('blur', () => setTimeout(() => {
+        if (checkDirty && inp.isConnected && !document.activeElement?.matches?.('[data-check], textarea, input')) mount();
+      }, 250));
+      inp.addEventListener('keydown', (e) => { if (e.key === 'Enter') inp.blur(); });
     });
 
     const $note = app.querySelector('#hip-note');

@@ -109,3 +109,24 @@ superset video goes full screen. Still open: kg setting, Apple Health / Google F
 | 9 | "Welcome back" on Home after 7+ days off (first week at ~90%, fewer sets) | S |
 | 10 | Workout past midnight stays one session; video "Open on YouTube" fallback when a stream fails | S |
 | later | kg setting · pain flag offers a swap on the spot · Apple Health export | — |
+
+## Second audit: calories, Hip tab, basketball week, Lean & Tone, plan builders (v231, 2026-12-25)
+
+Fixed:
+- Body-fat calculator fed inches into the metric Navy formula (38/16/70 in gave 16%, should be 23%).
+- "Actual TDEE" had the sign backwards (losing weight lowered it), counted unlogged days as 0 kcal and assumed
+  7 days whatever the gap. Now one function (`actualTdee` in `src/lib/tdee.js`), 5+ days apart, 3+ logged days.
+- Build My Plan ignored your equipment (66 of 85 default picks didn't fit the home kit); holds in rep slots.
+- Generator: Regenerate dropped the coach data; swapping kept the old move's reps/seconds.
+- Hip tab: last week's side-hip count left out workouts, today's could count a move twice, Hip Check closed the
+  keyboard between boxes, the PT summary left out hip moves done in workouts.
+- Basketball logged in Activity after Finish game counted the game's estimate twice.
+- Today's card on a combined Saturday (Day 3 + Day 4's circuit) showed 17 moves, not 22.
+
+Checked, no change needed: a full basketball week incl. missed games; all 24 Lean & Tone days; its 96 videos
+load and their titles match; 2,700 generated plans.
+
+Open:
+- Activity level already includes gym days, and logged exercise is added on top (needs the user's decision).
+- Body-fat calculator uses the men's formula for everyone (women's needs a hip measurement).
+- Hip-tab level-ups can't be reached: every move that has them is in Sessions A/B, hidden since v207.

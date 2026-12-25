@@ -6,7 +6,7 @@ import { HOME_DEFAULT } from '../lib/gym_swap.js';
 import { loadCatalogs } from '../lib/static_data.js';
 import { startPlan, getActivePlan, getAllPlans, endPlan, currentWeek, planProgress } from '../lib/plans.js';
 import { toast, openSheet, navigate } from '../app.js';
-import { SPLIT_TEMPLATES, AB_SLOTS, suggestForSlot, autoFillDay } from '../lib/plan_builder.js';
+import { SPLIT_TEMPLATES, AB_SLOTS, suggestForSlot, autoFillDay, fitsKit } from '../lib/plan_builder.js';
 import { pref, getAll } from '../db.js';
 import { learnProfile, profileSummary } from '../lib/learn.js';
 import { comparePlan, compareLine } from '../lib/compare.js';
@@ -465,19 +465,23 @@ function openPlanBuilder(allExercises, onSave) {
       `).join('')}
     `;
     sheet.querySelectorAll('.list-item').forEach(item => {
-      item.onclick = () => {
+      item.onclick = async () => {
+        const kit = (await pref('equipment')) || HOME_DEFAULT;
         close(false);   // the customizer opens straight after — see openSheet's close() note
         const template = SPLIT_TEMPLATES[item.dataset.key];
-        openPlanCustomizer(template, allExercises, onSave);
+        openPlanCustomizer(template, allExercises, onSave, kit);
       };
     });
   });
 }
 
-function openPlanCustomizer(template, allExercises, onSave) {
+function openPlanCustomizer(template, allExercises, onSave, kit) {
   // Build initial exercise picks for all days
   // Only days that repeat the same slots (Full Body A/B/C) rotate picks; Upper and Lower days take the best fit.
   const favs = new Set(favorites());
+  // Picks use the equipment you have; the swap list still offers the rest, last and labelled.
+  const everything = allExercises;
+  allExercises = allExercises.filter(e => fitsKit(e, kit));
   const daySlots = template.days.map((day, di) => autoFillDay(day, allExercises,
     template.days.filter(d => d.slots === day.slots).length > 1 ? di : 0, favs));
   // per-day ab finisher: array of { label, muscle, sets, reps, picked }
@@ -508,7 +512,10 @@ function openPlanCustomizer(template, allExercises, onSave) {
         };
         item.onclick = (e) => {
           if (e.target.dataset.removeAb != null) return;
-          const options = suggestForSlot(slot.muscle, allExercises, new Set(), slot.label, new Set(favorites()));
+          // Not the moves already on this day: picking one twice gave two rows of the same exercise.
+          const onDay = new Set([...daySlots[currentDay], ...abSlots[currentDay]].filter(s => s !== slot).map(s => s.picked).filter(Boolean));
+          const ranked = suggestForSlot(slot.muscle, everything, onDay, slot.label, new Set(favorites()));
+          const options = [...ranked.filter(e => fitsKit(e, kit)), ...ranked.filter(e => !fitsKit(e, kit))];
           openSheet((s2, close2) => {
             s2.innerHTML = `
               <h2>${slot.label}</h2>
@@ -517,7 +524,7 @@ function openPlanCustomizer(template, allExercises, onSave) {
                 <div class="list-item" data-name="${e.name.replace(/"/g, '&quot;')}" style="cursor:pointer">
                   <div style="flex:1">
                     <div class="list-item-title">${e.name}</div>
-                    <div class="list-item-meta">${e.video_url ? '▶ video' : ''}</div>
+                    <div class="list-item-meta">${fitsKit(e, kit) ? '▶ video' : `Needs ${(e.equipment || []).filter(q => q !== 'bodyweight' && !kit.includes(q)).map(q => EQUIPMENT_LABEL[q] || q).join(', ')}`}</div>
                   </div>
                   ${slot.picked === e.name ? '<span class="pill accent">current</span>' : ''}
                 </div>
@@ -565,7 +572,7 @@ function openPlanCustomizer(template, allExercises, onSave) {
 
       sheet.querySelector('#add-abs').onclick = () => {
         // Auto-fill 3 ab slots with distinct exercises
-        const used = new Set(abs.map(s => s.picked).filter(Boolean));
+        const used = new Set([...slots, ...abs].map(s => s.picked).filter(Boolean));
         const newAbs = AB_SLOTS.map(s => {
           const options = suggestForSlot('abs', allExercises, used, '', new Set(favorites()));
           const pick = options[0] || null;
@@ -713,12 +720,13 @@ async function openGeneratorWizard(onSaved) {
 
 async function openGeneratedPreview(plan, ctx, onSaved) {
   const { exercises, rules } = ctx;
-  const vsCoaches = compareLine(comparePlan(plan, await loadLearned(), plan.generated?.goal), muscleLabel);
+  const learned = await loadLearned();
   const byName = new Map(exercises.map(e => [e.name, e]));
   let week = 1;
   openSheet((sheet, close) => {
     const paint = () => {
       const w = plan.weeks.find(x => x.week_num === week);
+      const vsCoaches = compareLine(comparePlan(plan, learned, plan.generated?.goal), muscleLabel);
       const summary = Object.entries(plan.summary).sort((a, b) => b[1] - a[1])
         .map(([m, n]) => `<span class="pill" style="font-size:11px;text-transform:capitalize">${muscleLabel(m)} ${n}</span>`).join('');
       sheet.innerHTML = `
@@ -751,7 +759,7 @@ async function openGeneratedPreview(plan, ctx, onSaved) {
                 </div><span class="muted" style="font-size:12px">⇄</span></div>`;
             }).join('')}
           </div>`).join('')}
-        <div class="muted" style="font-size:11px;margin:4px 0 10px">Tap an exercise to swap it (changes that day in every week).</div>
+        <div class="muted" style="font-size:11px;margin:4px 0 10px">Tap an exercise to swap it (changes that day in every week that uses it).</div>
         <button class="btn" id="gp-save">Save & start</button>
         <div style="display:flex;gap:8px;margin-top:8px">
           <button class="btn secondary" id="gp-again" style="flex:1">Regenerate</button>
@@ -762,17 +770,18 @@ async function openGeneratedPreview(plan, ctx, onSaved) {
         plan.name = sheet.querySelector('#gp-name').value;
         const cur = byName.get(r.dataset.name);
         const have = plan.generated.equipment;
-        const alts = rankSimilar(cur, exercises.filter(e => (e.equipment || []).every(q => q === 'bodyweight' || have.includes(q))), { have, limit: 15 });
+        const alts = rankSimilar(cur, exercises.filter(e => (e.equipment || []).every(q => q === 'bodyweight' || have.includes(q))), { have, limit: 15 })
+          .filter(e => !w.days.find(d => d.day_num === +r.dataset.day)?.exercises.some(x => x.name === e.name));
         openSheet((s2, close2) => {
           s2.innerHTML = `<h2>Swap ${r.dataset.name}</h2><div class="muted" style="margin-bottom:8px">Same movement first, then same muscle · your equipment</div>
             ${alts.map(e => `<div class="list-item" data-alt="${e.name.replace(/"/g, '&quot;')}" style="cursor:pointer">
               <div style="flex:1"><div class="list-item-title">${e.name}</div><div class="list-item-meta" style="text-transform:capitalize">${tagLine(e)}</div></div></div>`).join('') || '<div class="empty">No close matches with your equipment</div>'}`;
-          s2.querySelectorAll('[data-alt]').forEach(a => a.onclick = () => { swapInPlan(plan, +r.dataset.day, r.dataset.name, a.dataset.alt); close2(); paint(); });
+          s2.querySelectorAll('[data-alt]').forEach(a => a.onclick = () => { swapInPlan(plan, +r.dataset.day, r.dataset.name, a.dataset.alt, byName.get(a.dataset.alt)); close2(); paint(); });
         });
       });
       sheet.querySelector('#gp-again').onclick = () => {
         const g = plan.generated;
-        const fresh = generatePlan({ ...g, seed: (g.seed || 1) + 1 }, { exercises, rules, hasVideo });
+        const fresh = generatePlan({ ...g, seed: (g.seed || 1) + 1 }, { exercises, rules, hasVideo, learned });
         Object.assign(plan, fresh, { name: sheet.querySelector('#gp-name').value });
         paint();
       };

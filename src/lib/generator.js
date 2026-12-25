@@ -793,11 +793,22 @@ export function generatePlan(params, { exercises, rules, hasVideo = (e) => !!e.v
   };
 }
 
-/** Replace one exercise everywhere it appears on the same day number (all weeks). */
-export function swapInPlan(plan, dayNum, oldName, newName) {
+/**
+ * Replace one exercise everywhere it appears on the same day number (all weeks). With the new move's catalog
+ * entry, its dose follows: a hold gets seconds, a rep move gets reps, and "each side" matches the move.
+ */
+export function swapInPlan(plan, dayNum, oldName, newName, e = null) {
   for (const w of plan.weeks) for (const d of w.days) {
     if (d.day_num !== dayNum) continue;
-    for (const x of d.exercises) if (x.name === oldName) x.name = newName;
+    for (const x of d.exercises) if (x.name === oldName) {
+      x.name = newName;
+      if (x.why) x.why = 'Your pick';
+      if (!e || e.role === 'conditioning') continue;
+      const hold = TIMED.test(newName) || e.pattern === 'isometric' || e.pattern === 'balance';
+      if (hold && x.reps) { x.time = '30s'; x.reps = null; }
+      else if (!hold && x.time && !x.reps) { x.reps = '10-12'; x.time = null; }
+      if (x.reps && /^[\d-]+( each side)?$/.test(x.reps)) x.reps = x.reps.replace(' each side', '') + (e.unilateral ? ' each side' : '');
+    }
   }
   return plan;
 }
