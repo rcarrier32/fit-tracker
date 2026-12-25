@@ -1,5 +1,5 @@
 /** Body-fat formula and "actual TDEE" (src/lib/tdee.js): node data/check_calories.mjs */
-import { bfPctNavy, actualTdeeForWeek, actualTdee, profile } from '../src/lib/tdee.js';
+import { bfPctNavy, actualTdeeForWeek, actualTdee, profile, DAY_LEVELS } from '../src/lib/tdee.js';
 let bad = 0;
 const ok = (n, c) => { if (!c) { bad++; console.log('FAIL', n); } };
 // The published inches version of the US Navy formula (men) must agree with ours.
@@ -20,4 +20,9 @@ ok('two food days → none', actualTdee(lost, food(1, 2), T) === null);
 ok('weigh-ins 2 days apart → none', actualTdee([{ date: d(2), weight_lb: 203 }, { date: d(0), weight_lb: 200 }], food(1, 2, 3), T) === null);
 ok('5-day span uses 5 days', actualTdee([{ date: d(5), weight_lb: 201 }, { date: d(0), weight_lb: 200 }], food(1, 2, 3), T)?.tdee === 2700);
 ok('losing 1 lb/week = 500 under maintenance', (() => { const p = profile({ weight_lb: 200, bf_pct: 25, weekly_change_lb: -1 }); return p.maintenance - p.target_calories === 500; })());
+// v232: the day level replaces the old activity level; without one the old budget stays.
+const P = { weight_lb: 200, bf_pct: 20, activity_level: 'moderate', weekly_change_lb: -1 };
+ok('not picked yet → old budget', profile(P).maintenance === Math.round(profile({ ...P, day_level: 'desk' }).maintenance / 1.2 * 1.55) || Math.abs(profile(P).maintenance / 1.55 - profile({ ...P, day_level: 'desk' }).maintenance / 1.2) < 1);
+ok('desk ≈ 1.2 × BMR', Math.abs(profile({ ...P, day_level: 'desk' }).maintenance - 1.2 * (370 + 21.6 * 160 / 2.20462)) < 1);
+ok('levels go up', DAY_LEVELS.every((l, i, a) => !i || l.mult > a[i - 1].mult));
 console.log(bad ? `${bad} failed` : 'calories: all passed'); process.exit(bad ? 1 : 0);

@@ -16,7 +16,7 @@ function macroPercents(p, c, f) {
     f: Math.round(fCal / total * 100),
   };
 }
-import { profile, actualTdee } from '../lib/tdee.js';
+import { profile, actualTdee, DAY_LEVELS, LOW_TARGET } from '../lib/tdee.js';
 import { navigate, openSheet, toast } from '../app.js';
 import { openScheduleEditor, todaysWorkout, dailyWorkout, DAILY_ID, selectSingleProgram, positionLabel, programName, catchUpOffer, setCatchUp } from './schedule.js';
 import { dailyStreak, activeStreak, dailyState, rowTarget, prevDay } from '../lib/daily_card.js';
@@ -324,6 +324,24 @@ function renderTrendCard(t) {
     </div>`;
 }
 
+const lowNote = (target) => target < LOW_TARGET ? ' That is very low: pick a slower rate of loss.' : '';
+
+/** Asked once (v232): the old activity level counted gym days that logged exercise adds again. */
+function dayLevelCard(p) {
+  if (p.day_level || p.activity_level === 'sedentary') return '';   // Sedentary never had gym days in it: same as Desk job
+  const now = profile(p).target_calories;
+  return `
+    <div class="card" id="day-level">
+      <h2 style="margin:0">What's your day like outside the gym?</h2>
+      <div class="muted" style="margin:6px 0 10px;font-size:13px">Your ${now} kcal budget already includes gym days, and logged exercise is added again on top. Pick your normal day and exercise will count once.</div>
+      ${DAY_LEVELS.map(l => { const t = profile({ ...p, day_level: l.id }).target_calories; return `
+        <button class="btn ghost" data-day-level="${l.id}" style="margin-top:6px;text-align:left;display:flex;justify-content:space-between;align-items:center;gap:10px">
+          <span><strong>${l.label}</strong><br><span class="muted" style="font-size:12px">${l.hint}</span></span>
+          <span style="font-size:13px;white-space:nowrap">${t} kcal</span></button>`; }).join('')}
+      <div class="muted" style="font-size:12px;margin-top:10px">Plus the exercise you log. For workouts, enter your watch calories when you finish.</div>
+    </div>`;
+}
+
 export async function renderHome(app) {
   const userProfile = await pref('profile');
   if (!userProfile) {
@@ -502,6 +520,7 @@ export async function renderHome(app) {
         border:1px solid var(--border);background:var(--bg-input);color:var(--fg);font-size:18px;cursor:pointer">👤</button>
     </div>
     ${backupNudge}
+    ${dayLevelCard(userProfile)}
     ${layout.order.filter(id => !layout.hidden.has(id)).map(id => cards[id] || '').join('\n')}
   `;
 
@@ -551,6 +570,13 @@ export async function renderHome(app) {
     }
     navigate('workout');
   };
+  app.querySelectorAll('[data-day-level]').forEach(b => b.onclick = async () => {
+    const next = { ...((await pref('profile')) || {}), day_level: b.dataset.dayLevel };
+    await pref('profile', next);
+    const t = profile(next).target_calories;
+    toast(`Budget: ${t} kcal + logged exercise.${lowNote(t)}`, 3500);
+    renderHome(app);
+  });
   app.querySelectorAll('[data-game]').forEach(b => b.onclick = async () => {
     const v = b.dataset.game;
     if (v === 'warmup') return navigate('routine/basketball_warmup');
@@ -1002,6 +1028,7 @@ async function showOnboarding(app) {
   const existing = (await pref('profile')) || {};
   const isEdit = !!existing.weight_lb;
 
+  const dayLevel = existing.day_level || (existing.activity_level === 'sedentary' ? 'desk' : '');
   const RATE_OPTS = [
     [-2,    'Lose 2 lb/week — aggressive cut'],
     [-1.5,  'Lose 1.5 lb/week'],
@@ -1016,7 +1043,7 @@ async function showOnboarding(app) {
 
   app.innerHTML = `
     <h1>${isEdit ? 'Edit Profile' : 'Welcome'}</h1>
-    <div class="muted" style="margin-bottom:14px">These set your calorie budget. A desk job + 4 gym days = Moderate.</div>
+    <div class="muted" style="margin-bottom:14px">These set your calorie budget. Exercise you log is added on top.</div>
     <div class="card">
       <label>Current weight (lb)</label>
       <input type="number" id="weight" value="${existing.weight_lb || 200}" inputmode="decimal">
@@ -1028,13 +1055,10 @@ async function showOnboarding(app) {
       <select id="change">
         ${RATE_OPTS.map(([v, l]) => `<option value="${v}" ${v === closestRate ? 'selected' : ''}>${l}</option>`).join('')}
       </select>
-      <label>Daily activity level (outside the gym)</label>
+      <label for="activity">Your day outside the gym</label>
       <select id="activity">
-        <option value="sedentary" ${existing.activity_level==='sedentary'?'selected':''}>Sedentary — desk job, little movement</option>
-        <option value="light" ${existing.activity_level==='light'?'selected':''}>Light — some walking, 1-3 gym days/week</option>
-        <option value="moderate" ${(!existing.activity_level||existing.activity_level==='moderate')?'selected':''}>Moderate — 3-5 gym days/week</option>
-        <option value="active" ${existing.activity_level==='active'?'selected':''}>Active — hard training 6-7 days/week</option>
-        <option value="very_active" ${existing.activity_level==='very_active'?'selected':''}>Very Active — physical job + daily training</option>
+        ${isEdit && !dayLevel ? '<option value="" selected>Choose one…</option>' : ''}
+        ${DAY_LEVELS.map(l => `<option value="${l.id}" ${(dayLevel || (isEdit ? '' : 'desk')) === l.id ? 'selected' : ''}>${l.label}: ${l.hint}</option>`).join('')}
       </select>
       <div id="cal-preview" class="muted" style="margin-top:10px;font-size:13px;padding:8px;background:var(--bg-input);border-radius:8px"></div>
       <button class="btn" id="save" style="margin-top:14px">Save</button>
@@ -1048,18 +1072,17 @@ async function showOnboarding(app) {
     const act = app.querySelector('#activity').value;
     const chg = +app.querySelector('#change').value;
     if (!w || !bf) return;
-    const bmr = 370 + 21.6 * (w * (1 - bf/100) / 2.20462);
-    const mult = { sedentary:1.20, light:1.375, moderate:1.55, active:1.725, very_active:1.90 }[act] ?? 1.55;
-    const maint = Math.round(bmr * mult);
-    const target = Math.round(maint + (chg * 3500 / 7));
+    if (!act) { app.querySelector('#cal-preview').textContent = 'Choose your day outside the gym to see your target.'; return; }
+    const { maintenance: maint, target_calories: target } = profile({ weight_lb: w, bf_pct: bf, day_level: act, weekly_change_lb: chg });
     const delta = target - maint;
     const deltaStr = delta === 0 ? 'at maintenance' : `${delta > 0 ? '+' : ''}${delta} cal/day`;
-    app.querySelector('#cal-preview').textContent = `Maintenance: ~${maint} kcal → Target: ${target} kcal (${deltaStr})`;
+    app.querySelector('#cal-preview').textContent = `Maintenance: ~${maint} kcal → Target: ${target} kcal (${deltaStr}), plus exercise you log.${lowNote(target)}`;
   }
   app.querySelectorAll('input, select').forEach(el => el.addEventListener('input', updatePreview));
   updatePreview();
 
   app.querySelector('#save').onclick = async () => {
+    if (!app.querySelector('#activity').value) { toast('Choose your day outside the gym'); return; }
     const rate = +app.querySelector('#change').value;
     const heightVal = +app.querySelector('#height').value;
     const profileData = {
@@ -1068,7 +1091,7 @@ async function showOnboarding(app) {
       bf_pct: +app.querySelector('#bf').value,
       ...(heightVal ? { height_in: heightVal } : {}),
       goal: rate < 0 ? 'Lose Fat' : rate > 0 ? 'Gain' : 'Maintain',
-      activity_level: app.querySelector('#activity').value,
+      day_level: app.querySelector('#activity').value,
       weekly_change_lb: rate,
     };
     await pref('profile', profileData);

@@ -6,7 +6,20 @@
  * Outputs: maintenance, target, protein/fat/carbs grams
  */
 
-// Activity multiplier by daily lifestyle (separate from training experience)
+/**
+ * Your day outside the gym (v232). Workouts, games and activities are NOT in here: they're added to the day's
+ * budget when logged, so a level that also covered gym days counted them twice.
+ */
+export const DAY_LEVELS = [
+  { id: 'desk',     mult: 1.20,  label: 'Desk job',               hint: 'sitting most of the day' },
+  { id: 'some',     mult: 1.375, label: 'Some walking',           hint: 'up and about a few hours' },
+  { id: 'feet',     mult: 1.55,  label: 'On your feet all day',   hint: 'teaching, retail, nursing' },
+  { id: 'physical', mult: 1.725, label: 'Physical job',           hint: 'lifting and carrying most of the day' },
+];
+/** Below this a day's target gets a "that's low" note. */
+export const LOW_TARGET = 1200;
+
+// Old levels (before v232), which mixed gym days in. Used only until the day level is picked.
 const ACTIVITY_MULT = {
   sedentary:   1.20,  // desk job, little movement outside gym
   light:       1.375, // light activity / 1-3 days training
@@ -34,9 +47,9 @@ export function bmrMifflin(weight_lb, height_in, age, gender = 'M') {
   return 10 * w_kg + 6.25 * h_cm - 5 * age + (gender === 'M' ? 5 : -161);
 }
 
-export function maintenance(weight_lb, bf_pct, activity_level = 'moderate') {
+export function maintenance(weight_lb, bf_pct, activity_level = 'moderate', day_level = null) {
   const bmr = bmrKatchMcArdle(weight_lb, bf_pct);
-  const mult = ACTIVITY_MULT[activity_level] ?? 1.55;
+  const mult = DAY_LEVELS.find(l => l.id === day_level)?.mult ?? ACTIVITY_MULT[activity_level] ?? 1.55;
   return Math.round(bmr * mult);
 }
 
@@ -67,9 +80,9 @@ export function macros(weight_lb, target_cal, goal = 'Lose Fat') {
 }
 
 export function profile(opts) {
-  const { weight_lb, bf_pct, activity_level = 'moderate', goal = 'Lose Fat', weekly_change_lb } = opts;
+  const { weight_lb, bf_pct, activity_level = 'moderate', day_level = null, goal = 'Lose Fat', weekly_change_lb } = opts;
   const change = weekly_change_lb !== undefined ? weekly_change_lb : GOAL_DEFAULTS[goal].weekly_change_lb;
-  const maint = maintenance(weight_lb, bf_pct, activity_level);
+  const maint = maintenance(weight_lb, bf_pct, activity_level, day_level);
   const target = targetCalories(maint, change);
   return {
     maintenance: maint,
