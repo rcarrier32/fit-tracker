@@ -268,7 +268,9 @@ async function loadZXingReader() {
   if (window.ZXing?.BrowserMultiFormatReader) return window.ZXing.BrowserMultiFormatReader;
   await new Promise((res, rej) => {
     const s = document.createElement('script');
-    s.src = 'https://unpkg.com/@zxing/browser@0.1.5/umd/index.min.js';
+    s.src = 'https://unpkg.com/@zxing/browser@0.1.5/umd/zxing-browser.min.js';
+    s.integrity = 'sha384-ylLhng89kD62+PVK1cjm4rAYg69zDlGrbbSfAE2Eb8Xqf8RoAQCMcRoUXZh7pAPC';
+    s.crossOrigin = 'anonymous';
     s.onload = res;
     s.onerror = rej;
     document.head.appendChild(s);
@@ -1711,18 +1713,14 @@ function openBarcodeScanner(dateKey, onPick) {
       });
     };
 
-    const isSecure = location.protocol === 'https:' || location.hostname === 'localhost';
-
-    if (!isSecure || !('BarcodeDetector' in window)) {
-      video.style.display = 'none';
-      if (!isSecure) {
-        status.innerHTML = `Camera requires HTTPS. <b>Enter the barcode below</b> or take a photo:`;
-      } else {
-        status.innerHTML = `Live scan not supported on this browser. Enter the code manually:`;
-      }
-      // Photo fallback — user takes a photo, we decode via ZXing loaded on demand
+    // Photo fallback: take or pick a photo, decoded by ZXing (loaded on demand)
+    let photoShown = false;
+    function showPhotoButton() {
+      if (photoShown) return;
+      photoShown = true;
       const photoBtn = document.createElement('button');
       photoBtn.className = 'btn secondary';
+      photoBtn.id = 'scan-photo';
       photoBtn.style.marginTop = '8px';
       photoBtn.textContent = '📷 Take photo of barcode';
       const fileInput = document.createElement('input');
@@ -1734,63 +1732,102 @@ function openBarcodeScanner(dateKey, onPick) {
       fileInput.onchange = async () => {
         const file = fileInput.files[0];
         if (!file) return;
+        fileInput.value = '';   // so the same photo can be tried again
         status.textContent = 'Reading barcode…';
+        let code;
         try {
           const ReaderClass = await loadZXingReader();
           if (!ReaderClass) throw new Error('Barcode reader failed to load');
           const img = new Image();
           const objUrl = URL.createObjectURL(file);
-          img.src = objUrl;
-          await new Promise(r => img.onload = r);
+          await new Promise((res, rej) => { img.onload = res; img.onerror = rej; img.src = objUrl; });
           URL.revokeObjectURL(objUrl);
           // Phone cameras produce huge images (12MP+) that ZXing can't decode —
           // scale down to max 1200px on longest side before attempting decode
-          const canvas = document.createElement('canvas');
-          const MAX = 1200;
-          const scale = Math.min(1, MAX / Math.max(img.naturalWidth, img.naturalHeight));
-          canvas.width = Math.round(img.naturalWidth * scale);
-          canvas.height = Math.round(img.naturalHeight * scale);
-          canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
-          const reader = new ReaderClass();
-          const result = await reader.decodeFromCanvas(canvas);
-          await lookupBarcode(result.getText());
+          code = new ReaderClass().decodeFromCanvas(toCanvas(img, img.naturalWidth, img.naturalHeight, 1200)).getText();
         } catch (e) {
-          status.textContent = `Couldn't read barcode — try manual entry below.`;
+          status.textContent = `Couldn't read that photo. Try again closer up, or type the number below.`;
+          return;
         }
+        scanning = false;
+        await lookupBarcode(code);
       };
-      status.after(photoBtn);
+      video.after(photoBtn);
       photoBtn.after(fileInput);
+    }
+
+    function toCanvas(src, w, h, max) {
+      const canvas = document.createElement('canvas');
+      const scale = Math.min(1, max / Math.max(w, h));
+      canvas.width = Math.round(w * scale);
+      canvas.height = Math.round(h * scale);
+      canvas.getContext('2d').drawImage(src, 0, 0, canvas.width, canvas.height);
+      return canvas;
+    }
+
+    function found(code) {
+      if (!scanning) return;
+      scanning = false;
+      status.textContent = `Found: ${code}`;
+      lookupBarcode(code);
+    }
+
+    // Second reader for the live picture: the phone's own can be missing without saying so
+    // (it just never finds anything).
+    async function scanWithZXing() {
+      let reader;
+      try {
+        const ReaderClass = await loadZXingReader();
+        reader = new ReaderClass();
+      } catch { return; }   // offline: the photo button and typing are already on screen
+      while (scanning) {
+        try {
+          if (video.videoWidth) found(reader.decodeFromCanvas(toCanvas(video, video.videoWidth, video.videoHeight, 1000)).getText());
+        } catch { /* no barcode in this frame */ }
+        await new Promise(r => setTimeout(r, 250));
+      }
+    }
+
+    if (!navigator.mediaDevices?.getUserMedia) {
+      video.style.display = 'none';
+      status.textContent = `The camera isn't available here. Take a photo, or type the number below.`;
+      showPhotoButton();
       return;
     }
 
     (async () => {
       try {
-        stream = await navigator.mediaDevices.getUserMedia({
-          video: { facingMode: 'environment' }
-        });
-        video.srcObject = stream;
-        const detector = new BarcodeDetector({
-          formats: ['ean_13', 'ean_8', 'upc_a', 'upc_e', 'code_128']
-        });
-        status.textContent = 'Point at a barcode...';
+        const s = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment' } });
+        if (!sheet.isConnected) { s.getTracks().forEach(t => t.stop()); return; }   // cancelled while asking
+        stream = s;
         scanning = true;
-        async function tick() {
+        video.srcObject = stream;
+        status.textContent = 'Point at a barcode...';
+        let detector = null;
+        try {
+          detector = new BarcodeDetector({ formats: ['ean_13', 'ean_8', 'upc_a', 'upc_e', 'code_128'] });
+        } catch { /* not in this browser */ }
+        const tick = async () => {
           if (!scanning) return;
           try {
             const codes = await detector.detect(video);
-            if (codes && codes[0]) {
-              scanning = false;
-              const code = codes[0].rawValue;
-              status.textContent = `Found: ${code}`;
-              await lookupBarcode(code);
-              return;
-            }
-          } catch {}
+            if (codes[0]) { found(codes[0].rawValue); return; }
+          } catch { /* camera not ready yet */ }
           requestAnimationFrame(tick);
-        }
-        video.addEventListener('loadedmetadata', tick);
+        };
+        if (detector) tick();
+        setTimeout(() => {
+          if (!scanning) return;
+          if (detector) status.textContent = 'Still looking… hold it steady and fill the picture, take a photo, or type the number below.';
+          showPhotoButton();
+          scanWithZXing();
+        }, detector ? 5000 : 0);
       } catch (e) {
-        status.textContent = `Camera error: ${e.message}. Use manual entry below.`;
+        video.style.display = 'none';
+        status.textContent = e.name === 'NotAllowedError'
+          ? 'The camera is blocked for this app. Allow it in the browser settings, take a photo, or type the number below.'
+          : `Camera error: ${e.message}. Take a photo, or type the number below.`;
+        showPhotoButton();
       }
     })();
 
