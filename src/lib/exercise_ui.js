@@ -60,7 +60,7 @@ function thumbHTML(ex) {
           style="width:100%;height:100%;object-fit:cover;display:block">
         <div style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);
           width:24px;height:24px;border-radius:50%;background:rgba(0,0,0,0.65);
-          display:flex;align-items:center;justify-content:center;font-size:9px;color:#fff;
+          display:flex;align-items:center;justify-content:center;font-size:11px;color:#fff;
           border:1px solid rgba(255,255,255,0.3)">▶</div>
       </div>`;
   }
@@ -97,17 +97,17 @@ export function exerciseRowHTML(ex, o = {}) {
             overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(ex.name)}</div>
           ${ex.optional ? `<span style="font-size:8.5px;padding:1px 4px;border-radius:3px;
             border:1px solid rgba(255,255,255,0.12);color:#64748b;flex-shrink:0">OPTIONAL</span>` : ''}
-          ${ex.warning ? `<span style="font-size:10px;color:#fca5a5;flex-shrink:0">⚠</span>` : ''}
+          ${ex.warning ? `<span style="font-size:12px;color:#fca5a5;flex-shrink:0">⚠</span>` : ''}
         </div>
-        ${o.badge ? `<div style="font-size:9.5px;color:${accent};margin-top:2px;letter-spacing:0.04em">${esc(o.badge)}</div>` : ''}
-        ${rx ? `<div style="font-size:11px;color:#94a3b8;margin-top:3px;line-height:1.3;
+        ${o.badge ? `<div style="font-size:12px;color:${accent};margin-top:2px;letter-spacing:0.04em">${esc(o.badge)}</div>` : ''}
+        ${rx ? `<div style="font-size:13px;color:#94a3b8;margin-top:3px;line-height:1.3;
           overflow:hidden;text-overflow:ellipsis;white-space:nowrap">
           ${esc(rx)}${o.edited ? ` <span style="color:${accent}">✎</span>` : ''}</div>` : ''}
         ${sets.length > 1 ? `
           <div style="display:flex;gap:3px;margin-top:5px;align-items:center">
             ${sets.map(d => `<span style="width:14px;height:3px;border-radius:2px;
               background:${d ? accent : 'rgba(255,255,255,0.12)'}"></span>`).join('')}
-            <span style="font-size:9.5px;color:#64748b;margin-left:3px">${n}/${sets.length}</span>
+            <span style="font-size:12px;color:#64748b;margin-left:3px">${n}/${sets.length}</span>
           </div>` : ''}
       </div>
       ${o.check === false ? '' : `
@@ -142,7 +142,7 @@ export function wireExerciseRows(root, h) {
 function levelBarHTML(l, accent) {
   const n = l.steps.length;
   const btn = (step, label, on) => `<button data-step="${step}" ${on ? '' : 'disabled'}
-    style="flex-shrink:0;padding:7px 10px;border-radius:8px;font-size:12px;font-weight:700;
+    style="flex-shrink:0;padding:7px 10px;border-radius:8px;font-size:13px;font-weight:700;
       cursor:${on ? 'pointer' : 'default'};opacity:${on ? 1 : 0.3};
       background:transparent;border:1px solid ${accent}55;color:${accent}">${label}</button>`;
   return `
@@ -151,9 +151,9 @@ function levelBarHTML(l, accent) {
       border:1px solid ${l.ready ? accent + '88' : 'rgba(255,255,255,0.08)'}">
       ${btn(l.current - 1, '‹ Easier', l.current > 0)}
       <div style="flex:1;min-width:0;text-align:center">
-        <div style="font-size:10px;letter-spacing:0.1em;color:${accent};font-weight:700">LEVEL ${l.current + 1} OF ${n}</div>
-        ${l.ready ? `<div style="font-size:10.5px;color:${accent};margin-top:1px">Ready to move up ↑</div>`
-          : `<div style="font-size:10.5px;color:#64748b;margin-top:1px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(l.name)}</div>`}
+        <div style="font-size:12px;letter-spacing:0.1em;color:${accent};font-weight:700">LEVEL ${l.current + 1} OF ${n}</div>
+        ${l.ready ? `<div style="font-size:12.5px;color:${accent};margin-top:1px">Ready to move up ↑</div>`
+          : `<div style="font-size:12.5px;color:#64748b;margin-top:1px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(l.name)}</div>`}
       </div>
       ${btn(l.current + 1, 'Harder ›', l.current < n - 1)}
     </div>`;
@@ -165,8 +165,8 @@ function ladderHTML(l, accent) {
     <div style="margin-top:16px;padding:10px 12px;border-radius:10px;background:rgba(255,255,255,0.03);
       border:1px solid ${l.ready ? accent + '66' : 'rgba(255,255,255,0.08)'}">
       <div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px">
-        <div style="font-size:10px;letter-spacing:0.12em;color:#64748b;font-weight:700">ALL VERSIONS</div>
-        <div style="font-size:10.5px;color:#64748b">${esc(l.name)}</div>
+        <div style="font-size:12px;letter-spacing:0.12em;color:#64748b;font-weight:700">ALL VERSIONS</div>
+        <div style="font-size:12.5px;color:#64748b">${esc(l.name)}</div>
       </div>
       <div style="display:flex;flex-direction:column;gap:5px;margin-top:8px">
         ${l.steps.map((st, i) => {
@@ -175,13 +175,13 @@ function ladderHTML(l, accent) {
             padding:7px 9px;border-radius:8px;cursor:${cur ? 'default' : 'pointer'};
             background:${cur ? accent + '1f' : 'transparent'};
             border:1px solid ${cur ? accent + '88' : 'rgba(255,255,255,0.07)'};color:${cur ? '#f1f5f9' : '#94a3b8'}">
-            <span style="width:18px;font-size:10px;font-weight:800;color:${cur ? accent : '#475569'}">${i + 1}</span>
-            <span style="flex:1;font-size:12.5px;font-weight:${cur ? 700 : 500}">${esc(st.name)}</span>
-            <span style="font-size:10px;color:${cur ? accent : '#475569'}">${cur ? 'NOW' : i < l.current ? 'easier' : 'harder'}</span>
+            <span style="width:18px;font-size:12px;font-weight:800;color:${cur ? accent : '#475569'}">${i + 1}</span>
+            <span style="flex:1;font-size:14px;font-weight:${cur ? 700 : 500}">${esc(st.name)}</span>
+            <span style="font-size:12px;color:${cur ? accent : '#475569'}">${cur ? 'NOW' : i < l.current ? 'easier' : 'harder'}</span>
           </button>`;
         }).join('')}
       </div>
-      ${l.note ? `<div style="font-size:11.5px;color:${l.ready ? accent : '#94a3b8'};margin-top:8px;line-height:1.45">${esc(l.note)}</div>` : ''}
+      ${l.note ? `<div style="font-size:13px;color:${l.ready ? accent : '#94a3b8'};margin-top:8px;line-height:1.45">${esc(l.note)}</div>` : ''}
     </div>`;
 }
 
@@ -212,8 +212,8 @@ function videoBlockHTML(ex, { full = false } = {}) {
   const label = l?.source === 'pjf' ? 'PJF Performance demo' : l?.source === 'trainheroic' ? 'TrainHeroic demo' : l?.source === 'hoopstudy' ? 'HoopStudy demo' : l ? 'Your program\'s demo' : '';
   const clipAttrs = clip ? `data-start="${clip.start}" data-end="${clip.end}"` : '';
   const clipLine = clip ? `✂ ${mmss(clip.start)}–${mmss(clip.end)} <button class="clip-full" type="button"
-    style="background:none;border:none;padding:0;color:#7dd3fc;font-size:10.5px;cursor:pointer">full video</button>` : '';
-  const note = (t) => (t || clipLine) ? `<div style="font-size:10.5px;color:#64748b;margin-top:5px;line-height:1.35">${[t, clipLine].filter(Boolean).join(' · ')}</div>` : '';
+    style="background:none;border:none;padding:0;color:#7dd3fc;font-size:12.5px;cursor:pointer">full video</button>` : '';
+  const note = (t) => (t || clipLine) ? `<div style="font-size:12.5px;color:#64748b;margin-top:5px;line-height:1.35">${[t, clipLine].filter(Boolean).join(' · ')}</div>` : '';
   let body;
   if (l?.v) {
     body = `<div class="ex-video">
@@ -247,7 +247,7 @@ function videoBlockHTML(ex, { full = false } = {}) {
     body = `<a href="${esc(href)}" target="_blank" rel="noopener noreferrer"
       style="display:flex;align-items:center;justify-content:center;gap:8px;height:96px;
         width:100%;border-radius:10px;background:#0f172a;
-        border:1px dashed rgba(255,255,255,0.15);color:#94a3b8;text-decoration:none;font-size:12px">
+        border:1px dashed rgba(255,255,255,0.15);color:#94a3b8;text-decoration:none;font-size:13px">
       ▶ ${ex.link || ex.video_url ? 'Open video link' : 'Search YouTube for a demo'}
     </a>`;
   }
@@ -282,7 +282,7 @@ function coachCuesHTML(ex, accent) {
   const c = getCachedSync()?.exerciseByName?.get(String(ex.name).toLowerCase());
   if (!c?.cues?.length) return '';
   return `
-    <div style="font-size:10px;letter-spacing:0.12em;color:#64748b;font-weight:700;margin:16px 0 6px">COACHING NOTES${c.credit ? ` · ${esc(c.credit.toUpperCase())}` : ''}</div>
+    <div style="font-size:12px;letter-spacing:0.12em;color:#64748b;font-weight:700;margin:16px 0 6px">COACHING NOTES${c.credit ? ` · ${esc(c.credit.toUpperCase())}` : ''}</div>
     <div style="display:flex;flex-direction:column;gap:5px">
       ${c.cues.map(t => `
         <div style="font-size:13px;color:#cbd5e1;display:flex;gap:7px;line-height:1.45">
@@ -299,13 +299,13 @@ function pjfNotesHTML(ex, accent) {
   const lines = l.notes.flatMap(n => n.split(/\s(?=-[A-Z])|\s(?=Level \d+ =)/).map(t => t.replace(/^-/, '').trim()))
     .filter(Boolean);
   return `
-    <div style="font-size:10px;letter-spacing:0.12em;color:#64748b;font-weight:700;margin:16px 0 6px">${l.source === "trainheroic" ? "TRAINHEROIC" : l.source === "pjf" ? "PJF" : "PROGRAM"} COACHING NOTES</div>
+    <div style="font-size:12px;letter-spacing:0.12em;color:#64748b;font-weight:700;margin:16px 0 6px">${l.source === "trainheroic" ? "TRAINHEROIC" : l.source === "pjf" ? "PJF" : "PROGRAM"} COACHING NOTES</div>
     <div style="display:flex;flex-direction:column;gap:5px">
       ${lines.map(c => `
         <div style="font-size:13px;color:#cbd5e1;display:flex;gap:7px;line-height:1.45">
           <span style="flex-shrink:0;font-weight:700;color:${accent}">→</span><span>${esc(c)}</span>
         </div>`).join('')}
-      ${l.alts.length ? `<div style="font-size:12px;color:#94a3b8;margin-top:4px">
+      ${l.alts.length ? `<div style="font-size:13px;color:#94a3b8;margin-top:4px">
         <span style="font-weight:700">EASIER OPTION · </span>${l.alts.map(esc).join(', ')}</div>` : ''}
     </div>`;
 }
@@ -412,17 +412,17 @@ export function openExerciseDetail(ex, o = {}) {
       <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:8px;margin-top:12px">
         <div style="min-width:0">
           <h2 style="margin:0;font-size:18px;line-height:1.25">${esc(ex.name)}</h2>
-          ${ex.subtitle ? `<div style="font-size:12px;color:#94a3b8;margin-top:3px;line-height:1.4">${esc(ex.subtitle)}</div>` : ''}
+          ${ex.subtitle ? `<div style="font-size:13px;color:#94a3b8;margin-top:3px;line-height:1.4">${esc(ex.subtitle)}</div>` : ''}
         </div>
-        <div style="display:flex;align-items:center;gap:6px;flex-shrink:0">
-          ${ex.source ? `<span style="font-size:9px;padding:2px 6px;border-radius:4px;
+        <div style="display:flex;align-items:center;gap:0;margin-top:-9px;flex-shrink:0">
+          ${ex.source ? `<span style="font-size:11px;padding:2px 6px;border-radius:4px;
             border:1px solid rgba(255,255,255,0.1);color:#64748b;white-space:nowrap">${esc(ex.source)}</span>` : ''}
           ${o.onSwap ? `<button class="ex-swap"  type="button" aria-label="Swap exercise" title="Swap"
-                style="background:none;border:none;color:#64748b;font-size:17px;line-height:1;padding:2px 4px;cursor:pointer">🔄</button>` : ''}
+                style="background:none;border:none;color:#64748b;font-size:19px;line-height:1;min-width:42px;min-height:42px;padding:0;cursor:pointer">🔄</button>` : ''}
           <button class="ex-fav" type="button" aria-label="Favourite" aria-pressed="${isFav(ex.name)}"
-            style="background:none;border:none;font-size:20px;line-height:1;padding:2px 4px;cursor:pointer;color:${isFav(ex.name) ? '#f472b6' : '#64748b'}">${isFav(ex.name) ? '♥' : '♡'}</button>
+            style="background:none;border:none;font-size:22px;line-height:1;min-width:42px;min-height:42px;padding:0;cursor:pointer;color:${isFav(ex.name) ? '#f472b6' : '#64748b'}">${isFav(ex.name) ? '♥' : '♡'}</button>
           ${sheetVideo(ex).src || o.menu?.length || o.onMore ? `<button class="ex-more" type="button" aria-label="More options"
-            style="background:none;border:none;color:#64748b;font-size:18px;line-height:1;padding:2px 4px;cursor:pointer">⋯</button>` : ''}
+            style="background:none;border:none;color:#64748b;font-size:20px;line-height:1;min-width:42px;min-height:42px;padding:0;cursor:pointer">⋯</button>` : ''}
         </div>
       </div>
       <div class="ex-more-menu" hidden></div>
@@ -431,10 +431,10 @@ export function openExerciseDetail(ex, o = {}) {
         const h = tagChipsHTML(c); return h ? `<div style="display:flex;gap:5px;flex-wrap:wrap;margin-top:8px">${h}</div>` : ''; })()}
       ${o.ladder ? levelBarHTML(o.ladder, accent) : ''}
       <div style="display:flex;gap:6px;flex-wrap:wrap;margin:10px 0 14px">
-        ${rx ? `<button id="ex-rx" ${o.editRx ? '' : 'disabled'} style="font-size:11px;padding:4px 9px;border-radius:6px;
+        ${rx ? `<button id="ex-rx" ${o.editRx ? '' : 'disabled'} style="font-size:13px;padding:4px 9px;border-radius:6px;
           ${o.editRx ? 'cursor:pointer;' : ''}background:rgba(255,255,255,0.06);border:1px solid transparent;color:#cbd5e1">
           <span style="opacity:0.55">SETS </span><span id="ex-rx-text">${esc(rx)}</span>${o.editRx ? ' ✎' : ''}</button>` : ''}
-        ${ex.freq ? `<span style="font-size:11px;padding:4px 9px;border-radius:6px;background:rgba(255,255,255,0.06);color:#cbd5e1">
+        ${ex.freq ? `<span style="font-size:13px;padding:4px 9px;border-radius:6px;background:rgba(255,255,255,0.06);color:#cbd5e1">
           <span style="opacity:0.55">FREQ </span>${esc(ex.freq)}</span>` : ''}
       </div>
 
@@ -443,7 +443,7 @@ export function openExerciseDetail(ex, o = {}) {
       ${o.ladder ? ladderHTML(o.ladder, accent) : ''}
 
       ${ex.cues?.length ? `
-        <div style="font-size:10px;letter-spacing:0.12em;color:#64748b;font-weight:700;margin:16px 0 6px">HOW TO</div>
+        <div style="font-size:12px;letter-spacing:0.12em;color:#64748b;font-weight:700;margin:16px 0 6px">HOW TO</div>
         <div style="display:flex;flex-direction:column;gap:5px">
           ${ex.cues.map(c => `
             <div style="font-size:13px;color:#cbd5e1;display:flex;gap:7px;line-height:1.45">
@@ -454,10 +454,10 @@ export function openExerciseDetail(ex, o = {}) {
       ${ex.notes && !ex.cues?.length ? `<div style="font-size:13px;color:#cbd5e1;margin-top:12px;line-height:1.45">${esc(ex.notes)}</div>` : ''}
 
       ${ex.warning ? `
-        <div style="margin-top:12px;font-size:12px;padding:7px 10px;background:rgba(239,68,68,0.1);
+        <div style="margin-top:12px;font-size:13px;padding:7px 10px;background:rgba(239,68,68,0.1);
           border:1px solid rgba(239,68,68,0.25);border-radius:8px;color:#fca5a5;line-height:1.45">${esc(ex.warning)}</div>` : ''}
       ${ex.askPt ? `
-        <div style="margin-top:8px;font-size:12px;padding:7px 10px;background:rgba(56,189,248,0.08);
+        <div style="margin-top:8px;font-size:13px;padding:7px 10px;background:rgba(56,189,248,0.08);
           border:1px solid rgba(56,189,248,0.22);border-radius:8px;color:#7dd3fc;line-height:1.45">
           <span style="font-weight:700;letter-spacing:0.04em">ASK YOUR PT · </span>${esc(ex.askPt)}</div>` : ''}
 
@@ -469,18 +469,18 @@ export function openExerciseDetail(ex, o = {}) {
           ${videoBlockHTML(a.ex).replace('class="ex-video-wrap"', 'class="ex-video-wrap-also"')}
           <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:8px;margin-top:12px">
             <h2 style="margin:0;font-size:18px;line-height:1.25;min-width:0">${esc(a.ex.name)}</h2>
-            <div style="display:flex;align-items:center;gap:6px;flex-shrink:0">
+            <div style="display:flex;align-items:center;gap:0;margin-top:-9px;flex-shrink:0">
               ${a.onSwap ? `<button class="ex-swap-also" data-k="${k}" type="button" aria-label="Swap exercise" title="Swap"
-                style="background:none;border:none;color:#64748b;font-size:17px;line-height:1;padding:2px 4px;cursor:pointer">🔄</button>` : ''}
+                style="background:none;border:none;color:#64748b;font-size:19px;line-height:1;min-width:42px;min-height:42px;padding:0;cursor:pointer">🔄</button>` : ''}
               <button class="ex-fav-also" data-k="${k}" type="button" aria-label="Favourite" aria-pressed="${isFav(a.ex.name)}"
-                style="background:none;border:none;font-size:20px;line-height:1;padding:2px 4px;cursor:pointer;color:${isFav(a.ex.name) ? '#f472b6' : '#64748b'}">${isFav(a.ex.name) ? '♥' : '♡'}</button>
+                style="background:none;border:none;font-size:22px;line-height:1;min-width:42px;min-height:42px;padding:0;cursor:pointer;color:${isFav(a.ex.name) ? '#f472b6' : '#64748b'}">${isFav(a.ex.name) ? '♥' : '♡'}</button>
               ${a.onMore ? `<button class="ex-more-also" data-k="${k}" type="button" aria-label="More options"
-                style="background:none;border:none;color:#64748b;font-size:18px;line-height:1;padding:2px 4px;cursor:pointer">⋯</button>` : ''}
+                style="background:none;border:none;color:#64748b;font-size:20px;line-height:1;min-width:42px;min-height:42px;padding:0;cursor:pointer">⋯</button>` : ''}
             </div>
           </div>
-          ${a.ex.subtitle ? `<div style="font-size:12px;color:#94a3b8;margin-top:3px">${esc(a.ex.subtitle)}</div>` : ''}
+          ${a.ex.subtitle ? `<div style="font-size:13px;color:#94a3b8;margin-top:3px">${esc(a.ex.subtitle)}</div>` : ''}
           ${chips ? `<div style="display:flex;gap:5px;flex-wrap:wrap;margin-top:8px">${chips}</div>` : ''}
-          ${a.rx ? `<div style="margin-top:8px"><span style="font-size:11px;padding:4px 9px;border-radius:6px;background:rgba(255,255,255,0.06);color:#cbd5e1">
+          ${a.rx ? `<div style="margin-top:8px"><span style="font-size:13px;padding:4px 9px;border-radius:6px;background:rgba(255,255,255,0.06);color:#cbd5e1">
             <span style="opacity:0.55">SETS </span>${esc(a.rx)}</span></div>` : ''}
           <div class="ex-also-sets" data-k="${k}" style="margin-top:10px"></div>
           ${a.ex.notes ? `<div style="font-size:13px;color:#cbd5e1;margin-top:10px;line-height:1.45">${esc(a.ex.notes)}</div>` : ''}
@@ -490,7 +490,7 @@ export function openExerciseDetail(ex, o = {}) {
       ${o.actions?.length ? `
         <div style="display:flex;gap:6px;margin-top:10px">
           ${o.actions.map((a, i) => `<button data-action="${i}" class="btn ghost"
-            style="flex:1;font-size:12px;padding:8px;${a.danger ? 'color:#fca5a5' : ''}">${esc(a.label)}</button>`).join('')}
+            style="flex:1;font-size:13px;padding:8px;${a.danger ? 'color:#fca5a5' : ''}">${esc(a.label)}</button>`).join('')}
         </div>` : ''}
     `;
 
@@ -509,7 +509,7 @@ export function openExerciseDetail(ex, o = {}) {
       }
       v.closest('.ex-video').outerHTML = `<a href="https://www.youtube.com/results?search_query=${encodeURIComponent(name + ' exercise')}" target="_blank" rel="noopener noreferrer"
         style="display:flex;align-items:center;justify-content:center;gap:8px;height:96px;width:100%;border-radius:10px;background:#0f172a;
-        border:1px dashed rgba(255,255,255,0.15);color:#94a3b8;text-decoration:none;font-size:12px">Video won't load here · ▶ Search YouTube</a>`;
+        border:1px dashed rgba(255,255,255,0.15);color:#94a3b8;text-decoration:none;font-size:13px">Video won't load here · ▶ Search YouTube</a>`;
     }, { once: true }));
     sheet.querySelector('.ex-fav').onclick = async (e) => {
       const b = e.currentTarget;   // gone after the await
@@ -544,7 +544,7 @@ export function openExerciseDetail(ex, o = {}) {
       const mark = { start: cur?.start ?? null, end: cur?.end ?? null };
       wrap.insertAdjacentHTML('afterend', `
         <div class="clip-bar">
-          <div class="muted" style="font-size:11px;margin-bottom:6px">Play the demo. Tap Start where this move begins and End where it ends.</div>
+          <div class="muted" style="font-size:13px;margin-bottom:6px">Play the demo. Tap Start where this move begins and End where it ends.</div>
           <div style="display:flex;gap:6px">
             <button class="btn ghost" data-c="start" style="flex:1">Start <b></b></button>
             <button class="btn ghost" data-c="end" style="flex:1">End <b></b></button>
@@ -582,9 +582,9 @@ export function openExerciseDetail(ex, o = {}) {
       const cur = src ? clipFor(ex.name, src) : null;
       $menu.innerHTML = `
         <div style="display:flex;gap:6px;justify-content:flex-end;margin-top:6px;flex-wrap:wrap">
-          ${(o.menu || []).map((m, i) => `<button class="btn ghost" data-m="x${i}" style="width:auto;max-width:100%;font-size:12px;padding:6px 10px;text-align:left">${esc(m.label)}</button>`).join('')}
-          ${src ? `<button class="btn ghost" data-m="clip" style="width:auto;font-size:12px;padding:6px 10px">✂ ${cur ? 'Change clip' : 'Clip video'}</button>` : ''}
-          ${cur?.mine ? `<button class="btn ghost" data-m="unclip" style="width:auto;font-size:12px;padding:6px 10px">Remove clip</button>` : ''}
+          ${(o.menu || []).map((m, i) => `<button class="btn ghost" data-m="x${i}" style="width:auto;max-width:100%;font-size:13px;padding:6px 10px;text-align:left">${esc(m.label)}</button>`).join('')}
+          ${src ? `<button class="btn ghost" data-m="clip" style="width:auto;font-size:13px;padding:6px 10px">✂ ${cur ? 'Change clip' : 'Clip video'}</button>` : ''}
+          ${cur?.mine ? `<button class="btn ghost" data-m="unclip" style="width:auto;font-size:13px;padding:6px 10px">Remove clip</button>` : ''}
         </div>`;
       $menu.hidden = false;
     });
@@ -613,7 +613,7 @@ export function openExerciseDetail(ex, o = {}) {
         const sets = getSets();
         const per = perSetLabel(rx);
         $sets.innerHTML = `
-          <div style="font-size:10px;letter-spacing:0.12em;color:#64748b;font-weight:700;margin-bottom:6px">
+          <div style="font-size:12px;letter-spacing:0.12em;color:#64748b;font-weight:700;margin-bottom:6px">
             ${sets.length > 1 ? `SETS · ${sets.filter(Boolean).length}/${sets.length}` : 'LOG IT'}</div>
           <div style="display:flex;flex-direction:column;gap:6px">
             ${sets.map((d, i) => `
@@ -621,7 +621,7 @@ export function openExerciseDetail(ex, o = {}) {
                 border-radius:10px;cursor:pointer;text-align:left;width:100%;
                 background:${d ? 'rgba(34,197,94,0.08)' : 'rgba(255,255,255,0.03)'};
                 border:1px solid ${d ? 'rgba(34,197,94,0.3)' : 'rgba(255,255,255,0.08)'}">
-                <span style="width:18px;font-size:11px;font-weight:800;color:#475569">${sets.length > 1 ? i + 1 : ''}</span>
+                <span style="width:18px;font-size:13px;font-weight:800;color:#475569">${sets.length > 1 ? i + 1 : ''}</span>
                 <span style="flex:1;font-size:13px;font-weight:600;color:${d ? '#22c55e' : '#e2e8f0'}">${esc(per)}</span>
                 <span style="width:30px;height:30px;border-radius:8px;display:flex;align-items:center;justify-content:center;
                   font-size:14px;font-weight:800;border:1.5px solid ${d ? '#22c55e' : accent + '80'};

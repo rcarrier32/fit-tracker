@@ -176,10 +176,13 @@ function rollingAverage(all, days) {
 
 function renderTrendCard(all, prof) {
   const last = all[all.length - 1];
-  const oldestRecent = all.find(e => e.date >= daysAgo(14)) || all[0];
+  // Only weigh-ins from the last 14 days count: after a gap there is no 14-day change to show.
+  const recent = all.filter(e => e.date >= daysAgo(14));
+  const oldestRecent = recent[0] || last;
+  const enough = recent.length >= 2;
   const change = last.weight_lb - oldestRecent.weight_lb;
   const days = (new Date(last.date) - new Date(oldestRecent.date)) / (1000 * 60 * 60 * 24);
-  const wkRate = days >= 1 ? (change / days * 7).toFixed(2) : '—';
+  const wkRate = enough && days >= 1 ? (change / days * 7).toFixed(2) : '—';
   const target = prof.weekly_change_lb || -1;
   const onTrack = Math.abs(parseFloat(wkRate) - target) < 0.5;
   return `
@@ -192,13 +195,14 @@ function renderTrendCard(all, prof) {
         </div>
         <div>
           <div class="muted" style="font-size:11px">14-day change</div>
-          <div style="font-size:22px;font-weight:700;color:${change < 0 ? 'var(--accent)' : 'var(--warn)'}">${change >= 0 ? '+' : ''}${change.toFixed(1)} lb</div>
+          <div style="font-size:22px;font-weight:700;color:${!enough ? 'var(--fg-dim)' : change < 0 ? 'var(--accent)' : 'var(--warn)'}">${enough ? `${change >= 0 ? '+' : ''}${change.toFixed(1)} lb` : '—'}</div>
         </div>
         <div>
           <div class="muted" style="font-size:11px">Rate/wk</div>
-          <div style="font-size:22px;font-weight:700;color:${onTrack ? 'var(--accent)' : 'var(--warn)'}">${wkRate}</div>
+          <div style="font-size:22px;font-weight:700;color:${wkRate === '—' ? 'var(--fg-dim)' : onTrack ? 'var(--accent)' : 'var(--warn)'}">${wkRate}</div>
         </div>
       </div>
+      ${enough ? '' : `<div class="muted" style="margin-top:6px">${recent.length ? 'One more weigh-in' : `Last weigh-in was ${new Date(last.date + 'T12:00:00').toLocaleDateString(undefined, { month: 'short', day: 'numeric' })}. Two weigh-ins`} within 14 days will show your change.</div>`}
       <div id="body-wchart"></div>
     </div>
   `;

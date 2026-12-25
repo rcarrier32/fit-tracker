@@ -322,7 +322,9 @@ ${resumeHtml(place)}
       } else if (program.suggested_week && sheet.querySelector('#use-week')?.checked) {
         await pref('schedule', { type: 'weekly', slots: weekSlots(program, program.suggested_week) });
       }
-      toast(`${programName(program)} started — Week 1 of ${w}`);
+      const at = program.weeks && await pref(`cursor:${program.id}`);
+      const resumed = at && ((at.week || 1) > 1 || (at.day || 1) > 1);
+      toast(resumed ? `${programName(program)} resumed: Week ${at.week || 1}, Day ${at.day || 1}` : `${programName(program)} started — Week 1 of ${w}`);
       close();
       onConfirm();
     };

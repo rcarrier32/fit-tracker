@@ -565,7 +565,7 @@ export async function renderWorkout(app, { keepRest = false } = {}) {
   app.innerHTML = `
     <h1>${dayData.focus || dayData.day_name}</h1>
     <div class="muted">${programName(program)}</div>
-    <div class="muted" style="font-size:12px">${positionLabel(today_w)}${session.date !== today() ? ` · resuming ${new Date(session.date + 'T12:00:00').toLocaleDateString(undefined, { weekday: 'long' })}'s workout` : ''}<span id="session-clock"></span></div>
+    <div class="muted" style="font-size:13px">${positionLabel(today_w)}${session.date !== today() ? ` · resuming ${new Date(session.date + 'T12:00:00').toLocaleDateString(undefined, { weekday: 'long' })}'s workout` : ''}<span id="session-clock"></span></div>
     ${earlier ? `<div class="card" id="earlier-day" style="margin:10px 0;padding:10px 12px;font-size:13px;border-color:var(--accent)">
       You ${earlier.done ? 'finished' : 'logged sets for'} this day on ${new Date(earlier.date + 'T12:00:00').toLocaleDateString(undefined, { weekday: 'long', month: 'short', day: 'numeric' })}${earlier.done ? '' : ' but didn\'t tap Finish'}. ${earlier.done ? 'Count it and move on?' : 'Pick up where you left off, or count it and move on?'}
       <div class="btn-row" style="margin-top:8px">
@@ -578,10 +578,10 @@ export async function renderWorkout(app, { keepRest = false } = {}) {
     ${_deload ? `<div class="card" style="margin:10px 0;padding:10px 12px;font-size:13px;border-color:var(--accent)">🔄 ${_deload}</div>` : ''}
     ${session.adjust_note ? `<div class="card" style="margin:10px 0;padding:10px 12px;font-size:13px">↺ ${esc(session.adjust_note)}</div>` : ''}
     ${!today_w.daily && (session.gym_day || session.exercises.some(x => x.home_swap || isStandIn(exMap[String(x.name).toLowerCase()]))) ? `
-    <div style="display:flex;align-items:center;gap:8px;margin:10px 0">
+    <div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:10px 0">
       <button class="pill ${session.gym_day ? 'accent' : ''}" id="gym-toggle" style="cursor:pointer;padding:8px 14px;font-size:14px">🏋 ${session.gym_day ? 'At the gym today' : 'Going to the gym today?'}</button>
       <button class="pill" id="gym-kit" style="cursor:pointer;padding:8px 10px" aria-label="Gym equipment">⚙</button>
-      <span class="muted" style="font-size:11px;flex:1">${session.gym_day ? 'Band and bodyweight stand-ins swapped for gym versions.' : 'Swaps band and bodyweight stand-ins for gym versions.'}</span>
+      <span class="muted" style="font-size:13px;flex-basis:100%">${session.gym_day ? 'Band and bodyweight stand-ins swapped for gym versions.' : 'Swaps band and bodyweight stand-ins for gym versions.'}</span>
     </div>` : ''}
     ${bandCats.length && !today_w.daily ? `<div class="band-setup">Band setup: ${bandCats.map(c =>
       `<button class="band-setup-link" data-band-cat="${c.replace(/"/g, '&quot;')}">▶ ${BAND_SHORT[c] || c}</button>`).join('')}</div>` : ''}
@@ -1030,7 +1030,7 @@ export async function renderWorkout(app, { keepRest = false } = {}) {
     const similar = rankSimilar(lookup, allExercises, { limit: 40 })
       .filter(e => (e.role === 'warmup' || e.pattern === 'mobility') && e.name !== w.name && e.name !== orig && !alts.includes(e.name)).slice(0, 10);
     const row = (n, meta = '') => `<div class="list-item" data-name="${esc(n)}" style="cursor:pointer"><div style="flex:1">
-      <div class="list-item-title">${esc(n)}${n === orig ? ' <span class="pill" style="font-size:10px">original</span>' : ''}</div>
+      <div class="list-item-title">${esc(n)}${n === orig ? ' <span class="pill" style="font-size:12px">original</span>' : ''}</div>
       <div class="list-item-meta" style="text-transform:capitalize">${meta}</div></div></div>`;
     const meta = (e) => (e?.pattern ? tagLine(e) : '') + (hasVideo(e) ? ' · ▶' : '');
     s2.innerHTML = `<h2>Swap: ${esc(w.name)}</h2>
@@ -1100,7 +1100,7 @@ export async function renderWorkout(app, { keepRest = false } = {}) {
       row.classList.add('set-next');
       setTimeout(() => row.classList.remove('set-next'), 1600);
     }
-    const more = (n, swapNow = false) => (close) => { _noRefresh = true; close(false); openExerciseMenu(session, idx[n], allExercises, exMap, { swapNow }); };
+    const more = (n, swapNow = false) => (close) => { _noRefresh = true; close(false); openExerciseMenu(session, idx[n], allExercises, exMap, { swapNow, fromStep: true }); };
     const label = prettyGroup(exs[0].round_group);
     // Next →: the first unfinished step after the group, else any earlier one left.
     const next = () => {
@@ -1201,8 +1201,8 @@ export async function renderWorkout(app, { keepRest = false } = {}) {
     openExerciseDetail({ name: ex.name, video_url: rowVideo || lookup?.video_url, rowVideo: !!rowVideo,
       subtitle: `Exercise ${i + 1} of ${session.exercises.length}${grp}`, notes: ex.notes }, {
       ...common,
-      onMore: (close) => { _noRefresh = true; close(false); openExerciseMenu(session, i, allExercises, exMap); },
-      onSwap: (close) => { _noRefresh = true; close(false); openExerciseMenu(session, i, allExercises, exMap, { swapNow: true }); },
+      onMore: (close) => { _noRefresh = true; close(false); openExerciseMenu(session, i, allExercises, exMap, { fromStep: true }); },
+      onSwap: (close) => { _noRefresh = true; close(false); openExerciseMenu(session, i, allExercises, exMap, { swapNow: true, fromStep: true }); },
       rx: formatTarget(ex),
       isDone: () => exerciseDone(ex),
       // Done: every set left is done. Next →: the ones left blank are skipped, not logged.
@@ -1252,6 +1252,15 @@ export async function renderWorkout(app, { keepRest = false } = {}) {
     const k = steps.findIndex(st => st.wu && (st.wu.orig_name || st.wu.name) === _reopenWu);
     _reopenWu = null;
     if (k >= 0) openStep(k);
+  }
+  // Same after swapping from an exercise's screen (in a superset, scrolled to the new move).
+  if (_reopenEx != null) {
+    const at = _reopenEx, k = steps.findIndex(st => st.i === at);
+    _reopenEx = null;
+    if (k >= 0) {
+      openStep(k);
+      setTimeout(() => document.querySelector(`.sheet .ex-also .exercise[data-i="${at}"]`)?.closest('.ex-also').scrollIntoView({ block: 'start' }), 50);
+    }
   }
   // 🏋 Gym today (src/lib/gym_swap.js): swap home stand-ins for better gym versions, or put the plan back.
   app.querySelector('#gym-toggle')?.addEventListener('click', async () => {
@@ -1321,7 +1330,7 @@ function pjfDayNotesHtml(program, week, day, dayData) {
   return `
     <details class="pjf-day-notes" style="margin:10px 0;padding:8px 12px;border-radius:10px;
       background:rgba(56,189,248,0.07);border:1px solid rgba(56,189,248,0.2)">
-      <summary style="cursor:pointer;font-size:12px;font-weight:700;letter-spacing:0.04em;color:#7dd3fc">PJF NOTES FOR TODAY</summary>
+      <summary style="cursor:pointer;font-size:13px;font-weight:700;letter-spacing:0.04em;color:#7dd3fc">PJF NOTES FOR TODAY</summary>
       ${lines.map(l => `<p style="font-size:13px;color:#cbd5e1;line-height:1.45;margin:8px 0 0">${esc(l)}</p>`).join('')}
     </details>`;
 }
@@ -1339,15 +1348,15 @@ function dayInfoHtml(program, dayData) {
     <div class="day-info" style="margin:10px 0;padding:10px 12px;border-radius:10px;
       background:rgba(244,114,182,0.07);border:1px solid rgba(244,114,182,0.22)">
       ${notes.map(n => `<p style="font-size:13px;line-height:1.45;margin:0 0 6px">${esc(n)}</p>`).join('')}
-      ${v?.note ? `<p class="muted" style="font-size:12px;margin:0">${esc(v.note)}</p>` : ''}
+      ${v?.note ? `<p class="muted" style="font-size:13px;margin:0">${esc(v.note)}</p>` : ''}
       ${video}
       ${dayData.progress_check ? `<button class="btn secondary" data-progress-check style="margin-top:8px">📏 ${esc(dayData.progress_check)}</button>` : ''}
-      ${program.guide?.length ? `<details style="margin-top:8px"><summary class="muted" style="font-size:12px;cursor:pointer">Habits & reminders</summary>
-        ${program.guide.map(g => `<div style="font-size:12px;font-weight:600;margin:8px 0 2px">${esc(g.title)}</div>
-          <ul class="muted" style="margin:0;padding-left:18px;font-size:12px;line-height:1.45">${g.items.map(i => `<li>${esc(i)}</li>`).join('')}</ul>`).join('')}
+      ${program.guide?.length ? `<details style="margin-top:8px"><summary class="muted" style="font-size:13px;cursor:pointer">Habits & reminders</summary>
+        ${program.guide.map(g => `<div style="font-size:13px;font-weight:600;margin:8px 0 2px">${esc(g.title)}</div>
+          <ul class="muted" style="margin:0;padding-left:18px;font-size:13px;line-height:1.45">${g.items.map(i => `<li>${esc(i)}</li>`).join('')}</ul>`).join('')}
       </details>` : ''}
-      ${program.safety ? `<details style="margin-top:8px"><summary class="muted" style="font-size:12px;cursor:pointer">Safety</summary>
-        <p class="muted" style="font-size:12px;line-height:1.45;margin:6px 0 0">${esc(program.safety)}</p></details>` : ''}
+      ${program.safety ? `<details style="margin-top:8px"><summary class="muted" style="font-size:13px;cursor:pointer">Safety</summary>
+        <p class="muted" style="font-size:13px;line-height:1.45;margin:6px 0 0">${esc(program.safety)}</p></details>` : ''}
     </div>`;
 }
 
@@ -1358,6 +1367,7 @@ function dayInfoHtml(program, dayData) {
 // Hip warm-up check-offs for today (hip_logs), shared with the Hip tab.
 let _homeKit = null;   // v219: the user's home equipment (Plans → Generate); swap lists show what it covers unless it's a gym day
 let _hipDone = {};
+let _reopenEx = null;   // the row to reopen after a swap made from an exercise's own screen
 let _reopenWu = null;   // a warm-up swap's original name: reopen that step after the redraw
 let _wuTag = '';        // which workout the warm-up ticks belong to (program:week:day:index)
 let _wuShared = true;   // the day's first workout: ticks from the Hip tab count too
@@ -1399,10 +1409,10 @@ function _warmupBlockHtml(warmup, exMap) {
         <div class="exercise-header" style="align-items:center">
           <div style="flex:1;min-width:0">
             <div class="exercise-name" style="font-size:16px">${ex.name}</div>
-            ${lookup?.pattern ? `<div style="font-size:11px;color:var(--fg-dim);margin-top:1px;text-transform:capitalize">${tagLine(lookup)}</div>` : ''}
+            ${lookup?.pattern ? `<div style="font-size:13px;color:var(--fg-dim);margin-top:1px;text-transform:capitalize">${tagLine(lookup)}</div>` : ''}
             ${target ? `<div class="exercise-target">${target}</div>` : ''}
-            ${ex.notes ? `<div class="muted" style="font-size:12px;margin-top:2px">${ex.notes}</div>` : ''}
-            ${where ? `<div style="font-size:12px;margin-top:2px;color:var(--accent)">✓ Done today in ${esc(where.label)}</div>` : ''}
+            ${ex.notes ? `<div class="muted" style="font-size:13px;margin-top:2px">${ex.notes}</div>` : ''}
+            ${where ? `<div style="font-size:13px;margin-top:2px;color:var(--accent)">✓ Done today in ${esc(where.label)}</div>` : ''}
           </div>
           <div style="display:flex;gap:6px;align-items:center">
             ${secs ? `<button class="video-link hold-timer" data-secs="${secs}" data-sides="${sidesOf(ex) || ''}">▶ ${fmtSecs(secs)}${sidesOf(ex) ? ' ×2' : ''}</button>` : ''}
@@ -1416,7 +1426,7 @@ function _warmupBlockHtml(warmup, exMap) {
     <div class="warmup-section">
       <div class="group-label" style="display:flex;justify-content:space-between"><span>🔥 ${warmup.name}</span><span>${warmup.exercises.length} moves</span></div>
       ${cards}
-      ${warmup.note ? `<div class="muted" style="font-size:12px;margin:-2px 0 8px">${warmup.note}</div>` : ''}
+      ${warmup.note ? `<div class="muted" style="font-size:13px;margin:-2px 0 8px">${warmup.note}</div>` : ''}
     </div>`;
 }
 
@@ -1439,10 +1449,10 @@ async function pickExerciseFromLibrary(allExercises, { filterMuscle = null, titl
         <div class="search-bar"><input type="text" id="ex-search" placeholder="Search exercises…" autocomplete="off"></div>
         ${[['m', 'Muscle', MUSCLE_GROUPS], ['t', 'Type', TYPE_GROUPS], ['q', 'Equipment', EQ_FILTERS]].map(([k, label, groups]) => `
           <div class="ex-filter" data-group="${k}" style="display:flex;gap:5px;overflow-x:auto;margin:6px 0;padding-bottom:2px">
-            <span class="muted" style="font-size:11px;align-self:center;flex-shrink:0;width:62px">${label}</span>
-            ${Object.keys(groups).map(g => `<button class="pill" data-val="${g}" style="flex-shrink:0;cursor:pointer;font-size:11px">${g}</button>`).join('')}
+            <span class="muted" style="font-size:13px;align-self:center;flex-shrink:0;width:62px">${label}</span>
+            ${Object.keys(groups).map(g => `<button class="pill" data-val="${g}" style="flex-shrink:0;cursor:pointer;font-size:13px">${g}</button>`).join('')}
           </div>`).join('')}
-        <label style="display:flex;align-items:center;gap:6px;font-size:12px;margin:2px 0 8px"><input type="checkbox" id="ex-video" checked style="width:auto"> With video only</label>
+        <label style="display:flex;align-items:center;gap:6px;font-size:13px;margin:2px 0 8px"><input type="checkbox" id="ex-video" checked style="width:auto"> With video only</label>
         <div id="ex-list"></div>
       `;
       const pick = { m: null, t: null, q: null };
@@ -1489,7 +1499,7 @@ async function pickExerciseFromLibrary(allExercises, { filterMuscle = null, titl
                 <div class="list-item-title">${e.name}</div>
                 <div class="list-item-meta" style="text-transform:capitalize">${muscle || ''}${hasVideo(e) ? ' · ▶' : ''}</div>
               </div>
-              ${isMatch ? '<span class="pill accent" style="font-size:10px">same</span>' : ''}
+              ${isMatch ? '<span class="pill accent" style="font-size:12px">same</span>' : ''}
             </div>
           `;
         }).join('');
@@ -1570,7 +1580,36 @@ function _offerPermanentSwap(originalName, newName, session, saveKey = originalN
   });
 }
 
-function openExerciseMenu(session, i, allExercises, exMap, { swapNow = false } = {}) {
+/** Swap list: each move once (in the first section that has it), and the first 3 of a section until "more" is tapped. */
+function tidySwapList(root, keyOf, show = 3) {
+  const seen = new Set();
+  root.querySelectorAll('.list-item[data-name]').forEach(el => {
+    const k = keyOf(el.dataset.name);
+    if (seen.has(k)) el.remove(); else seen.add(k);
+  });
+  const kids = [...root.children];
+  const isLabel = (el) => el.classList.contains('group-label'), isSub = (el) => el.classList.contains('list-item-meta');
+  kids.forEach((el, n) => {
+    if (!isLabel(el) && !isSub(el)) return;
+    const end = kids.findIndex((x, j) => j > n && (isLabel(x) || (isSub(el) && isSub(x)) || x.classList.contains('muted')));
+    const items = kids.slice(n + 1, end < 0 ? undefined : end).filter(x => x.matches('.list-item[data-name]'));
+    if (!items.length) { el.remove(); return; }
+    // A label with Harder / Easier under it: those two do the folding.
+    if (isLabel(el) && isSub(kids[n + 1] || el)) return;
+    const extra = items.slice(show);
+    if (extra.length < 2) return;
+    extra.forEach(x => { x.style.display = 'none'; });
+    const more = document.createElement('button');
+    more.type = 'button';
+    more.className = 'btn ghost swap-more';
+    more.style.cssText = 'margin-bottom:8px;font-size:14px;padding:10px';
+    more.textContent = `Show ${extra.length} more`;
+    more.onclick = () => { extra.forEach(x => { x.style.display = ''; }); more.remove(); };
+    items[items.length - 1].after(more);
+  });
+}
+
+function openExerciseMenu(session, i, allExercises, exMap, { swapNow = false, fromStep = false } = {}) {
   const ex = session.exercises[i];
   const lookup = exMap[ex.name.toLowerCase()];
   const primaryMuscle = lookup?.primary_muscle || null;
@@ -1658,7 +1697,7 @@ function openExerciseMenu(session, i, allExercises, exMap, { swapNow = false } =
             const alt = exMap[name.toLowerCase()];
             return `<div class="list-item" data-name="${name.replace(/"/g, '&quot;')}" style="cursor:pointer">
               <div style="flex:1">
-                <div class="list-item-title">${name}${name === ex.orig_name ? ' <span class="pill" style="font-size:10px">original</span>' : ''}</div>
+                <div class="list-item-title">${name}${name === ex.orig_name ? ' <span class="pill" style="font-size:12px">original</span>' : ''}</div>
                 <div class="list-item-meta" style="text-transform:capitalize">${alt?.pattern ? tagLine(alt) : (alt?.primary_muscle || '').replace(/_/g, ' ')}${hasVideo(alt) ? ' · ▶' : ''}</div>
               </div>
             </div>`;
@@ -1712,19 +1751,20 @@ function openExerciseMenu(session, i, allExercises, exMap, { swapNow = false } =
           ${nb.easier.length ? `<div class="list-item-meta" style="margin:8px 0 4px">Easier</div>${nb.easier.map(stepRow).join('')}` : ''}` : '';
         s2.innerHTML = `
           <h2>Swap: ${ex.name}</h2>
+          <input type="text" id="ex-filter" placeholder="Search all exercises…" autocomplete="off">
+          <div id="ex-filter-results" style="margin:8px 0 14px"></div>
           ${planSection}
           ${levelSection}
           ${bwsSection}
           ${pjfSection}
           ${similarSection}
-          ${hiddenGym ? `<div class="muted" style="font-size:12px;margin:8px 0">${hiddenGym} gym-only option${hiddenGym === 1 ? '' : 's'} hidden at home: tap "🏋 Going to the gym today?" to see them.</div>` : ''}
-          <div class="group-label" style="margin:12px 0 6px">Any exercise</div>
-          <input type="text" id="ex-filter" placeholder="Search all exercises…" autocomplete="off">
-          <div id="ex-filter-results"></div>
+          ${hiddenGym ? `<div class="muted" style="font-size:13px;margin:8px 0">${hiddenGym} gym-only option${hiddenGym === 1 ? '' : 's'} hidden at home: tap "🏋 Going to the gym today?" to see them.</div>` : ''}
         `;
+        tidySwapList(s2, (n) => exMap[n.toLowerCase()]?.id || n.toLowerCase());
         const doSwap = async (name) => {
           // Key saved swaps on the program's own name, so re-swapping a swap still sticks.
           const originalName = ex.orig_name || ex.name;
+          let at = i;
           if ((ex.sets || []).some(st => st?.done)) {
             // Logged sets belong to the old movement: keep it, and the swap after it takes over the sets that
             // are left. Each row marks the other's sets as skipped, so superset rounds stay lined up.
@@ -1738,6 +1778,7 @@ function openExerciseMenu(session, i, allExercises, exMap, { swapNow = false } =
             delete row.hurt_from;   // the old row is still there and keeps its own flag
             skipRest(ex);
             session.exercises.splice(i + 1, 0, row);
+            at = i + 1;
             document.getElementById('undo-toast')?.remove();   // its Undo points at rows that just moved
             if (_rest && _rest.i > i) { _rest.i++; saveRest(); }
           } else {
@@ -1746,6 +1787,7 @@ function openExerciseMenu(session, i, allExercises, exMap, { swapNow = false } =
             ex.swapped = true;
             ex.sets = [];
           }
+          if (fromStep) _reopenEx = at;
           await saveSession(session);
           // The save-this-swap prompt opens straight after — close without syncing history,
           // or the back-navigation dismisses that prompt the moment it appears.
@@ -1909,15 +1951,15 @@ export async function openProgressionChart(exName) {
 
       <div class="card-row" style="margin-bottom:4px">
         <div>
-          <div class="muted" style="font-size:11px">All-time best</div>
+          <div class="muted" style="font-size:13px">All-time best</div>
           <div style="font-size:22px;font-weight:700">${allTime} lb</div>
         </div>
         <div>
-          <div class="muted" style="font-size:11px">Change</div>
+          <div class="muted" style="font-size:13px">Change</div>
           <div style="font-size:22px;font-weight:700;color:${change >= 0 ? 'var(--accent)' : 'var(--warn)'}">${change >= 0 ? '+' : ''}${change} lb</div>
         </div>
         <div>
-          <div class="muted" style="font-size:11px">Latest</div>
+          <div class="muted" style="font-size:13px">Latest</div>
           <div style="font-size:22px;font-weight:700">${latest} lb</div>
         </div>
       </div>
@@ -1993,12 +2035,12 @@ let _elsewhere = new Map();
 let _sessionId = null;
 function elsewhereHtml(ex) {
   const credit = (ex.sets || []).find(st => st?.done && st.credit)?.credit;
-  if (credit) return `<div style="font-size:12px;margin-top:3px;color:var(--fg-dim)">✓ Counted from ${esc(credit)}</div>`;
+  if (credit) return `<div style="font-size:13px;margin-top:3px;color:var(--fg-dim)">✓ Counted from ${esc(credit)}</div>`;
   if ((ex.sets || []).some(st => st?.done)) return '';
   const hit = doneElsewhere(ex.name, _elsewhere, _sessionId);
   if (!hit) return '';
-  return `<div class="done-elsewhere" style="font-size:12px;margin-top:3px;color:var(--accent)">✓ Done today in ${esc(hit.label)}
-    <button type="button" class="pill accent credit-btn" data-where="${esc(hit.label)}" style="cursor:pointer;font-size:11px;padding:3px 8px;margin-left:4px">Mark done</button></div>`;
+  return `<div class="done-elsewhere" style="font-size:13px;margin-top:3px;color:var(--accent)">✓ Done today in ${esc(hit.label)}
+    <button type="button" class="pill accent credit-btn" data-where="${esc(hit.label)}" style="cursor:pointer;font-size:13px;padding:3px 8px;margin-left:4px">Mark done</button></div>`;
 }
 let _notes = {};   // last note written on each exercise
 let _clock = null;
@@ -2011,12 +2053,14 @@ function targetFor(ex, lookup) {
   if (isTimed(ex) || ex.intervals) return null;
   const t = nextTarget({ history: _history[ex.name] || [], target: ex.target_reps, sets: parseInt(ex.target_sets) || 3,
                       equipment: lookup?.equipment || [], today: today(), profile: _profile });
-  if (t || _history[ex.name]?.length) return t;
-  // Never logged: a way to pick the first weight (after a swap, from the move it replaced).
+  // No weight yet: a way to pick the first weight (after a swap, from the move it replaced).
   const range = repRange(ex.target_reps);
   const loaded = (lookup?.equipment || []).some(q => ['dumbbell', 'kettlebell', 'barbell', 'cable', 'machine', 'smith', 'trap_bar', 'landmine'].includes(q));
-  if (!range || !loaded) return null;
+  const past = _history[ex.name] || [];
+  // Logged, but never with a weight: a weighted move still needs its first one.
+  if (!range || !loaded || past.some(h => working0(h))) return t;
   const [lo, hi] = range;
+  if (past.length) return { weight: null, reps: lo, kind: 'start', note: `No weight logged yet: pick one you could lift about ${hi + 2} times.` };
   const was = ex.orig_name && working0(_history[ex.orig_name]?.[0]);
   return { weight: null, reps: lo, kind: 'start',
     note: was ? `New move: start lighter than the ${was} lb you used on ${ex.orig_name}, and find a weight you could lift ${hi + 2} times.`
@@ -2167,7 +2211,7 @@ function openPlates(ex, lookup) {
         <div class="group-label">Warm-up sets</div>
         ${ramp.length ? ramp.map(x => `<div class="list-item" style="padding:8px 0"><div style="flex:1">${x.weight} lb × ${x.reps}${plateStr(x.weight)}</div></div>`).join('')
           : '<div class="muted">Light enough to start with a set of 8 at about half.</div>'}
-        <div class="muted" style="font-size:12px;margin-top:8px">Short rest between warm-up sets. They don't count as working sets.</div>
+        <div class="muted" style="font-size:13px;margin-top:8px">Short rest between warm-up sets. They don't count as working sets.</div>
         <button class="btn" id="pl-close" style="margin-top:14px">Done</button>`;
       sheet.querySelector('#pl-close').onclick = close;
       sheet.querySelector('#pl-w').onchange = (e) => { work = Math.max(0, +e.target.value || 0); paint(); };
@@ -2299,22 +2343,22 @@ function exerciseCard(ex, i, exMap, prevRef = {}, allTimeBestE1RM = {}) {
   card.innerHTML = `
     <div class="exercise-header">
       <div style="flex:1">
-        <div class="exercise-name">${ex.name}${isFav(ex.name) ? ' <span style="color:#f472b6;font-size:13px">♥</span>' : ''}${ex.swapped ? ' <span class="pill" style="font-size:10px">swapped</span>' : ''}${ex.added ? ' <span class="pill accent" style="font-size:10px">added</span>' : ''}${ex.hurt ? ' <span class="pill" style="font-size:10px;color:var(--danger)">hurt</span>' : ''}</div>
-        ${lookup?.pattern ? `<div class="ex-tagline" style="font-size:11px;color:var(--fg-dim);margin-top:1px;text-transform:capitalize">${tagLine(lookup)}</div>` : ''}
+        <div class="exercise-name">${ex.name}${isFav(ex.name) ? ' <span style="color:#f472b6;font-size:13px">♥</span>' : ''}${ex.swapped ? ' <span class="pill" style="font-size:12px">swapped</span>' : ''}${ex.added ? ' <span class="pill accent" style="font-size:12px">added</span>' : ''}${ex.hurt ? ' <span class="pill" style="font-size:12px;color:var(--danger)">hurt</span>' : ''}</div>
+        ${lookup?.pattern ? `<div class="ex-tagline" style="font-size:13px;color:var(--fg-dim);margin-top:1px;text-transform:capitalize">${tagLine(lookup)}</div>` : ''}
         <div class="exercise-target">${formatTarget(ex)}</div>
         ${elsewhereHtml(ex)}
-        ${prevRef[ex.name] ? `<div class="muted" style="font-size:11px;margin-top:2px">Last: ${formatPrevSets(prevRef[ex.name].sets)} <span style="opacity:0.6">(${prevRef[ex.name].date})</span></div>` : ''}
-        ${ex.user_note ? `<div style="font-size:12px;margin-top:2px">📝 ${esc(ex.user_note)}</div>`
-          : _notes[ex.name] ? `<div class="muted" style="font-size:11px;margin-top:2px">📝 Last note: ${esc(_notes[ex.name])}</div>` : ''}
-        ${next ? `<div class="next-line" style="font-size:11px;margin-top:2px;color:${next.kind === 'down' || next.kind === 'back' ? 'var(--fg-dim)' : 'var(--accent)'}">Today: ${next.weight ? `${next.weight} lb × ` : ''}${next.reps} · ${next.note}${
-          next.addSet && !ex.set_added ? ' <button type="button" class="pill accent add-set-sugg" style="cursor:pointer;font-size:11px;padding:3px 8px;margin-left:4px">+1 set</button>' : ''}</div>` : ''}
-        <div class="e1rm-line" style="font-size:12px;margin-top:2px">${initialE1RM}</div>
+        ${prevRef[ex.name] ? `<div class="muted" style="font-size:13px;margin-top:2px">Last: ${formatPrevSets(prevRef[ex.name].sets)} <span style="opacity:0.6">(${prevRef[ex.name].date})</span></div>` : ''}
+        ${ex.user_note ? `<div style="font-size:13px;margin-top:2px">📝 ${esc(ex.user_note)}</div>`
+          : _notes[ex.name] ? `<div class="muted" style="font-size:13px;margin-top:2px">📝 Last note: ${esc(_notes[ex.name])}</div>` : ''}
+        ${next ? `<div class="next-line" style="font-size:13px;margin-top:2px;color:${next.kind === 'down' || next.kind === 'back' ? 'var(--fg-dim)' : 'var(--accent)'}">Today: ${next.weight ? `${next.weight} lb × ` : ''}${next.reps} · ${next.note}${
+          next.addSet && !ex.set_added ? ' <button type="button" class="pill accent add-set-sugg" style="cursor:pointer;font-size:13px;padding:3px 8px;margin-left:4px">+1 set</button>' : ''}</div>` : ''}
+        <div class="e1rm-line" style="font-size:13px;margin-top:2px">${initialE1RM}</div>
         <div class="rest-timer-line" style="min-height:14px"></div>
         <div class="exercise-summary"></div>
       </div>
       <div style="display:flex;gap:6px">
         ${videoLink}
-        <button class="ex-menu" style="background:var(--bg-input);border:1px solid var(--border);color:var(--fg);border-radius:8px;padding:6px 10px;font-size:14px">⋯</button>
+        <button class="ex-menu" style="background:var(--bg-input);border:1px solid var(--border);color:var(--fg);border-radius:8px;padding:6px 10px;min-width:44px;min-height:44px;font-size:16px">⋯</button>
       </div>
     </div>
     ${setRows}
@@ -2541,11 +2585,11 @@ function renderWorkoutComplete(app, session, stats, program, week, day) {
 
   const prSection = stats.prs.length ? `
     <div style="margin-bottom:14px;padding:12px 14px;background:rgba(74,222,128,0.06);border:1px solid rgba(74,222,128,0.2);border-radius:12px">
-      <div style="font-size:11px;text-transform:uppercase;letter-spacing:0.5px;color:var(--accent);font-weight:600;margin-bottom:8px">Personal records</div>
+      <div style="font-size:13px;text-transform:uppercase;letter-spacing:0.5px;color:var(--accent);font-weight:600;margin-bottom:8px">Personal records</div>
       ${stats.prs.map(pr => `
         <div style="font-size:14px;margin-top:4px;display:flex;justify-content:space-between;align-items:baseline">
           <span>${pr.name}</span>
-          <span style="color:var(--accent);font-weight:600">${pr.todayE1RM} lb e1RM${pr.prevE1RM ? '<span style="color:var(--fg-dim);font-weight:400"> (was ' + pr.prevE1RM + ')</span>' : ' <span style="color:var(--fg-dim);font-weight:400;font-size:12px">first time</span>'}</span>
+          <span style="color:var(--accent);font-weight:600">${pr.todayE1RM} lb e1RM${pr.prevE1RM ? '<span style="color:var(--fg-dim);font-weight:400"> (was ' + pr.prevE1RM + ')</span>' : ' <span style="color:var(--fg-dim);font-weight:400;font-size:13px">first time</span>'}</span>
         </div>
       `).join('')}
     </div>
@@ -2555,15 +2599,15 @@ function renderWorkoutComplete(app, session, stats, program, week, day) {
     const isPR = prNames.has(ex.name);
     const setStr = ex.bestSet
       ? `${ex.bestSet.weight ?? '—'} × ${ex.bestSet.reps ?? '—'}`
-      : `${ex.setsCompleted} sets`;
+      : `${ex.setsCompleted} set${ex.setsCompleted === 1 ? '' : 's'}`;
     const e1rmStr = ex.bestE1RM > 0 ? `~${ex.bestE1RM} lb` : '';
     return `
       <div style="display:flex;align-items:baseline;padding:9px 0;border-bottom:1px solid var(--border)">
         <div style="flex:1;font-size:14px;font-weight:500">
-          ${ex.name}${isPR ? ' <span style="color:var(--accent);font-size:12px">★</span>' : ''}
+          ${ex.name}${isPR ? ' <span style="color:var(--accent);font-size:13px">★</span>' : ''}
         </div>
         <div style="font-size:14px;color:var(--fg);margin-right:12px;white-space:nowrap">${setStr}</div>
-        <div style="font-size:12px;color:var(--fg-dim);white-space:nowrap;min-width:60px;text-align:right">${e1rmStr}</div>
+        <div style="font-size:13px;color:var(--fg-dim);white-space:nowrap;min-width:60px;text-align:right">${e1rmStr}</div>
       </div>
     `;
   }).join('');
@@ -2579,45 +2623,45 @@ function renderWorkoutComplete(app, session, stats, program, week, day) {
   const chip = (k, v, label) => `<button class="pill ${(k === 'energy5' ? energyNow === v : k === 'effort5' ? effortNow === v : feel[k] === v) ? 'accent' : ''}" data-feel="${k}" data-v="${v}" style="cursor:pointer;font-size:13px;padding:${k === 'energy5' || k === 'effort5' ? '6px 2px;border-radius:12px;text-align:center' : '7px 11px'}">${label}</button>`;
   // Every move in workout order: 👍 helped / felt great, 👎 hurt or felt wrong, neither = fine.
   const thumb = (x, i, kind) => `<button type="button" data-thumb="${kind}" data-i="${i}" aria-pressed="${!!x[kind]}" aria-label="${kind === 'helped' ? 'Felt great' : 'Hurt'}"
-    style="cursor:pointer;width:40px;height:34px;border-radius:10px;font-size:17px;line-height:1;border:1px solid ${x[kind] ? (kind === 'helped' ? '#22c55e' : '#ef4444') : 'rgba(255,255,255,0.12)'};
+    style="cursor:pointer;width:46px;height:42px;border-radius:10px;font-size:17px;line-height:1;border:1px solid ${x[kind] ? (kind === 'helped' ? '#22c55e' : '#ef4444') : 'rgba(255,255,255,0.12)'};
     background:${x[kind] ? (kind === 'helped' ? 'rgba(34,197,94,0.18)' : 'rgba(239,68,68,0.18)') : 'transparent'};filter:${x[kind] ? 'none' : 'grayscale(1) opacity(0.55)'}">${kind === 'helped' ? '👍' : '👎'}</button>`;
   const feelCard = session.skipped ? '' : `
     <div class="card" id="feel-card" style="padding:12px 14px;margin-bottom:14px">
       <div style="font-weight:600;margin-bottom:8px">How did it feel?</div>
-      <div class="muted" style="font-size:12px;margin-bottom:4px">How hard was it?</div>
+      <div class="muted" style="font-size:13px;margin-bottom:4px">How hard was it?</div>
       <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:4px;margin-bottom:10px">${EFFORT.map(x => chip('effort5', x.v, `<div style="font-size:12px;font-weight:600;line-height:1.2">${x.label}</div><div style="font-size:10px;opacity:0.6">RPE ${x.rpe}</div>`)).join('')}</div>
-      <div class="muted" style="font-size:12px;margin-bottom:4px">Energy</div>
+      <div class="muted" style="font-size:13px;margin-bottom:4px">Energy</div>
       <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:4px;margin-bottom:10px">${ENERGY.map(x => chip('energy5', x.v, `<div style="font-size:18px;line-height:1.1">${x.emoji}</div><div style="font-size:11px">${x.label}</div>`)).join('')}</div>
-      ${session.exercises.length ? `<div class="muted" style="font-size:12px;margin-bottom:4px">Each move: 👍 felt great · 👎 hurt · neither = fine</div>
+      ${session.exercises.length ? `<details ${session.exercises.some(x => x.helped || x.hurt) ? 'open' : ''}>
+        <summary style="cursor:pointer;font-size:14px;padding:10px 0">Did a move feel great 👍 or hurt 👎?</summary>
       <div style="display:flex;flex-direction:column">${session.exercises.map((x, i) => `
         <div style="display:flex;align-items:center;gap:6px;padding:5px 0;border-top:1px solid rgba(255,255,255,0.05)">
           <div style="flex:1;min-width:0;font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(x.name)}</div>
           ${thumb(x, i, 'helped')}${thumb(x, i, 'hurt')}
-        </div>`).join('')}</div>` : ''}
-      ${session.program_id === 'basketball_warmup' ? `<div class="muted" style="font-size:12px;margin-top:12px">⌚ Watch calories go in after the game: Today → Finish game (warm-up + game in one).</div>` : `<div style="display:flex;align-items:center;gap:8px;margin-top:12px">
-        <label for="watch-kcal" style="font-size:13px;flex:1">⌚ Calories from your watch <span class="muted" style="font-size:11px">(adds to today's budget)</span></label>
+        </div>`).join('')}</div></details>` : ''}
+      ${session.program_id === 'basketball_warmup' ? `<div class="muted" style="font-size:13px;margin-top:12px">⌚ Watch calories go in after the game: Today → Finish game (warm-up + game in one).</div>` : `<div style="display:flex;align-items:center;gap:8px;margin-top:12px">
+        <label for="watch-kcal" style="font-size:13px;flex:1">⌚ Calories from your watch <span class="muted" style="font-size:13px">(adds to today's budget)</span></label>
         <input id="watch-kcal" type="number" inputmode="numeric" min="0" placeholder="kcal" style="width:90px">
       </div>`}
       <textarea id="feel-note" rows="2" placeholder="Anything to note? e.g. quads sore from yesterday, slept badly" style="width:100%;margin-top:10px">${esc(session.note || '')}</textarea>
-      <div id="note-read" class="muted" style="font-size:12px;margin-top:4px">${esc(noteSummary(readNote(session.note)))}</div>
-      <div id="feel-saved" class="muted" style="font-size:11px;margin-top:4px;min-height:14px">Saves as you tap and type.</div>
+      <div id="note-read" class="muted" style="font-size:13px;margin-top:4px">${esc(noteSummary(readNote(session.note)))}</div>
+      <div id="feel-saved" class="muted" style="font-size:13px;margin-top:4px;min-height:14px">Saves as you tap and type.</div>
     </div>`;
 
   app.innerHTML = `
     <div style="padding-top:8px">
       <div style="font-size:32px;font-weight:700;letter-spacing:-0.5px;margin-bottom:6px">Done.</div>
       <div style="font-size:17px;font-weight:600;margin-bottom:2px">${session.focus || 'Workout'}</div>
-      <div class="muted" style="margin-bottom:20px">${programLabel}${weekDayLabel ? ' · ' + weekDayLabel : ''}</div>
+      <div class="muted">${programLabel}${weekDayLabel ? ' · ' + weekDayLabel : ''}</div>
+      <div class="muted" style="margin-bottom:16px">${statsLine}</div>
 
+      ${feelCard}
+      <button class="btn" id="done-home" style="margin-bottom:18px">Save &amp; finish</button>
       ${prSection}
 
-      <div class="card" style="padding:0 16px">
+      <div class="card" style="padding:0 16px;margin-bottom:14px">
         ${exRows || '<div class="muted" style="padding:14px 0">No sets logged.</div>'}
       </div>
-
-      <div class="muted" style="text-align:center;margin:14px 0 20px;font-size:13px">${statsLine}</div>
-      ${feelCard}
-      <button class="btn" id="done-home">Save &amp; finish</button>
       <div class="btn-row" style="margin-top:8px">
         <button class="btn ghost" id="done-body">Log weight</button>
         <button class="btn ghost" id="done-share" title="Send a text summary of this workout">↗ Share summary</button>

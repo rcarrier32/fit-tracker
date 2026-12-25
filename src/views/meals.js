@@ -1834,6 +1834,26 @@ function openBarcodeScanner(dateKey, onPick) {
   });
 }
 
+/** Open Food Facts brand tags as people write them: "xx:chobani" → "Chobani". */
+function brandText(brands) {
+  const list = Array.isArray(brands) ? brands : String(brands || '').split(',');
+  return [...new Set(list.map(b => {
+    const tag = /^[a-z]{2}:/.test(b.trim());
+    const t = b.trim().replace(/^[a-z]{2}:/, '');
+    return tag ? t.replace(/-/g, ' ').replace(/(^|\s)[a-z]/g, c => c.toUpperCase()) : t;
+  }).filter(Boolean))].join(', ');
+}
+
+/** Calories with the amount they're for: one serving when the label gives its size, else 100 g / 100 ml. */
+function kcalText(p) {
+  const n = p.nutriments || {}, per100 = n['energy-kcal_100g'], perServing = n['energy-kcal_serving'];
+  const unit = /^ml$/i.test(p.serving_quantity_unit || '') ? 'ml' : 'g';
+  const q = +p.serving_quantity || 0;
+  const serving = perServing ?? (per100 != null && q ? per100 * q / 100 : null);
+  if (serving != null) return `${Math.round(serving)} kcal per serving${q ? ` (${Math.round(q)} ${unit})` : ''}`;
+  return per100 != null ? `${Math.round(per100)} kcal per 100 ${unit}` : '';
+}
+
 function openFoodSearch(dateKey, initialQuery = '', onPick) {
   dateKey = dateKey || todayStr();
   openSheet((sheet, close) => {
@@ -1868,14 +1888,14 @@ function openFoodSearch(dateKey, initialQuery = '', onPick) {
         }
         $res.innerHTML = products.map(p => {
           const n = p.nutriments || {};
-          const cal = n['energy-kcal_100g'] || n['energy-kcal_serving'];
           const name = (p.product_name || p.generic_name || 'Unknown').replace(/</g, '&lt;');
-          const brands = (Array.isArray(p.brands) ? p.brands.join(', ') : (p.brands || '')).replace(/</g, '&lt;');
+          const brands = brandText(p.brands).replace(/</g, '&lt;');
+          const meta = [brands.toLowerCase() === name.toLowerCase() ? '' : brands, kcalText(p)].filter(Boolean).join(' · ');
           return `
             <div class="list-item off-item" data-code="${p.code}">
               <div style="flex:1">
                 <div class="list-item-title">${name}</div>
-                <div class="list-item-meta">${brands}${cal ? ' · ~' + Math.round(cal) + ' kcal' : ''}</div>
+                <div class="list-item-meta">${meta}</div>
               </div>
               <span class="pill accent">+</span>
             </div>`;

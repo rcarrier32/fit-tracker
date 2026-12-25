@@ -496,9 +496,11 @@ export async function renderHome(app) {
   const snooze = await pref('backup_snooze');
   const daysSince = lastBackup ? Math.floor((Date.parse(today()) - Date.parse(lastBackup)) / 864e5) : null;
   const sessionCount = (allSessions.length ? allSessions : await getAll('sessions')).filter(x => x.done).length;
-  const backupNudge = sessionCount >= 3 && (daysSince == null || daysSince >= 7) && !(snooze && snooze > today()) ? `
+  const { localBackupFailed } = await import('../lib/backup.js');
+  const autoFailed = localBackupFailed();   // the copy the app keeps by itself didn't fit: ask sooner
+  const backupNudge = (sessionCount >= 3 || autoFailed) && (daysSince == null || daysSince >= (autoFailed ? 2 : 7)) && !(snooze && snooze > today()) ? `
     <div class="card" style="display:flex;align-items:center;gap:10px;padding:10px 14px">
-      <div style="flex:1;font-size:13px">💾 ${daysSince == null ? 'Your workouts live only on this phone. Back them up.' : `Last backup ${daysSince} days ago.`}</div>
+      <div style="flex:1;font-size:13px">💾 ${autoFailed ? 'The automatic backup on this phone is full and has stopped. Save a backup file.' : daysSince == null ? 'Your workouts live only on this phone. Back them up.' : `Last backup ${daysSince} days ago.`}</div>
       <button class="btn" id="backup-now" style="width:auto;padding:6px 12px;font-size:13px">Back up</button>
       <button class="btn ghost" id="backup-later" aria-label="Remind me next week" style="width:auto;padding:6px 10px;font-size:13px">Later</button>
     </div>` : '';

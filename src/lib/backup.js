@@ -9,7 +9,28 @@ const BACKUP_AT_KEY = 'fit-data-backup-at';
 const BACKUP_PREV_KEY = 'fit-data-backup-prev';       // rolling second copy
 const BACKUP_PREV_AT_KEY = 'fit-data-backup-prev-at';
 
+const BACKUP_FAILED_KEY = 'fit-data-backup-failed';   // set while the last automatic copy didn't fit
+
 let _timer = null;
+
+/** Compressed copies ("gz:" + base64): localStorage holds about 5 MB, and the logs shrink several times over. */
+async function pack(text) {
+  if (typeof CompressionStream === 'undefined') return text;
+  const buf = new Uint8Array(await new Response(new Blob([text]).stream().pipeThrough(new CompressionStream('gzip'))).arrayBuffer());
+  let bin = '';
+  for (let i = 0; i < buf.length; i += 0x8000) bin += String.fromCharCode(...buf.subarray(i, i + 0x8000));
+  return 'gz:' + btoa(bin);
+}
+async function unpack(raw) {
+  if (!raw.startsWith('gz:')) return raw;   // copies from before v230
+  const bytes = Uint8Array.from(atob(raw.slice(3)), c => c.charCodeAt(0));
+  return new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'))).text();
+}
+
+/** True when the automatic copy on this phone couldn't be saved last time. */
+export function localBackupFailed() {
+  try { return !!localStorage.getItem(BACKUP_FAILED_KEY); } catch { return false; }
+}
 
 function hasMeaningfulData(data) {
   if (!data) return false;
@@ -54,31 +75,33 @@ export function scheduleLocalBackup() {
       const prevRaw = localStorage.getItem(BACKUP_KEY);
       if (prevRaw) {
         let prevCount = 0;
-        try { prevCount = recordCount(JSON.parse(prevRaw)); } catch { /* corrupt; ignore */ }
+        try { prevCount = recordCount(JSON.parse(await unpack(prevRaw))); } catch { /* corrupt; ignore */ }
         if (prevCount > recordCount(data) + 3) {
           localStorage.setItem(BACKUP_PREV_KEY, prevRaw);
           localStorage.setItem(BACKUP_PREV_AT_KEY, localStorage.getItem(BACKUP_AT_KEY) || '');
         }
       }
 
-      localStorage.setItem(BACKUP_KEY, JSON.stringify(data));
+      localStorage.setItem(BACKUP_KEY, await pack(JSON.stringify(data)));
       localStorage.setItem(BACKUP_AT_KEY, new Date().toISOString());
+      localStorage.removeItem(BACKUP_FAILED_KEY);
     } catch (err) {
       console.warn('[backup] failed', err);
+      try { localStorage.setItem(BACKUP_FAILED_KEY, new Date().toISOString()); } catch { /* completely full */ }
     }
   }, 1500);
 }
 
 /** Best available backup — whichever of the two rolling copies holds more records. */
-function bestBackup() {
-  const read = (k, atK) => {
+async function bestBackup() {
+  const read = async (k, atK) => {
     const raw = localStorage.getItem(k);
     if (!raw) return null;
-    try { return { data: JSON.parse(raw), at: localStorage.getItem(atK), count: recordCount(JSON.parse(raw)) }; }
+    try { const data = JSON.parse(await unpack(raw)); return { data, at: localStorage.getItem(atK), count: recordCount(data) }; }
     catch { return null; }
   };
-  const cur = read(BACKUP_KEY, BACKUP_AT_KEY);
-  const prev = read(BACKUP_PREV_KEY, BACKUP_PREV_AT_KEY);
+  const cur = await read(BACKUP_KEY, BACKUP_AT_KEY);
+  const prev = await read(BACKUP_PREV_KEY, BACKUP_PREV_AT_KEY);
   if (cur && prev) return prev.count > cur.count ? prev : cur;
   return cur || prev;
 }
@@ -92,7 +115,7 @@ export async function offerBackupRestore() {
   const profile = await pref('profile');
   if (profile) return false;
 
-  const backup = bestBackup();
+  const backup = await bestBackup();
   if (!backup || sessionStorage.getItem('fit-restore-offered')) return false;
   const { data, at, count } = backup;
   if (!hasMeaningfulData(data)) return false;

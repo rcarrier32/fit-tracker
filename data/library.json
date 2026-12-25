@@ -116,6 +116,7 @@
       "pattern": "hinge",
       "role": "secondary",
       "equipment": [
+        "dumbbell",
         "bench"
       ],
       "level": 2,
@@ -8476,6 +8477,7 @@
       "pattern": "lunge_single_leg",
       "role": "secondary",
       "equipment": [
+        "dumbbell",
         "box"
       ],
       "level": 2,
