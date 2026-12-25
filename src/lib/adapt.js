@@ -7,7 +7,7 @@
  *   add the smallest weight step and aim for the bottom of the range. If that step is more than
  *   10% of the load (light dumbbells), aim for 2 more reps at the same weight first.
  * - Below the range on two sessions in a row at that weight: drop about 8% and rebuild.
- * - Back after 14+ days: start at about 90% of the last weight.
+ * - Back after 14+ days: start at about 90% of the last weight; with no weight, the same move at the bottom of the range.
  * - Otherwise: same weight, beat last time's reps.
  * - What was logged is the baseline, so a weight the person changed by hand carries forward.
  * - No load logged (bodyweight): every set at the top of the range → move to a harder version.
@@ -58,6 +58,9 @@ export function nextTarget({ history = [], target, sets = 3, equipment = [], tod
   const gap = today && history[0].date ? daysBetween(history[0].date, today) : 0;
 
   if (!w) {
+    if (gap >= 14) {
+      return { weight: null, reps: lo, kind: 'back', note: `${gap} days since last time: same move, stop 2-3 reps short of your limit and build back.` };
+    }
     if (last.count >= sets && last.reps.every(r => r >= hi)) {
       return { weight: null, reps: hi, kind: 'harder', note: `Every set hit ${hi} last time: move to a harder version (⋯ → Swap) or add load.` };
     }

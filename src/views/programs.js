@@ -2,6 +2,7 @@
  * Program browser + Start a Plan flow.
  * Opens as a full-screen view (not a sheet) so there's room to browse.
  */
+import { HOME_DEFAULT } from '../lib/gym_swap.js';
 import { loadCatalogs } from '../lib/static_data.js';
 import { startPlan, getActivePlan, getAllPlans, endPlan, currentWeek, planProgress } from '../lib/plans.js';
 import { toast, openSheet, navigate } from '../app.js';
@@ -641,7 +642,7 @@ async function openGeneratorWizard(onSaved) {
   // First time: start from how you actually train (days a week, session length), when the logs say.
   if (!saved.days && profile.days.per_week) saved.days = Math.min(6, Math.max(2, Math.round(profile.days.per_week)));
   if (!saved.minutes && profile.duration) saved.minutes = [30, 45, 60].reduce((a, b) => Math.abs(b - profile.duration.median_min) < Math.abs(a - profile.duration.median_min) ? b : a);
-  const equipment = (await pref('equipment')) || ['dumbbell', 'bench', 'band', 'mini_band', 'foam_roller'];
+  const equipment = (await pref('equipment')) || [...HOME_DEFAULT];
   const st = { goal: 'muscle', days: 3, minutes: 60, weeks: 6, level: 2, plyo: false, focus: [], easy: [], ...saved, equipment };
   openSheet((sheet, close) => {
     const chips = (key, options, multi = false) => options.map(([val, label]) => {

@@ -270,6 +270,8 @@ NOTE = {
     2: 'Weeks 3–4: same moves, more reps (12–15) and a 3-second pause at the hardest point of every rep. Same dumbbells: the pause and reps are the progression.',
     3: 'Week 5: single-leg and single-arm versions with isometric holds (one side holds while the other works). Harder without going heavier.',
 }
+# The plyo box (Dec 2026) stands 16, 20 or 24 in tall.
+BOX_NOTE = 'Plyo box on its 16 in side. Go to 20 in once every rep is clean: pelvis level, no push off the floor foot.'
 PAUSE = '3-second pause at the bottom of every rep.'
 
 # v207: the Hip Plan's strength work folded in (one active plan at a time; the Hip tab is now the check-in hub).
@@ -323,7 +325,7 @@ def days(wk):
             r('Sprint 10s/Jog 20s/Walk 40s', f'{sprint_rounds} rounds', sets=1, rest=None, group='Treadmill finisher', notes='10 s fast, 20 s jog, 40 s walk.'),
         ]},
         {'focus': 'Day 2 · Full Body B: Hinge, Single-Leg, Pull', 'warmup': PREP['lower'][p] + [PREP['upper'][p][0], {**w('Shoulder Mobility Pullovers', reps='8', notes='PJF: light dumbbell (5-10 lb), slow reach overhead. Opens the lats and shoulders before the rows and pulldowns.'), 'sets': 2}], 'notes': notes, 'exercises': [
-            r('Weighted Step Up with Leg Raise' if p == 3 else 'Weighted Step-Ups', each + ' leg', sets=S, rest=rest, group='Superset A'),
+            r('Weighted Step Up with Leg Raise' if p == 3 else 'Weighted Step-Ups', each + ' leg', sets=S, rest=rest, group='Superset A', notes=BOX_NOTE),
             r(pick('3 Point Dumbbell Row', 'Birddog Dumbbell Row', 'Contralateral Single Leg Row'), each + ' arm', sets=S, rest=rest, group='Superset A'),
             r(pick('Single-Leg RDL with Kettlebell', 'Hand Supported SLDL Loaded', 'SLDL With Loaded Hip Flexion'), each + ' leg', sets=S, rest=rest, group='Superset B', notes=pause),
             r('Incline Alternating Arms Dumbbell Press' if p == 3 else 'Low Incline Dumbbell Press', reps if p < 3 else each + ' arm', sets=S, rest=rest, group='Superset B',
@@ -448,10 +450,10 @@ program = {
     'program_name': 'Lean & Tone: Home Full Body',
     'group': GROUP,
     'source': 'Athletic',
-    'description': '4 days a week, ~55 min including a PJF-style cooldown matched to the day\'s work, built for a home setup (dumbbells, bench, step, bands, BOSU, treadmill). '
+    'description': '4 days a week, ~55 min including a PJF-style cooldown matched to the day\'s work, built for a home setup (dumbbells, bench, plyo box, bands, BOSU, treadmill). '
                    'Paired supersets plus a treadmill finisher. Progresses by reps, pauses, isometric holds and single-leg/arm work rather than heavier weight; week 6 deload. Every exercise has swap alternatives.',
     'sessions_per_week': 4, 'session_length_min': 55, 'level': 'Intermediate',
-    'equipment': ['Dumbbells', 'Bench', 'Step / box', 'Mini band + long band (PJF heavy band)', 'BOSU', 'Treadmill'],
+    'equipment': ['Dumbbells', 'Bench', 'Plyo box (16/20/24 in)', 'Mini band + long band (PJF heavy band)', 'BOSU', 'Treadmill'],
     'goal': 'Lose fat, keep muscle, look and move athletic.',
     # Sun..Sat: 4 training days, Recovery & Mobility on 2 off days, 1 full rest day.
     'suggested_week': {'days': ['rest', 'train', 'train', 'move30_recovery_mobility', 'train', 'train', 'move30_recovery_mobility'],

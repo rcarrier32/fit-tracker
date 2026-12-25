@@ -1,6 +1,6 @@
 /** Checks src/lib/gym_swap.js on the real catalog and Lean & Tone. `node data/check_gym_swap.mjs` */
 import { readFileSync } from 'fs';
-import { applyGymDay, isStandIn, GYM_DEFAULT, applyHomeKit, fitsKit } from '../src/lib/gym_swap.js';
+import { applyGymDay, isStandIn, GYM_DEFAULT, HOME_DEFAULT, applyHomeKit, fitsKit } from '../src/lib/gym_swap.js';
 
 let fail = 0;
 const ok = (n, c, x = '') => { if (!c) { fail++; console.log(`✗ ${n} ${x}`); } else console.log(`✓ ${n}`); };
@@ -80,5 +80,10 @@ const fav = applyHomeKit([{ name: 'Cable Pushdowns', sets: [] }], lookup, exerci
 ok('a ♥ favourite is never home-swapped', fav.swaps.length === 0);
 const lt = applyHomeKit(rowsOf(lean.weeks[0].days[0]), lookup, exercises, { kit: new Set([...HOME, 'kettlebell', 'box', 'slider', 'bosu_pad', 'med_ball']) });
 ok('Lean & Tone (built for home) needs no home swaps', lt.swaps.length === 0, JSON.stringify(lt.swaps));
+for (const w of lean.weeks) for (const d of w.days) {
+  const r = applyHomeKit(rowsOf(d), lookup, exercises, { kit: new Set(['bodyweight', ...HOME_DEFAULT]) });
+  if (r.swaps.length) ok(`Lean & Tone W${w.week_num} D${d.day_num}: default home kit covers it`, false, JSON.stringify(r.swaps));
+}
+ok('Lean & Tone: checked every day against the default home kit', true);
 console.log(fail ? `${fail} failed` : 'all passed');
 process.exit(fail ? 1 : 0);

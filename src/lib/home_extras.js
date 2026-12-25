@@ -2,7 +2,7 @@
  * Optional Today cards: This week, Weight trend, How you've been feeling. Plain module (no app
  * imports) so it runs in node: `node data/check_home_extras.mjs`.
  */
-import { energyOf, heavyCheckIn, readNote } from './feel.js';
+import { energyOf, heavyCheckIn, readNote, hurtNames } from './feel.js';
 const DAY = 864e5;
 const d = (ymd) => new Date(ymd + 'T12:00:00');
 const ymd = (dt) => `${dt.getFullYear()}-${String(dt.getMonth() + 1).padStart(2, '0')}-${String(dt.getDate()).padStart(2, '0')}`;
@@ -60,7 +60,7 @@ export function feelingSummary(sessions = [], today, { dailyId = 'daily_mobility
   const heavy = last3.filter(heavyCheckIn).length;
   const since = addDays(today, -13), recent3 = addDays(today, -2);
   const hurts = [...new Set([
-    ...fin.filter(s => s.date >= since).flatMap(s => (s.exercises || []).filter(x => x.hurt).map(x => x.name)),
+    ...fin.filter(s => s.date >= since).flatMap(s => (s.exercises || []).flatMap(hurtNames)),
     ...fin.filter(s => s.date >= since).flatMap(s => readNote(s.note).pain)])];
   // Soreness from notes in the last 3 days (soreness passes; pain is kept two weeks).
   const sore = [...new Set(fin.filter(s => s.date >= recent3).flatMap(s => readNote(s.note).sore))];

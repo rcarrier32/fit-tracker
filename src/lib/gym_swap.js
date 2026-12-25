@@ -13,6 +13,8 @@
  * Never swapped: ♥ favourites, required moves (Copenhagen), anything with a set logged today, and rows
  * whose plan picked dumbbells or kettlebells (those are a choice, not a stand-in).
  */
+import { renameMove } from './feel.js';
+
 const STAND_IN_KIT = new Set(['band', 'mini_band', 'slider', 'bodyweight']);
 const GYM_KIT = new Set(['cable', 'machine', 'barbell', 'smith', 'trap_bar', 'landmine', 'pullup_bar']);
 const WORKING = new Set(['main', 'secondary', 'accessory']);
@@ -30,6 +32,10 @@ const sameJob = (a, b) => a === 'accessory' ? b === 'accessory' : (b === 'main' 
 
 export const GYM_DEFAULT = ['dumbbell', 'barbell', 'trap_bar', 'bench', 'box', 'cable', 'machine', 'pullup_bar', 'band', 'mini_band',
   'landmine', 'kettlebell', 'med_ball', 'smith'];
+
+/** The home kit when no equipment has been picked in Plans → Generate. Everything Lean & Tone uses must be in
+ * here, or its rows get home-swapped away. The plyo box (v227) stands 16, 20 or 24 in tall. */
+export const HOME_DEFAULT = ['dumbbell', 'kettlebell', 'bench', 'box', 'band', 'mini_band', 'med_ball', 'slider', 'bosu_pad', 'foam_roller'];
 
 /** Is this catalog entry a home stand-in that the gym could do better? */
 export function isStandIn(e) {
@@ -78,7 +84,7 @@ export function applyGymDay(rows, on, lookup, catalog, opts = {}) {
   if (!on) {
     for (const x of out) if (x.gym_swap && !logged(x)) {
       swaps.push({ from: x.name, to: x.gym_swap.from });
-      x.name = x.gym_swap.from;
+      renameMove(x, x.gym_swap.from);
       x.notes = x.gym_swap.notes ?? null;
       x.swapped = x.gym_swap.wasSwapped || undefined;
       delete x.gym_swap;
@@ -104,7 +110,7 @@ export function applyGymDay(rows, on, lookup, catalog, opts = {}) {
     x.gym_swap = { from: x.name, notes: x.notes ?? null, wasSwapped: !!x.swapped };
     swaps.push({ from: x.name, to: best.name });
     used.add(best.name);
-    x.name = best.name;
+    renameMove(x, best.name);
     x.swapped = true;
     x.notes = `Gym swap: ${x.gym_swap.from} → ${best.name} (same movement, loaded with gym equipment). Same sets and reps.` + (x.gym_swap.notes ? ` ${x.gym_swap.notes}` : '');
   }
@@ -133,7 +139,7 @@ export function applyHomeKit(rows, lookup, catalog, opts = {}) {
   if (opts.on === false) {
     for (const x of out) if (x.home_swap && !logged(x)) {
       swaps.push({ from: x.name, to: x.home_swap.from });
-      x.name = x.home_swap.from; x.notes = x.home_swap.notes ?? null; x.swapped = x.home_swap.wasSwapped || undefined;
+      renameMove(x, x.home_swap.from); x.notes = x.home_swap.notes ?? null; x.swapped = x.home_swap.wasSwapped || undefined;
       delete x.home_swap;
     }
     return { rows: out, swaps };
@@ -167,7 +173,7 @@ export function applyHomeKit(rows, lookup, catalog, opts = {}) {
     x.home_swap = { from: x.name, notes: x.notes ?? null, wasSwapped: !!x.swapped };
     swaps.push({ from: x.name, to: best.name });
     used.add(best.name);
-    x.name = best.name;
+    renameMove(x, best.name);
     x.swapped = true;
     x.notes = `Home swap: ${x.home_swap.from} needs ${need.join(' and ') || 'gym equipment'} → ${best.name}, same sets and reps. "Going to the gym today?" puts it back.`
       + (x.home_swap.notes ? ` ${x.home_swap.notes}` : '');

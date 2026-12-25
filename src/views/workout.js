@@ -7,7 +7,7 @@ import { nextTarget, deloadAdvice, repRange, weightStep } from '../lib/adapt.js'
 import { learnProfile } from '../lib/learn.js';
 import { yesterdayLoad, adjustDaily, soreFromNotes, helpedMoves, prepForTomorrow, foldHipWarmup, isGameLabel, mergeHipWarmup } from '../lib/daily_adjust.js';
 import { isFav, toggleFav, favorites } from '../lib/favorites.js';
-import { applyGymDay, isStandIn, GYM_DEFAULT, applyHomeKit } from '../lib/gym_swap.js';
+import { applyGymDay, isStandIn, GYM_DEFAULT, HOME_DEFAULT, applyHomeKit } from '../lib/gym_swap.js';
 import { toast, openSheet, navigate } from '../app.js';
 import { todaysWorkout, dailyWorkout, advanceCursor, retreatCursor, allowNextWorkoutToday, clearNextWorkoutToday, programName, positionLabel } from './schedule.js';
 import { loadCatalogs, isHeaderRow } from '../lib/static_data.js';
@@ -19,7 +19,7 @@ import { tagLine, rankSimilar, levelNeighbors, progressesBy, LEVEL_LABEL, MUSCLE
 import { openProgressCheck } from './progress.js';
 import { doneElsewhere } from '../lib/same_move.js';
 import { GAME_ID } from '../lib/game.js';
-import { ENERGY, EFFORT, energyOf, effortOf, effortWord, readNote, noteSummary } from '../lib/feel.js';
+import { ENERGY, EFFORT, energyOf, effortOf, effortWord, readNote, noteSummary, renameMove } from '../lib/feel.js';
 import { SECTIONS as HIP_SECTIONS } from '../lib/hip_protocol.js';
 import { movesToday } from '../lib/moves_today.js';
 // A row saved before v223 may carry a Facebook post link (share/v) that can't embed: use the catalog's clip instead.
@@ -406,7 +406,7 @@ export async function renderWorkout(app, { keepRest = false } = {}) {
     // BWS's, PJF's, then the same movement). A gym day undoes it.
     if (!today_w.daily && !session.gym_day) {
       const cat = await loadCatalogs();
-      const kitH = new Set(['bodyweight', ...((await pref('equipment')) || ['dumbbell', 'bench', 'band', 'mini_band', 'foam_roller'])]);
+      const kitH = new Set(['bodyweight', ...((await pref('equipment')) || HOME_DEFAULT)]);
       const hk = applyHomeKit(session.exercises, (n) => cat.exerciseByName.get(String(n).toLowerCase()), cat.exercises,
         { kit: kitH, providerAlts: (n) => localFor(n)?.alts || [], favorites: favorites() });
       session.exercises = hk.rows;
@@ -495,7 +495,7 @@ export async function renderWorkout(app, { keepRest = false } = {}) {
   // Hip plan in use: its warm-up IS the workout's warm-up (the plan says to do it before any lift).
   // It replaces the generic warm-up; a program's own warm-up follows it. Checking a move here checks
   // it on the Hip tab too (hip_logs), and the other way round.
-  _homeKit = new Set(['bodyweight', ...((await pref('equipment')) || ['dumbbell', 'bench', 'band', 'mini_band', 'foam_roller'])]);
+  _homeKit = new Set(['bodyweight', ...((await pref('equipment')) || HOME_DEFAULT)]);
   const hipLogsAll = (await pref('hip_logs')) || {};
   _hipDone = hipLogsAll[today()] || {};
   // Warm-up ticks belong to this workout. Ticks made elsewhere today (Hip tab, another workout) only
@@ -715,6 +715,14 @@ export async function renderWorkout(app, { keepRest = false } = {}) {
   let finishing = false;
   app.querySelector('#finish').onclick = async (e) => {
     if (finishing) return;
+    // One stray tap used to finish an empty workout and move the plan on. Sets skipped with Next → count as dealt with.
+    if (!session.done) {
+      const left = session.exercises.filter(x => !exerciseDone(x)).length;
+      const any = session.exercises.some(x => (x.sets || []).some(st => st?.done));
+      const msg = !any ? 'Nothing is logged yet. Finish this workout anyway?'
+        : left ? `${left} exercise${left === 1 ? ' still has' : 's still have'} sets left. Finish anyway?` : null;
+      if (msg && !confirm(msg)) return;
+    }
     finishing = true;
     e.currentTarget.disabled = true;
     const wasDone = session.done;   // re-finishing an edited workout must not skip a day
@@ -1250,7 +1258,7 @@ export async function renderWorkout(app, { keepRest = false } = {}) {
     const on = !session.gym_day;
     const [gym, learned] = await Promise.all([pref('gym_equipment'), _loadLearned()]);
     const lookup = (n) => exMap[String(n).toLowerCase()];
-    const kitH = new Set(['bodyweight', ...((await pref('equipment')) || ['dumbbell', 'bench', 'band', 'mini_band', 'foam_roller'])]);
+    const kitH = new Set(['bodyweight', ...((await pref('equipment')) || HOME_DEFAULT)]);
     let base = on ? applyHomeKit(session.exercises, lookup, allExercises, { on: false }).rows : session.exercises;   // the plan's moves first
     const { rows, swaps } = applyGymDay(base, on, lookup, allExercises,
       { gym: gym || GYM_DEFAULT, learned, favorites: favorites(), avoid: _profile?.avoid || [] });
@@ -1737,13 +1745,23 @@ function openExerciseMenu(session, i, allExercises, exMap, { swapNow = false } =
           // Key saved swaps on the program's own name, so re-swapping a swap still sticks.
           const originalName = ex.orig_name || ex.name;
           if ((ex.sets || []).some(st => st?.done)) {
-            // Logged sets belong to the old movement — keep it, add the swap after it.
-            session.exercises.splice(i + 1, 0, {
-              ...ex, name, orig_name: originalName, swapped: true, sets: [],
-            });
+            // Logged sets belong to the old movement: keep it, and the swap after it takes over the sets that
+            // are left. Each row marks the other's sets as skipped, so superset rounds stay lined up.
+            const n = Math.max(parseInt(ex.target_sets) || 3, ex.sets.length);
+            const wasDone = Array.from({ length: n }, (_, k) => !!ex.sets[k]?.done);
+            const all = wasDone.every(Boolean);   // swapped after the last set: a full extra move
+            const row = { ...ex, orig_name: originalName, swapped: true, user_note: undefined,
+              sets: all ? [] : wasDone.map(d => (d ? { skipped: true } : {})) };
+            delete row.hurt_from;
+            renameMove(row, name);
+            delete row.hurt_from;   // the old row is still there and keeps its own flag
+            skipRest(ex);
+            session.exercises.splice(i + 1, 0, row);
+            document.getElementById('undo-toast')?.remove();   // its Undo points at rows that just moved
+            if (_rest && _rest.i > i) { _rest.i++; saveRest(); }
           } else {
             ex.orig_name = originalName;
-            ex.name = name;
+            renameMove(ex, name);
             ex.swapped = true;
             ex.sets = [];
           }
@@ -2265,7 +2283,8 @@ function exerciseCard(ex, i, exMap, prevRef = {}, allTimeBestE1RM = {}) {
     const done = set.done ? 'done' : '';
     // Pre-fill with the next-session target (src/lib/adapt.js), else the previous session's set
     const wVal = set.weight ?? (next?.weight ?? prev.weight) ?? '';
-    const rVal = set.reps   ?? (next ? next.reps : prev.reps) ?? '';
+    // (last time's reps never go below what the plan asks for today)
+    const rVal = set.reps   ?? (next ? next.reps : prev.reps && Math.max(prev.reps, repRange(ex.target_reps)?.[0] || 0)) ?? '';
     const wPh  = wVal === '' ? 'lb'   : '';
     const rPh  = rVal === '' ? 'reps' : '';
     setRows += `

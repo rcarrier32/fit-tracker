@@ -57703,14 +57703,14 @@
         "program_name": "Lean & Tone: Home Full Body",
         "group": "Move Like 30",
         "source": "Athletic",
-        "description": "4 days a week, ~55 min including a PJF-style cooldown matched to the day's work, built for a home setup (dumbbells, bench, step, bands, BOSU, treadmill). Paired supersets plus a treadmill finisher. Progresses by reps, pauses, isometric holds and single-leg/arm work rather than heavier weight; week 6 deload. Every exercise has swap alternatives.",
+        "description": "4 days a week, ~55 min including a PJF-style cooldown matched to the day's work, built for a home setup (dumbbells, bench, plyo box, bands, BOSU, treadmill). Paired supersets plus a treadmill finisher. Progresses by reps, pauses, isometric holds and single-leg/arm work rather than heavier weight; week 6 deload. Every exercise has swap alternatives.",
         "sessions_per_week": 4,
         "session_length_min": 55,
         "level": "Intermediate",
         "equipment": [
           "Dumbbells",
           "Bench",
-          "Step / box",
+          "Plyo box (16/20/24 in)",
           "Mini band + long band (PJF heavy band)",
           "BOSU",
           "Treadmill"
@@ -58117,7 +58117,7 @@
                     "distance": null,
                     "time": null,
                     "rest": "0-15s",
-                    "notes": "Go straight into the next exercise; rest after the last one in the superset.",
+                    "notes": "Plyo box on its 16 in side. Go to 20 in once every rep is clean: pelvis level, no push off the floor foot. Go straight into the next exercise; rest after the last one in the superset.",
                     "alternates": [
                       "Lunge To Step Up",
                       "Weighted Step Up with Leg Raise",
@@ -59314,7 +59314,7 @@
                     "distance": null,
                     "time": null,
                     "rest": "0-15s",
-                    "notes": "Go straight into the next exercise; rest after the last one in the superset.",
+                    "notes": "Plyo box on its 16 in side. Go to 20 in once every rep is clean: pelvis level, no push off the floor foot. Go straight into the next exercise; rest after the last one in the superset.",
                     "alternates": [
                       "Lunge To Step Up",
                       "Weighted Step Up with Leg Raise",
@@ -60522,7 +60522,7 @@
                     "distance": null,
                     "time": null,
                     "rest": "0-15s",
-                    "notes": "Go straight into the next exercise; rest after the last one in the superset.",
+                    "notes": "Plyo box on its 16 in side. Go to 20 in once every rep is clean: pelvis level, no push off the floor foot. Go straight into the next exercise; rest after the last one in the superset.",
                     "alternates": [
                       "Lunge To Step Up",
                       "Weighted Step Up with Leg Raise",
@@ -61726,7 +61726,7 @@
                     "distance": null,
                     "time": null,
                     "rest": "0-15s",
-                    "notes": "Go straight into the next exercise; rest after the last one in the superset.",
+                    "notes": "Plyo box on its 16 in side. Go to 20 in once every rep is clean: pelvis level, no push off the floor foot. Go straight into the next exercise; rest after the last one in the superset.",
                     "alternates": [
                       "Lunge To Step Up",
                       "Weighted Step Up with Leg Raise",
@@ -62903,7 +62903,7 @@
                     "distance": null,
                     "time": null,
                     "rest": "0-15s",
-                    "notes": "Go straight into the next exercise; rest after the last one in the superset.",
+                    "notes": "Plyo box on its 16 in side. Go to 20 in once every rep is clean: pelvis level, no push off the floor foot. Go straight into the next exercise; rest after the last one in the superset.",
                     "alternates": [
                       "Weighted Step-Ups",
                       "Weighted Side Step-Ups",
@@ -64067,7 +64067,7 @@
                     "distance": null,
                     "time": null,
                     "rest": "0-15s",
-                    "notes": "Go straight into the next exercise; rest after the last one in the superset.",
+                    "notes": "Plyo box on its 16 in side. Go to 20 in once every rep is clean: pelvis level, no push off the floor foot. Go straight into the next exercise; rest after the last one in the superset.",
                     "alternates": [
                       "Weighted Step-Ups",
                       "Weighted Side Step-Ups",

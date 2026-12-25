@@ -185,6 +185,13 @@ if (FIRST_COPY) (async () => {
   await import('./lib/favorites.js').then(m => m.loadFavorites()).catch(() => {});
   await import('./lib/local_videos.js').then(m => m.loadLocalVideos()).catch(() => {});
   await offerBackupRestore();
+  // v227: a plyo box joined the home gear. Add it once to an equipment list picked before that; unticking it later sticks.
+  await (async () => {
+    if (await pref('plyo_box_added')) return;
+    const eq = await pref('equipment');
+    if (Array.isArray(eq) && !eq.includes('box')) await pref('equipment', [...eq, 'box']);
+    await pref('plyo_box_added', true);
+  })().catch(() => {});
   // One-time merge of duplicate workout sessions left by the old double boot.
   try {
     const { dedupeSessions } = await import('./lib/session_dedupe.js');

@@ -8,7 +8,7 @@
  * targets (weight steps). It needs a few weeks of logs; until then every field says how much data
  * it rests on, and callers fall back to the coach rules. See docs/PROGRAM_DESIGN.md, "Learning from your logs".
  */
-import { heavyCheckIn } from './feel.js';
+import { heavyCheckIn, hurtNames } from './feel.js';
 import { epley } from './e1rm.js';
 
 const DAY = 86400000;
@@ -48,7 +48,7 @@ export function learnProfile(sessions, { today, weeks = 12, muscleOf = () => nul
       const sets = (x.sets || []).filter(st => st?.done);
       if (x.swapped && x.orig_name && x.orig_name !== x.name) { E(x.orig_name).swappedAway++; E(x.name).swappedTo++; }
       if (x.added) E(x.name).added++;
-      if (x.hurt) E(x.name).hurt++;
+      for (const n of hurtNames(x)) E(n).hurt++;
       if (x.helped) E(x.name).helped++;
       const r = E(x.name);
       if (!sets.length) { r.undone++; continue; }

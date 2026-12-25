@@ -106,3 +106,20 @@ export function noteSummary(r) {
   if (r.tired) parts.push('tired: counts toward the lighter-week advice');
   return parts.length ? 'Read from your note: ' + parts.join('; ') + '.' : '';
 }
+
+/** The moves a workout row says hurt: the one it shows now, and any it was swapped away from after hurting. */
+export const hurtNames = (x) => [...new Set([...(x?.hurt ? [x.name] : []), ...(x?.hurt_from || [])])];
+/**
+ * Rename a row (a swap): "This hurts" / "felt great" were about the old move, so they don't move to the new one.
+ * A move that hurt is remembered in hurt_from, and gets its flag back if you swap back to it.
+ */
+export function renameMove(x, name) {
+  if (name === x.name) return x;
+  const from = hurtNames(x);
+  delete x.hurt; delete x.helped; delete x.hurt_from;
+  x.name = name;
+  if (from.includes(name)) x.hurt = true;
+  const rest = from.filter(n => n !== name);
+  if (rest.length) x.hurt_from = rest;
+  return x;
+}

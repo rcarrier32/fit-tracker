@@ -68,5 +68,8 @@ eq('no deload advice at 2', deloadAdvice([{ kind: 'down' }, { kind: 'down' }]), 
   const t2 = nextTarget({ history: h2, target: '10-12', sets: 3, equipment: ['dumbbell'], today: '2026-11-13' });
   if (t2?.kind !== 'up') { fail++; console.log('✗ RPE 8 should go up', JSON.stringify(t2)); } else console.log('✓ RPE 8 at the top goes up');
 }
+eq('39 days off, no weight → same move, not a harder one',
+  pick(nextTarget({ history: [at('2026-10-02', s([null, 12], [null, 12], [null, 12]))], target: '12', sets: 3, today })),
+  { weight: null, reps: 12, kind: 'back' });
 console.log(fail ? `${fail} failed` : 'all passed');
 process.exit(fail ? 1 : 0);

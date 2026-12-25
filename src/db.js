@@ -116,15 +116,23 @@ export async function exportAllData() {
   return out;
 }
 
+/** Replace everything with a backup, all or nothing: one transaction, so a bad record or a closed app changes nothing. */
 export async function importAllData(data) {
-  const storeNames = Object.keys(STORES).filter(n => !NO_EXPORT.has(n));
-  for (const name of storeNames) {
-    if (!data[name]) continue;
-    const s = await tx(name, 'readwrite');
-    await new Promise((res, rej) => { const r = s.clear(); r.onsuccess = res; r.onerror = rej; });
-    for (const item of data[name]) {
-      const s2 = await tx(name, 'readwrite');
-      await new Promise((res, rej) => { const r = s2.put(item); r.onsuccess = res; r.onerror = rej; });
-    }
-  }
+  const names = Object.keys(STORES).filter(n => !NO_EXPORT.has(n) && Array.isArray(data[n]));
+  if (!names.length) return;
+  const d = await db();
+  await new Promise((res, rej) => {
+    const t = d.transaction(names, 'readwrite');
+    let err = null;
+    t.oncomplete = () => res();
+    t.onerror = () => { err ||= t.error; };
+    t.onabort = () => rej(err || t.error || new Error('Restore stopped: nothing was changed'));
+    try {
+      for (const name of names) {
+        const s = t.objectStore(name);
+        s.clear();
+        for (const item of data[name]) s.put(item);
+      }
+    } catch (e) { err = e; t.abort(); }
+  });
 }
