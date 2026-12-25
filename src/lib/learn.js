@@ -74,7 +74,7 @@ export function learnProfile(sessions, { today, weeks = 12, muscleOf = () => nul
   }
 
   // Avoid: swapped away from at least twice and more often than done, or left undone most times it came up.
-  // Hurt twice (the ⋯ menu or the finish screen) and it's left out too.
+  // Hurt twice (👎 on the finish screen) and it's left out too.
   const hurts = Object.entries(ex).filter(([, r]) => r.hurt >= 2).map(([n]) => n);
   const avoid = Object.entries(ex).filter(([, r]) => r.hurt >= 2 ||
     (r.swappedAway >= LEARN_MIN.swaps && r.swappedAway >= r.done) ||

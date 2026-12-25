@@ -1115,7 +1115,7 @@ export async function renderWorkout(app, { keepRest = false } = {}) {
       prev: prevOf(a),
       rx: formatTarget(exs[0]),
       doneLabel: `✓ ${/superset/i.test(label) ? 'Superset' : 'Circuit'} done`,
-      // Each move's ⋯ opens its options (Swap, notes, sets, This hurts…), same menu as its Lift card.
+      // Each move's ⋯ opens its options (Swap, notes, sets…), same menu as its Lift card.
       onMore: more(0),
       onSwap: more(0, true),
       isDone: () => exs.every(exerciseDone),
@@ -1595,7 +1595,6 @@ function openExerciseMenu(session, i, allExercises, exMap, { swapNow = false } =
       </div>
       <div class="btn-row" style="margin-bottom:8px">
         <button class="btn ghost" id="ex-note">📝 ${ex.user_note ? 'Edit note' : 'Add note'}</button>
-        <button class="btn ghost" id="ex-hurt">${ex.hurt ? '✓ Hurt today' : '🤕 This hurts'}</button>
       </div>
       <button class="btn ghost" id="ex-fav" style="margin-bottom:8px">${isFav(ex.name) ? '♥ Favourite (tap to remove)' : '♡ Favourite'}</button>
       ${loadedLift(lookup) ? '<button class="btn ghost" id="ex-plates" style="margin-bottom:8px">🏋 Plates & warm-up sets</button>' : ''}
@@ -1628,24 +1627,6 @@ function openExerciseMenu(session, i, allExercises, exMap, { swapNow = false } =
           ex.user_note = s2.querySelector('#n-text').value.trim() || undefined;
           await saveSession(session); close2(); renderWorkout(document.getElementById('app'), { keepRest: true });
         };
-      });
-    };
-    // "This hurts" is remembered: twice for the same exercise and new plans leave it out (src/lib/learn.js).
-    sheet.querySelector('#ex-hurt').onclick = async () => {
-      ex.hurt = !ex.hurt || undefined;
-      await saveSession(session);
-      if (!ex.hurt) { close(); renderWorkout(document.getElementById('app'), { keepRest: true }); return; }
-      // Hurts: offer a swap right here (similar moves first) instead of pointing at the menu.
-      close(false);
-      openSheet((s3, close3, hooks) => {
-        hooks.onClose = () => renderWorkout(document.getElementById('app'), { keepRest: true });
-        s3.innerHTML = `
-          <div style="font-weight:600;font-size:15px">Noted: ${esc(ex.name)} hurts today</div>
-          <div class="muted" style="font-size:13px;margin:6px 0 14px">Swap it for a move that works the same muscles without the pain? If it hurts again another day, new plans leave it out.</div>
-          <button class="btn" id="hurt-swap">🔄 Show swaps</button>
-          <button class="btn ghost" id="hurt-keep" style="margin-top:8px">Keep it, go lighter</button>`;
-        s3.querySelector('#hurt-swap').onclick = () => { hooks.onClose = null; close3(false); openExerciseMenu(session, i, allExercises, exMap, { swapNow: true }); };
-        s3.querySelector('#hurt-keep').onclick = () => close3();
       });
     };
     // Demo shows other moves too: play only this one's part (a one-off, so it lives here).

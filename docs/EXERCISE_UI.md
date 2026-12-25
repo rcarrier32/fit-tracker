@@ -84,7 +84,7 @@ plays only one exercise's part, looping, for PJF/HLS/MP4 videos and YouTube (`st
   the time to go back). −15 / +15 / Skip on the card, in the sheet and on the pill.
 - **Undo**: logging a set shows "Set N logged · Undo" for 5 s.
 - **Session clock** in the header from the first logged set; the finish screen shows the minutes.
-- **⋯ menu**: 📝 note (shows next time as "Last note: …"), 🤕 this hurts, 🏋 plates & warm-up sets
+- **⋯ menu**: 📝 note (shows next time as "Last note: …"), 🏋 plates & warm-up sets
   (plates a side for barbell/Smith/trap bar, and a warm-up ramp to the working weight).
 - **Finish screen**: how it felt (easy / about right / too much, energy), anything that hurt, a
   workout note, and Share (the phone's share sheet, or copy). Hurt twice and an exercise leaves new
