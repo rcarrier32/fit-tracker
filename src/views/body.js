@@ -12,6 +12,9 @@ const ymd = (d) => localDateStr(d);
 const daysAgo = (n) => { const d = new Date(); d.setDate(d.getDate() - n); return ymd(d); };
 let _bodyDate = null;
 
+/** The two formulas measure the waist in different places. */
+const waistLabel = (womens) => womens ? 'Waist, narrowest (in)' : 'Waist, at navel (in)';
+
 export async function renderBody(app, date) {
   if (date) _bodyDate = date;
   const dateKey = _bodyDate || todayStr();
@@ -27,6 +30,7 @@ export async function renderBody(app, date) {
 
   const weightForBmi = todayLog?.weight_lb ?? userProfile.weight_lb;
   const heightIn = userProfile.height_in;
+  const womens = userProfile.bf_formula === 'F';
   const bmi = bmiFromImperial(weightForBmi, heightIn);
   const bmiLine = bmi != null
     ? `<div class="muted" style="font-size:12px;margin-top:6px">BMI <strong style="color:var(--fg)">${bmi}</strong> · ${bmiCategory(bmi)}</div>`
@@ -73,14 +77,23 @@ export async function renderBody(app, date) {
     <h2 style="margin-top:16px">Body Fat Estimate</h2>
     <div class="card">
       <div class="muted" style="margin-bottom:10px">Navy circumference method. Measure in inches, relaxed, morning.</div>
+      <label for="bf-formula">Formula</label>
+      <select id="bf-formula" style="margin-bottom:10px">
+        <option value="M" ${womens ? '' : 'selected'}>Men's</option>
+        <option value="F" ${womens ? 'selected' : ''}>Women's</option>
+      </select>
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
         <div>
-          <label>Waist (in)</label>
+          <label id="bf-waist-label">${waistLabel(womens)}</label>
           <input type="number" id="bf-waist" inputmode="decimal" step="0.25" placeholder="${userProfile.waist_in || ''}">
         </div>
         <div>
           <label>Neck (in)</label>
           <input type="number" id="bf-neck" inputmode="decimal" step="0.25" placeholder="${userProfile.neck_in || ''}">
+        </div>
+        <div id="bf-hip-box" ${womens ? '' : 'hidden'}>
+          <label>Hips, widest (in)</label>
+          <input type="number" id="bf-hip" inputmode="decimal" step="0.25" placeholder="${userProfile.hip_in || ''}">
         </div>
         <div>
           <label>Height (in)</label>
@@ -147,18 +160,26 @@ export async function renderBody(app, date) {
     renderBody(app);
   };
 
+  app.querySelector('#bf-formula').onchange = (e) => { 
+    const w = e.target.value === 'F';
+    app.querySelector('#bf-hip-box').hidden = !w;
+    app.querySelector('#bf-waist-label').textContent = waistLabel(w);
+  };
   app.querySelector('#calc-bf')?.addEventListener('click', async () => {
     const waist  = parseFloat(app.querySelector('#bf-waist').value)  || userProfile.waist_in;
     const neck   = parseFloat(app.querySelector('#bf-neck').value)   || userProfile.neck_in;
     const height = parseFloat(app.querySelector('#bf-height').value) || userProfile.height_in;
     const $res = app.querySelector('#bf-result');
+    const formula = app.querySelector('#bf-formula').value;
+    const hip = parseFloat(app.querySelector('#bf-hip').value) || userProfile.hip_in;
+    if (formula === 'F' && !hip) { $res.textContent = 'Enter hips too: the women\'s formula needs them.'; return; }
     if (!waist || !neck || !height) { $res.textContent = 'Enter waist, neck, and height.'; return; }
-    const bf = bfPctNavy({ height_in: height, waist_in: waist, neck_in: neck });
-    if (bf === null) { $res.textContent = 'Could not calculate: waist should be bigger than neck.'; return; }
+    const bf = bfPctNavy({ height_in: height, waist_in: waist, neck_in: neck, hip_in: hip, gender: formula });
+    if (bf === null || !(bf > 0)) { $res.textContent = 'Could not calculate: check the measurements.'; return; }
     const bmiNow = bmiFromImperial(weightForBmi, height);
     $res.innerHTML = `Estimated body fat: <strong style="color:var(--fg)">${bf}%</strong>` +
       (bmiNow != null ? ` · BMI <strong style="color:var(--fg)">${bmiNow}</strong>` : '');
-    await pref('profile', { ...userProfile, waist_in: waist, neck_in: neck, height_in: height, bf_pct: bf });
+    await pref('profile', { ...userProfile, waist_in: waist, neck_in: neck, height_in: height, bf_pct: bf, bf_formula: formula, ...(formula === 'F' ? { hip_in: hip } : {}) });
     toast(`BF% updated to ${bf}%`);
     renderBody(app);
   });

@@ -129,6 +129,5 @@ load and their titles match; 2,700 generated plans.
 Decided (v232): the activity level now covers only the day outside the gym (`DAY_LEVELS`); logged exercise is
 added on top. Today asks once; the old budget stays until it's answered.
 
-Open:
-- Body-fat calculator uses the men's formula for everyone (women's needs a hip measurement).
-- Hip-tab level-ups can't be reached: every move that has them is in Sessions A/B, hidden since v207.
+Closed (v233): the body-fat calculator has a women's formula (adds hips). Hip-tab level-ups stay out of reach on
+purpose: Lean & Tone steps its hip moves up every 2 weeks (HIP_LADDER in build_lean_tone.py).

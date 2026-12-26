@@ -111,14 +111,14 @@ export function bmiCategory(bmi) {
 }
 
 /* Body fat % from Navy circumference method */
-export function bfPctNavy({ height_in, waist_in, neck_in, gender = 'M' }) {
+export function bfPctNavy({ height_in, waist_in, neck_in, hip_in, gender = 'M' }) {
+  const cm = 2.54;   // these constants are the metric version of the formula
   if (gender === 'M') {
     if (!(waist_in > neck_in) || !(height_in > 0)) return null;
-    const cm = 2.54;   // these constants are the metric version of the formula
     return Math.round(495 / (1.0324 - 0.19077 * Math.log10((waist_in - neck_in) * cm) + 0.15456 * Math.log10(height_in * cm)) - 450);
   } else {
-    // would need hip too — leave for later
-    return null;
+    if (!(waist_in + hip_in > neck_in) || !(hip_in > 0) || !(height_in > 0)) return null;
+    return Math.round(495 / (1.29579 - 0.35004 * Math.log10((waist_in + hip_in - neck_in) * cm) + 0.22100 * Math.log10(height_in * cm)) - 450);
   }
 }
 

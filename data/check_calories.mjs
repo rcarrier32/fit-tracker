@@ -8,6 +8,13 @@ for (const [w, n, h] of [[34, 15, 70], [38, 16, 70], [42, 17, 72], [36, 15.5, 67
   const a = bfPctNavy({ height_in: h, waist_in: w, neck_in: n });
   ok(`navy ${w}/${n}/${h}: ${a} vs ${navyIn(w, n, h).toFixed(1)}`, Math.abs(a - navyIn(w, n, h)) <= 1);
 }
+// Women: the published inches version uses waist + hips - neck.
+const navyInF = (w, hp, n, h) => 163.205 * Math.log10(w + hp - n) - 97.684 * Math.log10(h) - 78.387;
+for (const [w, hp, n, h] of [[28, 38, 12.5, 64], [32, 41, 13, 65], [38, 45, 14, 66], [30, 40, 13, 69]]) {
+  const a = bfPctNavy({ height_in: h, waist_in: w, hip_in: hp, neck_in: n, gender: 'F' });
+  ok(`navy women ${w}/${hp}/${n}/${h}: ${a} vs ${navyInF(w, hp, n, h).toFixed(1)}`, Math.abs(a - navyInF(w, hp, n, h)) <= 1.5);
+}
+ok('women without hips → null', bfPctNavy({ height_in: 65, waist_in: 32, neck_in: 13, gender: 'F' }) === null);
 ok('waist not bigger than neck → null', bfPctNavy({ height_in: 70, waist_in: 15, neck_in: 16 }) === null);
 ok('lost 1 lb on 2000 → 2500', actualTdeeForWeek(2000, -1) === 2500);
 ok('gained 1 lb on 3000 → 2500', actualTdeeForWeek(3000, 1) === 2500);
