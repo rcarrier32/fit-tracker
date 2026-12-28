@@ -37,7 +37,7 @@ lower_back, neck, full_body.
 **Equipment:** bodyweight, dumbbell, kettlebell, barbell, trap_bar, band, mini_band, cable,
 machine, bench, box, med_ball, sled, slider, bosu_pad, foam_roller (only where a roller is needed: rolling,
 roller-supported balance, band traction with a roller; a pillow-or-roller cue stays bodyweight), pullup_bar, landmine, smith, suspension (TRX and other straps),
-pool (swimming, deep-water and pool running), bike (stationary or road), agility_ladder. Walking, running and "Zone 2/4/5" cardio
+pool (swimming, deep-water and pool running), bike (stationary or road), agility_ladder, ankle_weight, jump_rope. Walking, running and "Zone 2/4/5" cardio
 are `bodyweight`: they can be done outside or on any machine.
 
 ## Classifying a new exercise

@@ -329,7 +329,9 @@ export function mergeHipWarmup(hipRows, planRows = [], cooldown = []) {
   const catCow = () => head.find(r => /cat.?cow/i.test(r.name)) || plan.find(r => /cat.?(cow|camel)/i.test(r.name));
   for (const h of hipRows || []) {
     const rule = WU_COVER.find(([m]) => m.test(h.name));
-    const cover = rule && plan.find(r => rule[1].test(r.name));
+    let cover = rule && plan.find(r => rule[1].test(r.name));
+    // Jump rope that opens the plan's prep raises the heart rate itself, so it stands in for the walk (v234).
+    if (!cover && /walk|bike/i.test(h.name) && /jump rope/i.test(plan[0]?.name || '')) cover = plan[0];
     if (cover) { (cover.covers_hip ||= []).push(h.hip_id); dropped.push(h.name); continue; }
     if (/pelvic tilt/i.test(h.name) && catCow()) { (catCow().covers_hip ||= []).push(h.hip_id); dropped.push(h.name); continue; }
     const cd = CD_COVER.find(([m]) => m.test(h.name));
@@ -349,3 +351,25 @@ export function mergeHipWarmup(hipRows, planRows = [], cooldown = []) {
   return { rows: [...head, ...plan], cooldownCovers, dropped };
 }
 
+/** PJF's follow-along warm-up from Fat Don't Fly (v234), with the hip warm-up moves its video already does. */
+export const PJF_WARMUP = 'Dynamic Warm Up 2';
+const PJF_COVERS = ['wu-walk', 'wu-pelvic-tilt', 'wu-half-kneel-flexor', 'wu-hamstring', 'wu-adductor-rock'];
+/**
+ * The "PJF dynamic" choice on a lifting day: his 6-minute video plus karaokes, marches and pogos in place of the hip
+ * warm-up, then the plan's own prep. The day after a game the jumpy extras stay out; pogos also when the prep hops already.
+ */
+export function pjfDynamicWarmup(planRows = [], { hip = false, afterGame = false } = {}) {
+  const plan = planRows.map(r => ({ ...r }));
+  const hops = plan.some(r => /jump rope|pogo|hops/i.test(r.name));
+  return [
+    { name: PJF_WARMUP, reps: '6 min follow-along', ...(hip ? { covers_hip: [...PJF_COVERS] } : {}),
+      notes: 'Play the video and follow along: skips, seal jacks, bridges, side-lying openers, hip flexor stretch, hamstring touches, lateral lunges, hip flips.'
+        + (afterGame ? ' You played yesterday: march instead of skipping.' : '') },
+    ...(afterGame ? [] : [
+      { name: 'Extensive Locomotion Cariocas', reps: '10 yd each way', notes: 'Karaokes. Low feet first, then knee height.' },
+      { name: 'A-March', reps: '10 each side', notes: 'Tall posture, knee to hip height, toes up.' },
+      ...(hops ? [] : [{ name: 'Pogos', reps: '20', notes: 'Stiff ankles, quick off the floor.' }]),
+    ]),
+    ...plan,
+  ];
+}

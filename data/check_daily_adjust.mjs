@@ -1,7 +1,7 @@
 /** Checks src/lib/daily_adjust.js against the real catalog and the Daily Mobility program. `node data/check_daily_adjust.mjs` */
 import { readFileSync } from 'fs';
 import { SECTIONS as HIP_SECTIONS } from '../src/lib/hip_protocol.js';
-import { yesterdayLoad, adjustDaily, soreFromNotes, helpedMoves, prepForTomorrow, foldHipWarmup, mergeHipWarmup } from '../src/lib/daily_adjust.js';
+import { yesterdayLoad, adjustDaily, soreFromNotes, helpedMoves, prepForTomorrow, foldHipWarmup, mergeHipWarmup, pjfDynamicWarmup } from '../src/lib/daily_adjust.js';
 
 let fail = 0;
 const ok = (n, c, x = '') => { if (!c) { fail++; console.log(`✗ ${n} ${x}`); } else console.log(`✓ ${n}`); };
@@ -126,6 +126,17 @@ for (const [w, wk] of lib.programs.lean_tone[0].weeks.entries()) for (const [i, 
   const m = mergeHipWarmup(REAL, d.warmup || [], d.exercises.filter(x => /cooldown/i.test(x.round_group || '')));
   ok(`Lean & Tone week ${w + 1} day ${i + 1}: merged warm-up is 10 drills or fewer`, m.rows.length <= 10, `${m.rows.length}: ${m.rows.map(x => x.name).join(', ')}`);
 }
+const rope = (rows) => mergeHipWarmup(REAL, rows, []).rows.map(x => x.name);
+ok('jump rope opening the prep stands in for the walk; later in the prep it does not',
+  !rope([{ name: 'Jump Rope' }, { name: 'Push-Up To Pike' }]).includes('Walk or Easy Bike') && rope([{ name: 'Push-Up To Pike' }, { name: 'Jump Rope' }]).includes('Walk or Easy Bike'));
+for (const [w, wk] of lib.programs.lean_tone[0].weeks.entries()) for (const [i, d] of wk.days.entries()) {
+  const p = pjfDynamicWarmup(d.warmup, { hip: true });
+  ok(`PJF dynamic, week ${w + 1} day ${i + 1}: 10 drills or fewer, no repeats, every move in the catalog with a video`,
+    p.length <= 10 && new Set(p.map(x => x.name)).size === p.length && p.every(x => lookup(x.name)?.video), p.map(x => x.name).join(', '));
+}
+ok('PJF dynamic after a game: no karaokes, marches or pogos added', pjfDynamicWarmup([], { afterGame: true }).length === 1);
+ok('PJF dynamic covers only real hip warm-up moves', pjfDynamicWarmup([], { hip: true })[0].covers_hip.every(id => HIP_SECTIONS.find(x => x.id === 'warmup').exercises.some(e => e.id === id)),
+  HIP_SECTIONS.find(x => x.id === 'warmup').exercises.map(e => e.id).join());
 const mh = mergeHipWarmup(HIPW, [], []);
 ok('no plan prep, no cool-down: only Pelvic Tilts rides on Cat-Cow; hip-flexor hold is one round', mh.rows.length === HIPW.length - 1 && mh.rows.find(x => /half/i.test(x.name)).sets === 1);
 console.log(fail ? `${fail} failed` : 'all passed');

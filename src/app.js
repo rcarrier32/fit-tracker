@@ -192,6 +192,13 @@ if (FIRST_COPY) (async () => {
     if (Array.isArray(eq) && !eq.includes('box')) await pref('equipment', [...eq, 'box']);
     await pref('plyo_box_added', true);
   })().catch(() => {});
+  // v234: same for ankle weights and a jump rope.
+  await (async () => {
+    if (await pref('rope_ankle_added')) return;
+    const eq = await pref('equipment');
+    if (Array.isArray(eq)) await pref('equipment', [...new Set([...eq, 'ankle_weight', 'jump_rope'])]);
+    await pref('rope_ankle_added', true);
+  })().catch(() => {});
   // One-time merge of duplicate workout sessions left by the old double boot.
   try {
     const { dedupeSessions } = await import('./lib/session_dedupe.js');

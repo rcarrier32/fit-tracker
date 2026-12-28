@@ -112,6 +112,33 @@ for _n, _yt, _t, _cues in [
     _e['cues'] = _cues
     KNOWN.add(_n.lower())
 
+# v234: the user's ankle weights and jump rope. Demos watched 2026-12-28 (no provider has these moves).
+_rope = {'primary_muscle': 'calves', 'muscles': ['calves', 'quads'], 'pattern': 'plyo_bound_hop', 'role': 'warmup', 'equipment': ['jump_rope'],
+         'unilateral': False, 'plane': 'sagittal', 'hip_focus': False}
+_ankle = {'equipment': ['ankle_weight'], 'level': 1, 'unilateral': True, 'hip_focus': True, 'role': 'accessory', 'pattern': 'isolation_lower'}
+for _n, _yt, _t, _cues in [
+    ('Jump Rope', 'u3zgHI8QnqE', {**_rope, 'level': 1},
+     ['Both feet, small hops: just high enough for the rope to pass.', 'Elbows in by the waist, turn the rope from the wrists.',
+      'Land softly on the balls of the feet, knees loose.']),
+    ('Jump Rope Boxer Step', 'jA4uNQqxpHw', {**_rope, 'level': 2, 'plane': 'frontal'},
+     ['Shift your weight side to side, one foot light each turn.', 'Practise the step without the rope first.', "Don't kick the feet back. Stay low and loose."]),
+    ('Jump Rope Run in Place', 'F0zLXr_lsXo', {**_rope, 'level': 2, 'unilateral': True},
+     ['One foot per turn, like a light jog on the spot.', 'Hands beside the hips, wrists and forearms turn the rope.', 'Stay on the balls of the feet.']),
+    ('Jump Rope Intervals', 'F0zLXr_lsXo', {'primary_muscle': 'full_body', 'muscles': ['full_body', 'calves', 'quads'], 'pattern': 'conditioning',
+      'role': 'conditioning', 'equipment': ['jump_rope'], 'level': 2, 'unilateral': False, 'plane': 'sagittal', 'hip_focus': False},
+     ['30 s of rope, 30 s easy walking. That is one round.', 'Any step: two feet, boxer step or running in place.',
+      'New to it or calves tight? Start with 5 rounds and add one a week.']),
+    ('Ankle-Weight Standing Hip Flexion', 'Wj9LPESz5dw', {**_ankle, 'primary_muscle': 'hip_flexors', 'muscles': ['hip_flexors', 'abs', 'quads'], 'plane': 'sagittal'},
+     ['Weight on the working ankle, stand tall, hold a wall if you need it.', 'Lift the knee to hip height or a little above, pause 1 s, lower slowly.', 'No leaning back.']),
+    ('Ankle-Weight Side-Lying Hip Adduction', 'nFEjL0oQLsU', {**_ankle, 'primary_muscle': 'adductors', 'muscles': ['adductors'], 'plane': 'frontal'},
+     ['Lie on your side, weight on the bottom ankle, top foot on the floor in front.', 'Lift the straight bottom leg, pause 1 s, lower slowly.', 'Hips stay stacked.']),
+    ('Ankle-Weight Donkey Kick', 'svXvxo69PC8', {**_ankle, 'primary_muscle': 'glutes', 'muscles': ['glutes', 'hamstrings'], 'plane': 'sagittal'},
+     ['Hands and knees, weight on the working ankle, knee bent.', 'Press the foot to the ceiling until the thigh is level, squeeze, lower slowly.', "Ribs down: the low back doesn't arch."])]:
+    _e = lib.ensure_exercise(_n, 'lean', tags=_t)
+    _e['video_url'] = f'https://youtu.be/{_yt}'
+    _e['cues'] = _cues
+    KNOWN.add(_n.lower())
+
 ALTS = {
     'Dumbbell Goblet Squat': ['Banded March With Goblet Squat', 'Heel Elevated Goblet Squat', 'Dumbbell Sumo Squat', '1¼ Goblet Squat'],
     'Heel Elevated Goblet Squat': ['Dumbbell Goblet Squat', 'Dumbbell Sumo Squat', '1¼ Goblet Squat'],
@@ -132,6 +159,7 @@ ALTS = {
     'Low Incline Dumbbell Press': ['Incline Dumbbell Chest Press', 'Incline Alternating Arms Dumbbell Press', 'Dumbbell Bench Press', 'Neutral Grip DB Press', 'Push Ups'],
     'Single-Leg Hip Thrust': ['Dumbbell Hip Thrust', 'Single-Leg Glute Bridge', 'Dumbbell Glute Bridge'],
     'Dumbbell Lateral Raise': ['Lean In Lateral Raise', 'Lateral Raise'],
+    'Bird Dog with Ankle Weight or Band': ['Dead Bug', 'RKC Plank', 'Banded Plank Reaches'],
     'Dead Bug': ['Bird Dog with Ankle Weight or Band', 'RKC Plank', 'Banded Plank Reaches'],
     'Side Plank with Top-Leg Raise': ['Half Kneeling Lateral Bend', 'Copenhagen Side Plank (Knee)', 'Banded Side Plank Clamshell', 'Dead Bug'],
     'Zone 2 Low Impact': ['Brisk Walk', 'Easy Outdoor Run', 'Easy Bike Ride'],
@@ -221,6 +249,15 @@ for k, extra in {
     'Side Plank with Top-Leg Raise': ['Single Leg Lateral Tilts'],
 }.items():
     ALTS[k] = ALTS[k] + [n for n in extra if n not in ALTS[k]]
+# v234: jump rope and ankle-weight options.
+for n, keys in {
+    'Jump Rope Intervals': ['Sprint 10s/Jog 20s/Walk 40s', 'Zone 4 Workout'],
+    'Ankle-Weight Standing Hip Flexion': ['Kettlebell Loaded Hip Flexor Lift', 'Banded Hip Flexion Using A Medicine Ball'],
+    'Ankle-Weight Side-Lying Hip Adduction': ['90/90 Copenhagen', 'Copenhagen Straight Leg', 'Dynamic Copenhagen'],
+    'Ankle-Weight Donkey Kick': ['Banded Glute Bridge', 'Banded Bridge Hold Abductions'],
+}.items():
+    for k in keys:
+        ALTS[k] = ALTS[k] + [n]
 
 
 
@@ -250,7 +287,7 @@ PREP = {
         3: [w('Serratus Slides', reps='8'), w('Rolling Shoulder Armbar', reps='5 each side', notes='Light kettlebell.')],
     },
     'power': {
-        1: [w('Push-Up To Pike', reps='8', notes=PREP_NOTE), w('Supported Lateral Squat', reps='8 each side'), w('Band Pull-Aparts', reps='15'), w('Pogos', reps='20')],
+        1: [w('Push-Up To Pike', reps='8', notes=PREP_NOTE), w('Supported Lateral Squat', reps='8 each side'), w('Band Pull-Aparts', reps='15'), w('Jump Rope', time='30s', notes='Easy rhythm, low hops. No rope handy? 20 pogos.')],
         2: [w('Dynamic Groin Drift', reps='8', notes=PREP_NOTE), w('Lunge Matrix', reps='6 each leg'), w('Push Up To Shoulder Airplane', reps='5 each side'), w('Lateral Hops', reps='30')],
         3: [w('Star Toe Tap', reps='6 each leg', notes=PREP_NOTE), w('Shin Box Reach And Row', reps='8'), w('Push Up To Shoulder Airplane', reps='5 each side'), w('Lateral Hops', reps='30')],
     },
@@ -272,6 +309,9 @@ NOTE = {
 }
 # The plyo box (Dec 2026) stands 16, 20 or 24 in tall.
 BOX_NOTE = 'Plyo box on its 16 in side. Go to 20 in once every rep is clean: pelvis level, no push off the floor foot.'
+ANKLE_NOTE = 'Start light (1-3 lb); take it off if the last reps get sloppy.'
+# Jump rope opens Day 2 every week: the one day that never follows a Mon/Fri game, so a basketball week keeps it.
+ROPE = {1: ('Jump Rope', '30s'), 2: ('Jump Rope Boxer Step', '30s'), 3: ('Jump Rope Run in Place', '45s')}
 PAUSE = '3-second pause at the bottom of every rep.'
 
 # v207: the Hip Plan's strength work folded in (one active plan at a time; the Hip tab is now the check-in hub).
@@ -338,8 +378,10 @@ def days(wk):
             r('Single-Leg Slider Hamstring Curl' if p == 3 else 'Slider Hamstring Curl', each + ' leg' if p == 3 else '12', sets=s, rest=rest, group='Superset D'),
             r(HIP_LADDER['ir'][p - 1], '10 each side' if p == 1 else '8 each side', sets=s, rest='45s', group='Superset D',
               notes='The hip turning in: the range that is usually short after FAI surgery. ' + HIP_NOTE),
-            r('Dead Bug', '10 each side', sets=2, rest='30s', group='Superset E'),
-            r('Side Plank with Top-Leg Raise', '8 each side', sets=2, rest='30s', group='Superset E'),
+            r('Bird Dog with Ankle Weight or Band' if p == 3 else 'Dead Bug', '10 each side', sets=2, rest='30s', group='Superset E',
+              notes='Ankle weight on the leg that lifts. Hips stay level.' if p == 3 else None),
+            r('Side Plank with Top-Leg Raise', '8 each side', sets=2, rest='30s', group='Superset E',
+              notes=None if p == 1 else 'Ankle weight on the top leg. ' + ANKLE_NOTE),
             r('Zone 2 Low Impact', time=walk, sets=1, rest=None, group='Treadmill finisher', notes='Incline walk, conversational pace.'),
         ]},
         {'focus': 'Day 3 · Power, Stability + Bands', 'warmup': PREP['power'][p], 'notes': notes, 'exercises': [
@@ -358,7 +400,7 @@ def days(wk):
             r('Hammer Curls', '12-15', sets=2, rest='30s', group='Superset D'),
             r('Incline DB Overhead Extensions', '12-15', sets=2, rest='30s', group='Superset D'),
             r(HIP_LADDER['side_lying'][p - 1], '12 each side' if p == 1 else '8 each side', sets=2, rest='30s', group='Superset D',
-              notes='Side hip through its range, hips stacked. ' + HIP_NOTE),
+              notes='Side hip through its range, hips stacked. ' + ('' if p == 3 else 'Ankle weight on the working leg. ' + ANKLE_NOTE + ' ') + HIP_NOTE),
             r('Zone 4 Workout', f'{intervals} rounds', sets=1, rest=None, group='Treadmill finisher', notes='1 min hard, 1 min easy.'),
         ]},
         {'focus': 'Day 4 · Conditioning + Glutes', 'warmup': PREP['lower'][p][:2], 'notes': notes + ['Treadmill first, then the band circuit 3 times through.'], 'exercises': [
@@ -441,8 +483,15 @@ def superset_rest(day):
     return day
 
 
+def add_rope(day, i, wk):
+    if i == 2:
+        name, t = ROPE[phase(wk)]
+        day['warmup'] = [{**w(name, time=t, notes='Takes the place of the walk or bike. Low, quiet hops, 15-20 s between rounds.'), 'sets': 3}] + day['warmup']
+    return day
+
+
 def days_with_rest(wk):
-    return [add_cooldown(match_warmup(superset_rest(d)), i) for i, d in enumerate(days(wk), 1)]
+    return [add_cooldown(add_rope(match_warmup(superset_rest(d)), i, wk), i) for i, d in enumerate(days(wk), 1)]
 
 
 program = {
@@ -450,10 +499,10 @@ program = {
     'program_name': 'Lean & Tone: Home Full Body',
     'group': GROUP,
     'source': 'Athletic',
-    'description': '4 days a week, ~55 min including a PJF-style cooldown matched to the day\'s work, built for a home setup (dumbbells, bench, plyo box, bands, BOSU, treadmill). '
+    'description': '4 days a week, ~55 min including a PJF-style cooldown matched to the day\'s work, built for a home setup (dumbbells, bench, plyo box, bands, BOSU, treadmill, ankle weights, jump rope). '
                    'Paired supersets plus a treadmill finisher. Progresses by reps, pauses, isometric holds and single-leg/arm work rather than heavier weight; week 6 deload. Every exercise has swap alternatives.',
     'sessions_per_week': 4, 'session_length_min': 55, 'level': 'Intermediate',
-    'equipment': ['Dumbbells', 'Bench', 'Plyo box (16/20/24 in)', 'Mini band + long band (PJF heavy band)', 'BOSU', 'Treadmill'],
+    'equipment': ['Dumbbells', 'Bench', 'Plyo box (16/20/24 in)', 'Mini band + long band (PJF heavy band)', 'BOSU', 'Treadmill', 'Ankle weights', 'Jump rope'],
     'goal': 'Lose fat, keep muscle, look and move athletic.',
     # Sun..Sat: 4 training days, Recovery & Mobility on 2 off days, 1 full rest day.
     'suggested_week': {'days': ['rest', 'train', 'train', 'move30_recovery_mobility', 'train', 'train', 'move30_recovery_mobility'],

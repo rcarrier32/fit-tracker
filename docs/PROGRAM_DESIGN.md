@@ -155,6 +155,12 @@ drills; the user's PT program: 15 exercises 3×/week). Cap them by **minutes and
   reaches is dropped (it still checks off on the Hip tab), the long stretch holds ride on the cool-down when it holds
   the same area, and the hip-flexor hold is one round. Lean & Tone: 13 → 10 drills (days 1-2), 12 → 8 (day 3).
   The user is fine with more than 6 warm-up drills, not 13.
+- **PJF dynamic warm-up (v234):** a one-tap choice on a lifting day. PJF's follow-along ("Dynamic Warm Up 2", Fat Don't
+  Fly) plus karaokes, marches and pogos replace the walk and hip warm-up; the plan's own prep stays.
+- **Jump rope and ankle weights (v234):** rope opens Lean & Tone Day 2 every week (two feet → boxer step → run in
+  place) in place of the walk, and replaces Pogos on Day 3 in weeks 1-2. Day 2 never follows a Mon/Fri game, so a basketball
+  week keeps it. Ankle weights load moves already there (side-hip lifts, side plank leg raise, week 5-6 bird dog);
+  the rest are swaps, not extra rows.
 - **Fewer exercises for adherence is weak evidence** (the 2 vs 5 vs 8 home-exercise trial found no compliance
   difference); the reason to cap is time and fatigue.
 

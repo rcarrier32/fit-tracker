@@ -5,7 +5,7 @@ import { pref, put, del, getByIndex, getAll } from '../db.js';
 import { rpeE1RM } from '../lib/e1rm.js';
 import { nextTarget, deloadAdvice, repRange, weightStep } from '../lib/adapt.js';
 import { learnProfile } from '../lib/learn.js';
-import { yesterdayLoad, adjustDaily, soreFromNotes, helpedMoves, prepForTomorrow, foldHipWarmup, isGameLabel, mergeHipWarmup } from '../lib/daily_adjust.js';
+import { yesterdayLoad, adjustDaily, soreFromNotes, helpedMoves, prepForTomorrow, foldHipWarmup, isGameLabel, mergeHipWarmup, pjfDynamicWarmup, PJF_WARMUP } from '../lib/daily_adjust.js';
 import { isFav, toggleFav, favorites } from '../lib/favorites.js';
 import { applyGymDay, isStandIn, GYM_DEFAULT, HOME_DEFAULT, applyHomeKit } from '../lib/gym_swap.js';
 import { toast, openSheet, navigate } from '../app.js';
@@ -513,6 +513,14 @@ export async function renderWorkout(app, { keepRest = false } = {}) {
     }
     warmup = { name: 'Warm-Up · hip + plan prep', exercises: merged.rows };
   }
+  // "PJF dynamic" picked for today (v234): his follow-along instead of the walk and hip warm-up; the plan's prep stays.
+  const canPjfWarmup = !!warmup?.exercises?.length && !today_w.daily && !session.exercises.some(x => x.name === PJF_WARMUP);
+  if (canPjfWarmup && session.pjf_warmup) {
+    const IMPACT = new Set(['plyo_jump', 'plyo_bound_hop', 'speed_accel', 'deceleration_landing', 'agility_cod']);
+    const prep = (dayData.warmup || []).filter(w => !session.after_game || !IMPACT.has(exMap[String(w.name).toLowerCase()]?.pattern));
+    const hip = !!(await pref('hip_progress')) || Object.keys(hipLogsAll).length > 0;
+    warmup = { name: 'Warm-Up · PJF dynamic', exercises: pjfDynamicWarmup(prep, { hip, afterGame: !!session.after_game }) };
+  }
   // Warm-up swaps: saved for this day (swaps pref, keyed "wu:<name>" so they never touch a main
   // exercise of the same name) or just today (session.warmup_swaps).
   if (warmup?.exercises?.length) {
@@ -593,6 +601,9 @@ export async function renderWorkout(app, { keepRest = false } = {}) {
     ${!today_w.daily && !bandDay && !session.done && (session.short || session.exercises.length > 4) ? `
     <button class="btn ghost" id="short-day" style="margin:4px 0;font-size:13px">${session.short
       ? `↺ Back to the full workout (${session.short.removed.length} moves set aside)` : '⏱ Short on time? Keep the main lifts, 2 sets each'}</button>` : ''}
+    ${canPjfWarmup && !bandDay && !session.done ? `
+    <button class="btn ghost" id="pjf-warmup" style="margin:4px 0;font-size:13px">${session.pjf_warmup
+      ? '↺ Back to the usual warm-up' : '🏃 PJF dynamic warm-up today (karaokes, marches, 6 min video)'}</button>` : ''}
     ${warmup ? _warmupBlockHtml(warmup, exMap) : ''}
     ${warmup ? '<div class="group-label" style="margin-top:14px">💪 Workout</div>' : ''}
     <div id="exercises"></div>
@@ -1263,6 +1274,11 @@ export async function renderWorkout(app, { keepRest = false } = {}) {
     }
   }
   // 🏋 Gym today (src/lib/gym_swap.js): swap home stand-ins for better gym versions, or put the plan back.
+  app.querySelector('#pjf-warmup')?.addEventListener('click', async () => {
+    session.pjf_warmup = session.pjf_warmup ? undefined : true;
+    await saveSession(session);
+    renderWorkout(app, { keepRest: true });
+  });
   app.querySelector('#gym-toggle')?.addEventListener('click', async () => {
     const on = !session.gym_day;
     const [gym, learned] = await Promise.all([pref('gym_equipment'), _loadLearned()]);

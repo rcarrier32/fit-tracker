@@ -162,12 +162,13 @@ def equipment_for(n, sources, cat):
     if has(n, r'slider'): add('slider')
     if has(n, r'bosu', r'\bpad\b', r'slant board'): add('bosu_pad')
     if has(n, r'pull.?ups?', r'\bchin', r'hanging'): add('pullup_bar')
-    if has(n, r'ankle weight'): add('ankle_weight') if False else None
+    if has(n, r'ankle weight'): add('ankle_weight')
     bodyweight_curl = has(n, r'(leg|ring|razor|towel|nordic|swiss ball leg|hamstring|slider) curl')
     if not eq and ((has(n, r'curl') and not bodyweight_curl) or has(n, r'weighted', r'tricep extension', r'zottman', r'tricep dropset')):
         eq = ['dumbbell']
     if has(n, r'preacher') and 'bench' not in eq: eq += ['bench']
-    if has(n, r'rope') and 'cable' not in eq: eq = ['cable']
+    if has(n, r'jump.?rope'): eq = ['jump_rope']
+    elif has(n, r'rope') and 'cable' not in eq: eq = ['cable']
     if not eq: eq = ['bodyweight']
     return eq
 

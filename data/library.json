@@ -16911,6 +16911,210 @@
       "unilateral": true,
       "plane": "transverse",
       "hip_focus": false
+    },
+    {
+      "id": "lean-jump-rope",
+      "name": "Jump Rope",
+      "video_url": "https://youtu.be/u3zgHI8QnqE",
+      "sources": [
+        "lean"
+      ],
+      "aliases": [],
+      "fallback_search": "https://www.youtube.com/results?search_query=Jump+Rope+form",
+      "cues": [
+        "Both feet, small hops: just high enough for the rope to pass.",
+        "Elbows in by the waist, turn the rope from the wrists.",
+        "Land softly on the balls of the feet, knees loose."
+      ],
+      "primary_muscle": "calves",
+      "muscles": [
+        "calves",
+        "quads"
+      ],
+      "pattern": "plyo_bound_hop",
+      "role": "warmup",
+      "equipment": [
+        "jump_rope"
+      ],
+      "level": 1,
+      "unilateral": false,
+      "plane": "sagittal",
+      "hip_focus": false
+    },
+    {
+      "id": "lean-jump-rope-boxer-step",
+      "name": "Jump Rope Boxer Step",
+      "video_url": "https://youtu.be/jA4uNQqxpHw",
+      "sources": [
+        "lean"
+      ],
+      "aliases": [],
+      "fallback_search": "https://www.youtube.com/results?search_query=Jump+Rope+Boxer+Step+form",
+      "cues": [
+        "Shift your weight side to side, one foot light each turn.",
+        "Practise the step without the rope first.",
+        "Don't kick the feet back. Stay low and loose."
+      ],
+      "primary_muscle": "calves",
+      "muscles": [
+        "calves",
+        "quads"
+      ],
+      "pattern": "plyo_bound_hop",
+      "role": "warmup",
+      "equipment": [
+        "jump_rope"
+      ],
+      "level": 2,
+      "unilateral": false,
+      "plane": "frontal",
+      "hip_focus": false
+    },
+    {
+      "id": "lean-jump-rope-run-in-place",
+      "name": "Jump Rope Run in Place",
+      "video_url": "https://youtu.be/F0zLXr_lsXo",
+      "sources": [
+        "lean"
+      ],
+      "aliases": [],
+      "fallback_search": "https://www.youtube.com/results?search_query=Jump+Rope+Run+in+Place+form",
+      "cues": [
+        "One foot per turn, like a light jog on the spot.",
+        "Hands beside the hips, wrists and forearms turn the rope.",
+        "Stay on the balls of the feet."
+      ],
+      "primary_muscle": "calves",
+      "muscles": [
+        "calves",
+        "quads"
+      ],
+      "pattern": "plyo_bound_hop",
+      "role": "warmup",
+      "equipment": [
+        "jump_rope"
+      ],
+      "level": 2,
+      "unilateral": true,
+      "plane": "sagittal",
+      "hip_focus": false
+    },
+    {
+      "id": "lean-jump-rope-intervals",
+      "name": "Jump Rope Intervals",
+      "video_url": "https://youtu.be/F0zLXr_lsXo",
+      "sources": [
+        "lean"
+      ],
+      "aliases": [],
+      "fallback_search": "https://www.youtube.com/results?search_query=Jump+Rope+Intervals+form",
+      "cues": [
+        "30 s of rope, 30 s easy walking. That is one round.",
+        "Any step: two feet, boxer step or running in place.",
+        "New to it or calves tight? Start with 5 rounds and add one a week."
+      ],
+      "primary_muscle": "full_body",
+      "muscles": [
+        "full_body",
+        "calves",
+        "quads"
+      ],
+      "pattern": "conditioning",
+      "role": "conditioning",
+      "equipment": [
+        "jump_rope"
+      ],
+      "level": 2,
+      "unilateral": false,
+      "plane": "sagittal",
+      "hip_focus": false
+    },
+    {
+      "id": "lean-ankle-weight-standing-hip-flexion",
+      "name": "Ankle-Weight Standing Hip Flexion",
+      "video_url": "https://youtu.be/Wj9LPESz5dw",
+      "sources": [
+        "lean"
+      ],
+      "aliases": [],
+      "fallback_search": "https://www.youtube.com/results?search_query=Ankle-Weight+Standing+Hip+Flexion+form",
+      "cues": [
+        "Weight on the working ankle, stand tall, hold a wall if you need it.",
+        "Lift the knee to hip height or a little above, pause 1 s, lower slowly.",
+        "No leaning back."
+      ],
+      "primary_muscle": "hip_flexors",
+      "muscles": [
+        "hip_flexors",
+        "abs",
+        "quads"
+      ],
+      "pattern": "isolation_lower",
+      "role": "accessory",
+      "equipment": [
+        "ankle_weight"
+      ],
+      "level": 1,
+      "unilateral": true,
+      "plane": "sagittal",
+      "hip_focus": true
+    },
+    {
+      "id": "lean-ankle-weight-side-lying-hip-adduction",
+      "name": "Ankle-Weight Side-Lying Hip Adduction",
+      "video_url": "https://youtu.be/nFEjL0oQLsU",
+      "sources": [
+        "lean"
+      ],
+      "aliases": [],
+      "fallback_search": "https://www.youtube.com/results?search_query=Ankle-Weight+Side-Lying+Hip+Adduction+form",
+      "cues": [
+        "Lie on your side, weight on the bottom ankle, top foot on the floor in front.",
+        "Lift the straight bottom leg, pause 1 s, lower slowly.",
+        "Hips stay stacked."
+      ],
+      "primary_muscle": "adductors",
+      "muscles": [
+        "adductors"
+      ],
+      "pattern": "isolation_lower",
+      "role": "accessory",
+      "equipment": [
+        "ankle_weight"
+      ],
+      "level": 1,
+      "unilateral": true,
+      "plane": "frontal",
+      "hip_focus": true
+    },
+    {
+      "id": "lean-ankle-weight-donkey-kick",
+      "name": "Ankle-Weight Donkey Kick",
+      "video_url": "https://youtu.be/svXvxo69PC8",
+      "sources": [
+        "lean"
+      ],
+      "aliases": [],
+      "fallback_search": "https://www.youtube.com/results?search_query=Ankle-Weight+Donkey+Kick+form",
+      "cues": [
+        "Hands and knees, weight on the working ankle, knee bent.",
+        "Press the foot to the ceiling until the thigh is level, squeeze, lower slowly.",
+        "Ribs down: the low back doesn't arch."
+      ],
+      "primary_muscle": "glutes",
+      "muscles": [
+        "glutes",
+        "hamstrings"
+      ],
+      "pattern": "isolation_lower",
+      "role": "accessory",
+      "equipment": [
+        "ankle_weight"
+      ],
+      "level": 1,
+      "unilateral": true,
+      "plane": "sagittal",
+      "hip_focus": true
     }
   ],
   "programs": {
@@ -57705,7 +57909,7 @@
         "program_name": "Lean & Tone: Home Full Body",
         "group": "Move Like 30",
         "source": "Athletic",
-        "description": "4 days a week, ~55 min including a PJF-style cooldown matched to the day's work, built for a home setup (dumbbells, bench, plyo box, bands, BOSU, treadmill). Paired supersets plus a treadmill finisher. Progresses by reps, pauses, isometric holds and single-leg/arm work rather than heavier weight; week 6 deload. Every exercise has swap alternatives.",
+        "description": "4 days a week, ~55 min including a PJF-style cooldown matched to the day's work, built for a home setup (dumbbells, bench, plyo box, bands, BOSU, treadmill, ankle weights, jump rope). Paired supersets plus a treadmill finisher. Progresses by reps, pauses, isometric holds and single-leg/arm work rather than heavier weight; week 6 deload. Every exercise has swap alternatives.",
         "sessions_per_week": 4,
         "session_length_min": 55,
         "level": "Intermediate",
@@ -57715,7 +57919,9 @@
           "Plyo box (16/20/24 in)",
           "Mini band + long band (PJF heavy band)",
           "BOSU",
-          "Treadmill"
+          "Treadmill",
+          "Ankle weights",
+          "Jump rope"
         ],
         "goal": "Lose fat, keep muscle, look and move athletic.",
         "suggested_week": {
@@ -57965,7 +58171,8 @@
                     "alternates": [
                       "Copenhagen Side Plank (Knee)",
                       "Side Bridge Adductor Scissor",
-                      "Copenhagen Straight Leg"
+                      "Copenhagen Straight Leg",
+                      "Ankle-Weight Side-Lying Hip Adduction"
                     ]
                   },
                   {
@@ -57982,7 +58189,8 @@
                     "alternates": [
                       "Outdoor Sprint Intervals",
                       "Bike Intervals",
-                      "Zone 4 Workout"
+                      "Zone 4 Workout",
+                      "Jump Rope Intervals"
                     ]
                   },
                   {
@@ -58069,6 +58277,13 @@
               {
                 "focus": "Day 2 · Full Body B: Hinge, Single-Leg, Pull",
                 "warmup": [
+                  {
+                    "name": "Jump Rope",
+                    "reps": null,
+                    "time": "30s",
+                    "notes": "Takes the place of the walk or bike. Low, quiet hops, 15-20 s between rounds.",
+                    "sets": 3
+                  },
                   {
                     "name": "Banded Hip Distraction Pulling Into Hip Flexion",
                     "reps": "3 x 5s hold each side",
@@ -58434,10 +58649,10 @@
                     "sets": 2
                   },
                   {
-                    "name": "Pogos",
-                    "reps": "20",
-                    "time": null,
-                    "notes": null,
+                    "name": "Jump Rope",
+                    "reps": null,
+                    "time": "30s",
+                    "notes": "Easy rhythm, low hops. No rope handy? 20 pogos.",
                     "sets": 2
                   }
                 ],
@@ -58637,7 +58852,7 @@
                     "distance": null,
                     "time": null,
                     "rest": "30s",
-                    "notes": "Side hip through its range, hips stacked. From your Hip Plan: left side first, then match it on the right. Steps up every 2 weeks.",
+                    "notes": "Side hip through its range, hips stacked. Ankle weight on the working leg. Start light (1-3 lb); take it off if the last reps get sloppy. From your Hip Plan: left side first, then match it on the right. Steps up every 2 weeks.",
                     "alternates": [
                       "Quadruped Abduction Lift-Overs",
                       "Mini Band Monster Walk",
@@ -58658,7 +58873,8 @@
                     "alternates": [
                       "Outdoor Sprint Intervals",
                       "Bike Intervals",
-                      "Sprint 10s/Jog 20s/Walk 40s"
+                      "Sprint 10s/Jog 20s/Walk 40s",
+                      "Jump Rope Intervals"
                     ]
                   },
                   {
@@ -58791,7 +59007,8 @@
                     "notes": null,
                     "alternates": [
                       "Dumbbell Glute Bridge",
-                      "Single-Leg Glute Bridge"
+                      "Single-Leg Glute Bridge",
+                      "Ankle-Weight Donkey Kick"
                     ]
                   },
                   {
@@ -58824,7 +59041,8 @@
                     "notes": "Hip flexor strength (Griffith): tall posture, lift without leaning back.",
                     "alternates": [
                       "Banded Hip Flexion Using A Medicine Ball",
-                      "Standing Hip Flexion Supported With ISO Hold"
+                      "Standing Hip Flexion Supported With ISO Hold",
+                      "Ankle-Weight Standing Hip Flexion"
                     ]
                   },
                   {
@@ -59162,7 +59380,8 @@
                     "alternates": [
                       "Copenhagen Side Plank (Knee)",
                       "Side Bridge Adductor Scissor",
-                      "Copenhagen Straight Leg"
+                      "Copenhagen Straight Leg",
+                      "Ankle-Weight Side-Lying Hip Adduction"
                     ]
                   },
                   {
@@ -59179,7 +59398,8 @@
                     "alternates": [
                       "Outdoor Sprint Intervals",
                       "Bike Intervals",
-                      "Zone 4 Workout"
+                      "Zone 4 Workout",
+                      "Jump Rope Intervals"
                     ]
                   },
                   {
@@ -59266,6 +59486,13 @@
               {
                 "focus": "Day 2 · Full Body B: Hinge, Single-Leg, Pull",
                 "warmup": [
+                  {
+                    "name": "Jump Rope",
+                    "reps": null,
+                    "time": "30s",
+                    "notes": "Takes the place of the walk or bike. Low, quiet hops, 15-20 s between rounds.",
+                    "sets": 3
+                  },
                   {
                     "name": "Banded Hip Distraction Pulling Into Hip Flexion",
                     "reps": "3 x 5s hold each side",
@@ -59631,10 +59858,10 @@
                     "sets": 2
                   },
                   {
-                    "name": "Pogos",
-                    "reps": "20",
-                    "time": null,
-                    "notes": null,
+                    "name": "Jump Rope",
+                    "reps": null,
+                    "time": "30s",
+                    "notes": "Easy rhythm, low hops. No rope handy? 20 pogos.",
                     "sets": 2
                   }
                 ],
@@ -59834,7 +60061,7 @@
                     "distance": null,
                     "time": null,
                     "rest": "30s",
-                    "notes": "Side hip through its range, hips stacked. From your Hip Plan: left side first, then match it on the right. Steps up every 2 weeks.",
+                    "notes": "Side hip through its range, hips stacked. Ankle weight on the working leg. Start light (1-3 lb); take it off if the last reps get sloppy. From your Hip Plan: left side first, then match it on the right. Steps up every 2 weeks.",
                     "alternates": [
                       "Quadruped Abduction Lift-Overs",
                       "Mini Band Monster Walk",
@@ -59855,7 +60082,8 @@
                     "alternates": [
                       "Outdoor Sprint Intervals",
                       "Bike Intervals",
-                      "Sprint 10s/Jog 20s/Walk 40s"
+                      "Sprint 10s/Jog 20s/Walk 40s",
+                      "Jump Rope Intervals"
                     ]
                   },
                   {
@@ -59988,7 +60216,8 @@
                     "notes": null,
                     "alternates": [
                       "Dumbbell Glute Bridge",
-                      "Single-Leg Glute Bridge"
+                      "Single-Leg Glute Bridge",
+                      "Ankle-Weight Donkey Kick"
                     ]
                   },
                   {
@@ -60021,7 +60250,8 @@
                     "notes": "Hip flexor strength (Griffith): tall posture, lift without leaning back.",
                     "alternates": [
                       "Banded Hip Flexion Using A Medicine Ball",
-                      "Standing Hip Flexion Supported With ISO Hold"
+                      "Standing Hip Flexion Supported With ISO Hold",
+                      "Ankle-Weight Standing Hip Flexion"
                     ]
                   },
                   {
@@ -60363,7 +60593,8 @@
                     "alternates": [
                       "90/90 Copenhagen",
                       "Copenhagen Side Plank (Long Lever)",
-                      "Dynamic Copenhagen"
+                      "Dynamic Copenhagen",
+                      "Ankle-Weight Side-Lying Hip Adduction"
                     ]
                   },
                   {
@@ -60380,7 +60611,8 @@
                     "alternates": [
                       "Outdoor Sprint Intervals",
                       "Bike Intervals",
-                      "Zone 4 Workout"
+                      "Zone 4 Workout",
+                      "Jump Rope Intervals"
                     ]
                   },
                   {
@@ -60467,6 +60699,13 @@
               {
                 "focus": "Day 2 · Full Body B: Hinge, Single-Leg, Pull",
                 "warmup": [
+                  {
+                    "name": "Jump Rope Boxer Step",
+                    "reps": null,
+                    "time": "30s",
+                    "notes": "Takes the place of the walk or bike. Low, quiet hops, 15-20 s between rounds.",
+                    "sets": 3
+                  },
                   {
                     "name": "Shin Box Rotation",
                     "reps": "8",
@@ -60703,7 +60942,7 @@
                     "distance": null,
                     "time": null,
                     "rest": "30s",
-                    "notes": null,
+                    "notes": "Ankle weight on the top leg. Start light (1-3 lb); take it off if the last reps get sloppy.",
                     "alternates": [
                       "Half Kneeling Lateral Bend",
                       "Copenhagen Side Plank (Knee)",
@@ -61034,7 +61273,7 @@
                     "distance": null,
                     "time": null,
                     "rest": "30s",
-                    "notes": "Side hip through its range, hips stacked. From your Hip Plan: left side first, then match it on the right. Steps up every 2 weeks.",
+                    "notes": "Side hip through its range, hips stacked. Ankle weight on the working leg. Start light (1-3 lb); take it off if the last reps get sloppy. From your Hip Plan: left side first, then match it on the right. Steps up every 2 weeks.",
                     "alternates": [
                       "Box Hip Opener to Knee Tuck",
                       "Side-Lying Hip Abduction",
@@ -61055,7 +61294,8 @@
                     "alternates": [
                       "Outdoor Sprint Intervals",
                       "Bike Intervals",
-                      "Sprint 10s/Jog 20s/Walk 40s"
+                      "Sprint 10s/Jog 20s/Walk 40s",
+                      "Jump Rope Intervals"
                     ]
                   },
                   {
@@ -61192,7 +61432,8 @@
                     "notes": null,
                     "alternates": [
                       "Glute Bridge Hold",
-                      "Banded Glute Bridge"
+                      "Banded Glute Bridge",
+                      "Ankle-Weight Donkey Kick"
                     ]
                   },
                   {
@@ -61225,7 +61466,8 @@
                     "notes": "Hip flexor strength (Griffith): tall posture, lift without leaning back.",
                     "alternates": [
                       "Banded Hip Flexion Using A Medicine Ball",
-                      "Standing Hip Flexion Supported With ISO Hold"
+                      "Standing Hip Flexion Supported With ISO Hold",
+                      "Ankle-Weight Standing Hip Flexion"
                     ]
                   },
                   {
@@ -61567,7 +61809,8 @@
                     "alternates": [
                       "90/90 Copenhagen",
                       "Copenhagen Side Plank (Long Lever)",
-                      "Dynamic Copenhagen"
+                      "Dynamic Copenhagen",
+                      "Ankle-Weight Side-Lying Hip Adduction"
                     ]
                   },
                   {
@@ -61584,7 +61827,8 @@
                     "alternates": [
                       "Outdoor Sprint Intervals",
                       "Bike Intervals",
-                      "Zone 4 Workout"
+                      "Zone 4 Workout",
+                      "Jump Rope Intervals"
                     ]
                   },
                   {
@@ -61671,6 +61915,13 @@
               {
                 "focus": "Day 2 · Full Body B: Hinge, Single-Leg, Pull",
                 "warmup": [
+                  {
+                    "name": "Jump Rope Boxer Step",
+                    "reps": null,
+                    "time": "30s",
+                    "notes": "Takes the place of the walk or bike. Low, quiet hops, 15-20 s between rounds.",
+                    "sets": 3
+                  },
                   {
                     "name": "Shin Box Rotation",
                     "reps": "8",
@@ -61907,7 +62158,7 @@
                     "distance": null,
                     "time": null,
                     "rest": "30s",
-                    "notes": null,
+                    "notes": "Ankle weight on the top leg. Start light (1-3 lb); take it off if the last reps get sloppy.",
                     "alternates": [
                       "Half Kneeling Lateral Bend",
                       "Copenhagen Side Plank (Knee)",
@@ -62238,7 +62489,7 @@
                     "distance": null,
                     "time": null,
                     "rest": "30s",
-                    "notes": "Side hip through its range, hips stacked. From your Hip Plan: left side first, then match it on the right. Steps up every 2 weeks.",
+                    "notes": "Side hip through its range, hips stacked. Ankle weight on the working leg. Start light (1-3 lb); take it off if the last reps get sloppy. From your Hip Plan: left side first, then match it on the right. Steps up every 2 weeks.",
                     "alternates": [
                       "Box Hip Opener to Knee Tuck",
                       "Side-Lying Hip Abduction",
@@ -62259,7 +62510,8 @@
                     "alternates": [
                       "Outdoor Sprint Intervals",
                       "Bike Intervals",
-                      "Sprint 10s/Jog 20s/Walk 40s"
+                      "Sprint 10s/Jog 20s/Walk 40s",
+                      "Jump Rope Intervals"
                     ]
                   },
                   {
@@ -62396,7 +62648,8 @@
                     "notes": null,
                     "alternates": [
                       "Glute Bridge Hold",
-                      "Banded Glute Bridge"
+                      "Banded Glute Bridge",
+                      "Ankle-Weight Donkey Kick"
                     ]
                   },
                   {
@@ -62429,7 +62682,8 @@
                     "notes": "Hip flexor strength (Griffith): tall posture, lift without leaning back.",
                     "alternates": [
                       "Banded Hip Flexion Using A Medicine Ball",
-                      "Standing Hip Flexion Supported With ISO Hold"
+                      "Standing Hip Flexion Supported With ISO Hold",
+                      "Ankle-Weight Standing Hip Flexion"
                     ]
                   },
                   {
@@ -62751,7 +63005,8 @@
                     "notes": "Each side, top leg on the bench.",
                     "alternates": [
                       "Copenhagen Straight Leg",
-                      "Copenhagen Side Plank (Long Lever)"
+                      "Copenhagen Side Plank (Long Lever)",
+                      "Ankle-Weight Side-Lying Hip Adduction"
                     ]
                   },
                   {
@@ -62768,7 +63023,8 @@
                     "alternates": [
                       "Outdoor Sprint Intervals",
                       "Bike Intervals",
-                      "Zone 4 Workout"
+                      "Zone 4 Workout",
+                      "Jump Rope Intervals"
                     ]
                   },
                   {
@@ -62855,6 +63111,13 @@
               {
                 "focus": "Day 2 · Full Body B: Hinge, Single-Leg, Pull",
                 "warmup": [
+                  {
+                    "name": "Jump Rope Run in Place",
+                    "reps": null,
+                    "time": "45s",
+                    "notes": "Takes the place of the walk or bike. Low, quiet hops, 15-20 s between rounds.",
+                    "sets": 3
+                  },
                   {
                     "name": "Facing Wall Hip Circle Rotations",
                     "reps": "6 each leg",
@@ -63049,7 +63312,7 @@
                     ]
                   },
                   {
-                    "name": "Dead Bug",
+                    "name": "Bird Dog with Ankle Weight or Band",
                     "round_group": "Superset E",
                     "is_alternate": false,
                     "sets": 2,
@@ -63058,12 +63321,11 @@
                     "distance": null,
                     "time": null,
                     "rest": "0-15s",
-                    "notes": "Go straight into the next exercise; rest after the last one in the superset.",
+                    "notes": "Ankle weight on the leg that lifts. Hips stay level. Go straight into the next exercise; rest after the last one in the superset.",
                     "alternates": [
-                      "Bird Dog with Ankle Weight or Band",
+                      "Dead Bug",
                       "RKC Plank",
-                      "Banded Plank Reaches",
-                      "Bear Crawl (Movement)"
+                      "Banded Plank Reaches"
                     ]
                   },
                   {
@@ -63076,7 +63338,7 @@
                     "distance": null,
                     "time": null,
                     "rest": "30s",
-                    "notes": null,
+                    "notes": "Ankle weight on the top leg. Start light (1-3 lb); take it off if the last reps get sloppy.",
                     "alternates": [
                       "Half Kneeling Lateral Bend",
                       "Copenhagen Side Plank (Knee)",
@@ -63413,7 +63675,8 @@
                     "alternates": [
                       "Outdoor Sprint Intervals",
                       "Bike Intervals",
-                      "Sprint 10s/Jog 20s/Walk 40s"
+                      "Sprint 10s/Jog 20s/Walk 40s",
+                      "Jump Rope Intervals"
                     ]
                   },
                   {
@@ -63597,7 +63860,8 @@
                     "notes": "Hip flexor strength (Griffith): tall posture, lift without leaning back.",
                     "alternates": [
                       "Kettlebell Loaded Hip Flexor Lift",
-                      "Standing Hip Flexion Supported With ISO Hold"
+                      "Standing Hip Flexion Supported With ISO Hold",
+                      "Ankle-Weight Standing Hip Flexion"
                     ]
                   },
                   {
@@ -63915,7 +64179,8 @@
                     "notes": "Each side, top leg on the bench.",
                     "alternates": [
                       "Copenhagen Straight Leg",
-                      "Copenhagen Side Plank (Long Lever)"
+                      "Copenhagen Side Plank (Long Lever)",
+                      "Ankle-Weight Side-Lying Hip Adduction"
                     ]
                   },
                   {
@@ -63932,7 +64197,8 @@
                     "alternates": [
                       "Outdoor Sprint Intervals",
                       "Bike Intervals",
-                      "Zone 4 Workout"
+                      "Zone 4 Workout",
+                      "Jump Rope Intervals"
                     ]
                   },
                   {
@@ -64019,6 +64285,13 @@
               {
                 "focus": "Day 2 · Full Body B: Hinge, Single-Leg, Pull",
                 "warmup": [
+                  {
+                    "name": "Jump Rope Run in Place",
+                    "reps": null,
+                    "time": "45s",
+                    "notes": "Takes the place of the walk or bike. Low, quiet hops, 15-20 s between rounds.",
+                    "sets": 3
+                  },
                   {
                     "name": "Facing Wall Hip Circle Rotations",
                     "reps": "6 each leg",
@@ -64213,7 +64486,7 @@
                     ]
                   },
                   {
-                    "name": "Dead Bug",
+                    "name": "Bird Dog with Ankle Weight or Band",
                     "round_group": "Superset E",
                     "is_alternate": false,
                     "sets": 2,
@@ -64222,12 +64495,11 @@
                     "distance": null,
                     "time": null,
                     "rest": "0-15s",
-                    "notes": "Go straight into the next exercise; rest after the last one in the superset.",
+                    "notes": "Ankle weight on the leg that lifts. Hips stay level. Go straight into the next exercise; rest after the last one in the superset.",
                     "alternates": [
-                      "Bird Dog with Ankle Weight or Band",
+                      "Dead Bug",
                       "RKC Plank",
-                      "Banded Plank Reaches",
-                      "Bear Crawl (Movement)"
+                      "Banded Plank Reaches"
                     ]
                   },
                   {
@@ -64240,7 +64512,7 @@
                     "distance": null,
                     "time": null,
                     "rest": "30s",
-                    "notes": null,
+                    "notes": "Ankle weight on the top leg. Start light (1-3 lb); take it off if the last reps get sloppy.",
                     "alternates": [
                       "Half Kneeling Lateral Bend",
                       "Copenhagen Side Plank (Knee)",
@@ -64577,7 +64849,8 @@
                     "alternates": [
                       "Outdoor Sprint Intervals",
                       "Bike Intervals",
-                      "Sprint 10s/Jog 20s/Walk 40s"
+                      "Sprint 10s/Jog 20s/Walk 40s",
+                      "Jump Rope Intervals"
                     ]
                   },
                   {
@@ -64761,7 +65034,8 @@
                     "notes": "Hip flexor strength (Griffith): tall posture, lift without leaning back.",
                     "alternates": [
                       "Kettlebell Loaded Hip Flexor Lift",
-                      "Standing Hip Flexion Supported With ISO Hold"
+                      "Standing Hip Flexion Supported With ISO Hold",
+                      "Ankle-Weight Standing Hip Flexion"
                     ]
                   },
                   {

@@ -17,6 +17,7 @@ export const EQUIPMENT_LABEL = {
   bodyweight: 'Bodyweight', dumbbell: 'Dumbbell', kettlebell: 'Kettlebell', barbell: 'Barbell', trap_bar: 'Trap bar',
   band: 'Band', mini_band: 'Mini band', cable: 'Cable', machine: 'Machine', bench: 'Bench', box: 'Box', med_ball: 'Med ball',
   sled: 'Sled', slider: 'Slider', bosu_pad: 'BOSU / pad', foam_roller: 'Foam roller', pullup_bar: 'Pull-up bar', landmine: 'Landmine', smith: 'Smith', suspension: 'Suspension (TRX)', pool: 'Pool', bike: 'Bike', agility_ladder: 'Agility ladder',
+  ankle_weight: 'Ankle weights', jump_rope: 'Jump rope',
 };
 export { LEVEL_LABEL, progressesBy } from './progression.js';
 import { progressesBy } from './progression.js';

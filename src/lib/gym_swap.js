@@ -35,7 +35,8 @@ export const GYM_DEFAULT = ['dumbbell', 'barbell', 'trap_bar', 'bench', 'box', '
 
 /** The home kit when no equipment has been picked in Plans → Generate. Everything Lean & Tone uses must be in
  * here, or its rows get home-swapped away. The plyo box (v227) stands 16, 20 or 24 in tall. */
-export const HOME_DEFAULT = ['dumbbell', 'kettlebell', 'bench', 'box', 'band', 'mini_band', 'med_ball', 'slider', 'bosu_pad', 'foam_roller'];
+export const HOME_DEFAULT = ['dumbbell', 'kettlebell', 'bench', 'box', 'band', 'mini_band', 'med_ball', 'slider', 'bosu_pad', 'foam_roller',
+  'ankle_weight', 'jump_rope'];
 
 /** Is this catalog entry a home stand-in that the gym could do better? */
 export function isStandIn(e) {
@@ -119,7 +120,7 @@ export function applyGymDay(rows, on, lookup, catalog, opts = {}) {
 
 const KIT_WORD = { cable: 'a cable', machine: 'a machine', barbell: 'a barbell', smith: 'a Smith machine', trap_bar: 'a trap bar',
   landmine: 'a landmine', pullup_bar: 'a pull-up bar', sled: 'a sled', suspension: 'TRX straps', pool: 'a pool', bike: 'a bike',
-  agility_ladder: 'an agility ladder', kettlebell: 'a kettlebell', box: 'a box', bench: 'a bench', med_ball: 'a med ball',
+  agility_ladder: 'an agility ladder', ankle_weight: 'ankle weights', jump_rope: 'a jump rope', kettlebell: 'a kettlebell', box: 'a box', bench: 'a bench', med_ball: 'a med ball',
   bosu_pad: 'a BOSU or pad', slider: 'sliders', foam_roller: 'a foam roller', dumbbell: 'dumbbells', band: 'a band', mini_band: 'a mini band' };
 /** Does this catalog entry fit the kit? */
 export const fitsKit = (e, kit) => !!e && (e.equipment || ['bodyweight']).every(q => q === 'bodyweight' || kit.has(q));

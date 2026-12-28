@@ -8768,6 +8768,57 @@
    "plane": "frontal",
    "hip_focus": false
   },
+  "lean-ankle-weight-donkey-kick": {
+   "name": "Ankle-Weight Donkey Kick",
+   "primary_muscle": "glutes",
+   "muscles": [
+    "glutes",
+    "hamstrings"
+   ],
+   "pattern": "isolation_lower",
+   "role": "accessory",
+   "equipment": [
+    "ankle_weight"
+   ],
+   "level": 1,
+   "unilateral": true,
+   "plane": "sagittal",
+   "hip_focus": true
+  },
+  "lean-ankle-weight-side-lying-hip-adduction": {
+   "name": "Ankle-Weight Side-Lying Hip Adduction",
+   "primary_muscle": "adductors",
+   "muscles": [
+    "adductors"
+   ],
+   "pattern": "isolation_lower",
+   "role": "accessory",
+   "equipment": [
+    "ankle_weight"
+   ],
+   "level": 1,
+   "unilateral": true,
+   "plane": "frontal",
+   "hip_focus": true
+  },
+  "lean-ankle-weight-standing-hip-flexion": {
+   "name": "Ankle-Weight Standing Hip Flexion",
+   "primary_muscle": "hip_flexors",
+   "muscles": [
+    "hip_flexors",
+    "abs",
+    "quads"
+   ],
+   "pattern": "isolation_lower",
+   "role": "accessory",
+   "equipment": [
+    "ankle_weight"
+   ],
+   "level": 1,
+   "unilateral": true,
+   "plane": "sagittal",
+   "hip_focus": true
+  },
   "lean-banded-lat-pulldown": {
    "name": "Banded Lat Pulldown",
    "primary_muscle": "lats",
@@ -8925,6 +8976,75 @@
    ],
    "level": 1,
    "unilateral": false,
+   "plane": "sagittal",
+   "hip_focus": false
+  },
+  "lean-jump-rope": {
+   "name": "Jump Rope",
+   "primary_muscle": "calves",
+   "muscles": [
+    "calves",
+    "quads"
+   ],
+   "pattern": "plyo_bound_hop",
+   "role": "warmup",
+   "equipment": [
+    "jump_rope"
+   ],
+   "level": 1,
+   "unilateral": false,
+   "plane": "sagittal",
+   "hip_focus": false
+  },
+  "lean-jump-rope-boxer-step": {
+   "name": "Jump Rope Boxer Step",
+   "primary_muscle": "calves",
+   "muscles": [
+    "calves",
+    "quads"
+   ],
+   "pattern": "plyo_bound_hop",
+   "role": "warmup",
+   "equipment": [
+    "jump_rope"
+   ],
+   "level": 2,
+   "unilateral": false,
+   "plane": "frontal",
+   "hip_focus": false
+  },
+  "lean-jump-rope-intervals": {
+   "name": "Jump Rope Intervals",
+   "primary_muscle": "full_body",
+   "muscles": [
+    "full_body",
+    "calves",
+    "quads"
+   ],
+   "pattern": "conditioning",
+   "role": "conditioning",
+   "equipment": [
+    "jump_rope"
+   ],
+   "level": 2,
+   "unilateral": false,
+   "plane": "sagittal",
+   "hip_focus": false
+  },
+  "lean-jump-rope-run-in-place": {
+   "name": "Jump Rope Run in Place",
+   "primary_muscle": "calves",
+   "muscles": [
+    "calves",
+    "quads"
+   ],
+   "pattern": "plyo_bound_hop",
+   "role": "warmup",
+   "equipment": [
+    "jump_rope"
+   ],
+   "level": 2,
+   "unilateral": true,
    "plane": "sagittal",
    "hip_focus": false
   },

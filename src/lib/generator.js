@@ -207,7 +207,7 @@ export function generatePlan(params, { exercises, rules, hasVideo = (e) => !!e.v
       if (goal.hip_focus && e.hip_focus) s += 0.8;
       if (goal.hip_focus && slot.role !== 'main' && e.sources?.some(x => x === 'hip' || x === 'trainheroic')) s += 1;   // the user's own PT/Motion RC + TrainHeroic hip-plan exercises
       const lifting = p.goal === 'strength' || p.goal === 'muscle' || p.goal === 'fat_loss';
-      const loadable = e.equipment?.some(q => !['bodyweight', 'band', 'mini_band', 'bench', 'box', 'bosu_pad', 'slider'].includes(q));
+      const loadable = e.equipment?.some(q => !['bodyweight', 'band', 'mini_band', 'bench', 'box', 'bosu_pad', 'slider', 'ankle_weight', 'jump_rope'].includes(q));
       if (loadable) s += lifting ? 1 : 0.3;                       // load beats bodyweight/band for strength work
       if (lifting && (slot.role === 'main' || slot.role === 'secondary') && !loadable && e.equipment?.includes('band')) s -= 1.5;
       if (slot.muscles && ['isolation_upper', 'isolation_lower'].includes(e.pattern)) s += lifting ? 1.5 : 0.5;
