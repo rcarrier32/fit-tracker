@@ -15,7 +15,7 @@ Volume is only compared with the rules for goals with 2+ programs; role order on
 |---|---|---|---|---|
 | athletic | volume | biceps | 6-8 sets/wk | 3.8 (range 1.5-6) |
 | athletic | volume | chest | 9-15 sets/wk | 6.0 (range 6-6) |
-| athletic | volume | glutes | 9-15 sets/wk | 30.2 (range 18.5-42.0) |
+| athletic | volume | glutes | 9-15 sets/wk | 31.2 (range 18.5-44.0) |
 | athletic | volume | lats | 6-12 sets/wk | 3.0 (range 0-6) |
 | athletic | volume | quads | 9-15 sets/wk | 28.5 (range 28.0-29.0) |
 | athletic | volume | rear_delts | 4-8 sets/wk | 1.5 (range 0-3.0) |
@@ -27,7 +27,8 @@ Volume is only compared with the rules for goals with 2+ programs; role order on
 | athletic | sets | cooldown | 1 | 2 |
 | athletic | order | accessory before core | yes | accessory sits at 1.0, core at 0.2 |
 | durability | volume | abs | 2-6 sets/wk | 11.0 (range 10.0-12) |
-| durability | volume | glutes | 9-15 sets/wk | 22.2 (range 15.5-29.0) |
+| durability | volume | calves | 0-8 sets/wk | 13.0 (range 2-24) |
+| durability | volume | glutes | 9-15 sets/wk | 23.8 (range 15.5-32.0) |
 | durability | volume | obliques | 2-6 sets/wk | 17.0 (range 13.5-20.5) |
 | durability | sets | warmup | 1 | 2 |
 | durability | sets | core | 2 | 3 |
@@ -56,7 +57,7 @@ Median 6.0 days a week.
 
 | Muscle | Median | Range |
 |---|---|---|
-| glutes | 30.2 | 18.5-42.0 |
+| glutes | 31.2 | 18.5-44.0 |
 | quads | 28.5 | 28.0-29.0 |
 | hamstrings | 14.2 | 8.0-20.5 |
 | chest | 6.0 | 6-6 |
@@ -70,10 +71,10 @@ Median 6.0 days a week.
 | front_delts | 3.0 | 0-6.0 |
 | lats | 3.0 | 0-6 |
 | side_delts | 3.0 | 0-6 |
+| hip_flexors | 2.8 | 0-5.5 |
 | lower_back | 2.5 | 0-5.0 |
 | adductors | 2.0 | 1.5-2.5 |
 | rear_delts | 1.5 | 0-3.0 |
-| hip_flexors | 0.8 | 0-1.5 |
 
 ### By role (week 1)
 
@@ -108,24 +109,24 @@ Median 4.5 days a week.
 
 | Muscle | Median | Range |
 |---|---|---|
-| glutes | 22.2 | 15.5-29.0 |
+| glutes | 23.8 | 15.5-32.0 |
 | quads | 17.2 | 8-26.5 |
 | obliques | 17.0 | 13.5-20.5 |
-| hamstrings | 12.8 | 5.5-20.0 |
+| hamstrings | 15.8 | 5.5-26.0 |
+| calves | 13.0 | 2-24 |
 | abs | 11.0 | 10.0-12 |
-| calves | 10.0 | 2-18 |
-| biceps | 9.8 | 1.5-18.0 |
 | lats | 9.8 | 9.0-10.5 |
 | chest | 9.5 | 7.0-12.0 |
 | triceps | 9.5 | 4.0-15.0 |
 | upper_back | 9.0 | 9.0-9.0 |
-| full_body | 7.5 | 0-15 |
 | adductors | 7.2 | 7-7.5 |
+| biceps | 6.8 | 1.5-12.0 |
 | front_delts | 5.8 | 5.0-6.5 |
+| full_body | 4.5 | 0-9 |
 | hip_flexors | 4.0 | 2-6 |
 | abductors | 3.8 | 0-7.5 |
-| forearms | 3.8 | 1.5-6.0 |
 | rear_delts | 3.0 | 0-6 |
+| forearms | 2.2 | 1.5-3.0 |
 | lower_back | 2.2 | 0-4.5 |
 
 ### By role (week 1)
@@ -133,9 +134,9 @@ Median 4.5 days a week.
 | Role | Exercises | Sets | Reps | Hold | Rest | Position in session |
 |---|---|---|---|---|---|---|
 | warmup | 49 | 2 | 8.0 | 225.0s | 30s | 0.3 |
-| power | 7 | 3 | 15.0 | – | 60.0s | 0.4 |
+| power | 8 | 3.0 | 15.0 | – | 60.0s | 0.4 |
 | main | 3 | 3 | 8.0 | – | 8s | 0.3 |
-| secondary | 27 | 3 | 8.0 | 10s | 60s | 0.6 |
+| secondary | 26 | 3.0 | 8.0 | 10s | 60s | 0.6 |
 | accessory | 22 | 3.0 | 10.0 | 9.0s | 75s | 0.8 |
 | core | 17 | 3 | 8.0 | 25s | 75s | 0.5 |
 | conditioning | 3 | 1 | – | 1500s | – | 0.5 |

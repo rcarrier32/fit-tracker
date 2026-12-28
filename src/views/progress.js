@@ -213,7 +213,11 @@ export async function openProgressCheck(date = localDateStr(), onSaved) {
       }
       await saveCheck(out);
       // A weight here is also that morning's weigh-in, unless one is already logged.
-      if (out.weight_lb && !body) await put('body', { date, weight_lb: out.weight_lb });
+      if (out.weight_lb && !body?.weight_lb) {
+        await put('body', { ...body, date, weight_lb: out.weight_lb });
+        const prof = date === localDateStr() && (await pref('profile'));
+        if (prof) await pref('profile', { ...prof, weight_lb: out.weight_lb });   // the calorie target follows it, as on the Body tab
+      }
       toast('Check-in saved');
       close();
       onSaved?.();

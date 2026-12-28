@@ -38,9 +38,9 @@ export async function renderDashboard(app) {
   }
 
   const totalSessions = sessions.filter(s => s.done && !s.skipped).length;
-  const last7Sessions = sessions.filter(s => s.date >= daysAgoStr(7) && s.done && !s.skipped).length;
+  const last7Sessions = sessions.filter(s => s.date >= daysAgoStr(6) && s.done && !s.skipped).length;
   const last7TotalVolume = sessions
-    .filter(s => s.date >= daysAgoStr(7))
+    .filter(s => s.date >= daysAgoStr(6))
     .reduce((sum, s) => sum + (s.exercises || []).reduce((a, ex) =>
       a + (ex.sets || []).reduce((b, set) => b + (set?.done ? setVolume(set) : 0), 0), 0), 0);
 
@@ -66,7 +66,7 @@ export async function renderDashboard(app) {
         </div>
         <div>
           <div class="muted" style="font-size:11px">Meals</div>
-          <div style="font-size:22px;font-weight:700">${meals.filter(m => m.date >= daysAgoStr(7)).length}</div>
+          <div style="font-size:22px;font-weight:700">${meals.filter(m => m.date >= daysAgoStr(6)).length}</div>
           <div class="muted" style="font-size:11px">last 7 days</div>
         </div>
       </div>

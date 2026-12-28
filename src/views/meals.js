@@ -310,28 +310,40 @@ function macroPctLine(p, c, f) {
 
 export async function renderMeals(app, date) {
   if (date) _activeDate = date;
+  if (_activeDate === todayStr()) _activeDate = null;   // null follows the clock past midnight
   const dateKey = _activeDate || todayStr();
   const isToday = dateKey === todayStr();
-  const [meals, allMeals] = await Promise.all([
+  const week = _macroRange === 'week';
+  const [meals, allMeals, activity] = await Promise.all([
     getByIndex('meals', 'date', dateKey),
-    _macroRange === 'week' ? getAll('meals') : Promise.resolve(null),
+    week ? getAll('meals') : Promise.resolve(null),
+    week ? getAll('cardio') : getByIndex('cardio', 'date', dateKey),
   ]);
   const { pref } = await import('../db.js');
   const userProfile = (await pref('profile')) || {};
   let displayMeals = meals;
-  if (_macroRange === 'week') {
+  // 7 days = a daily average over the days with food logged, so a day you didn't log doesn't read as a fast.
+  // Today isn't finished, so it only counts when it's the only day.
+  let avgDays = [dateKey];
+  if (week) {
     const start = new Date(dateKey + 'T12:00:00');
     start.setDate(start.getDate() - 6);
     const startStr = localDateStr(start);
     displayMeals = (allMeals || []).filter(m => m.date >= startStr && m.date <= dateKey);
+    avgDays = [...new Set(displayMeals.map(m => m.date))];
+    if (avgDays.length > 1) avgDays = avgDays.filter(d => d !== todayStr());
   }
-  const sums = sumMacros(displayMeals);
+  const nDays = Math.max(1, avgDays.length);
+  const sums = sumMacros(displayMeals.filter(m => avgDays.includes(m.date)));
+  for (const k of Object.keys(sums)) sums[k] /= nDays;
+  // Logged exercise raises the day's budget, same as on Today.
+  const burned = Math.round(activity.filter(a => avgDays.includes(a.date)).reduce((s, a) => s + (a.calories_burned || 0), 0) / nDays);
 
   let targets = null;
   if (userProfile.weight_lb) {
     const { profile } = await import('../lib/tdee.js');
     const t = profile(userProfile);
-    targets = { cal: t.target_calories, p: t.macros.protein_g, c: t.macros.carb_g, f: t.macros.fat_g };
+    targets = { cal: t.target_calories + burned, p: t.macros.protein_g, c: t.macros.carb_g, f: t.macros.fat_g };
   }
 
   const dateLabel = isToday ? 'Today' : new Date(dateKey + 'T12:00:00').toLocaleDateString(undefined, { weekday: 'short', month: 'short', day: 'numeric' });
@@ -348,18 +360,22 @@ export async function renderMeals(app, date) {
       <button class="pill ${_macroRange === 'day' ? 'accent' : ''}" data-range="day">Day</button>
       <button class="pill ${_macroRange === 'week' ? 'accent' : ''}" data-range="week">7 days</button>
     </div>
+    ${week ? `<div class="muted" id="week-note" style="font-size:12px;margin-bottom:6px">${displayMeals.length
+      ? `Daily average over ${nDays} logged day${nDays === 1 ? '' : 's'}${isToday && !avgDays.includes(dateKey) && meals.length ? ', not counting today' : ''}`
+      : 'Nothing logged in these 7 days'}</div>` : ''}
     ${targets ? `
     <div class="card" style="padding:10px 12px;margin-bottom:10px">
       <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:6px;text-align:center">
-        ${macroCell('Cal', Math.round(sums.cal), _macroRange === 'week' ? targets.cal * 7 : targets.cal)}
-        ${macroCell('Protein', Math.round(sums.p), _macroRange === 'week' ? targets.p * 7 : targets.p, 'g')}
-        ${macroCell('Carbs', Math.round(sums.c), _macroRange === 'week' ? targets.c * 7 : targets.c, 'g')}
-        ${macroCell('Fat', Math.round(sums.f), _macroRange === 'week' ? targets.f * 7 : targets.f, 'g')}
+        ${macroCell('Cal', Math.round(sums.cal), targets.cal)}
+        ${macroCell('Protein', Math.round(sums.p), targets.p, 'g')}
+        ${macroCell('Carbs', Math.round(sums.c), targets.c, 'g')}
+        ${macroCell('Fat', Math.round(sums.f), targets.f, 'g')}
       </div>
       ${macroPctLine(sums.p, sums.c, sums.f)}
       <div class="muted" style="font-size:11px;margin-top:8px;display:grid;grid-template-columns:1fr 1fr;gap:4px">
         <span>Fiber: ${Math.round(sums.fiber * 10) / 10}g</span>
         <span>Sat. fat: ${Math.round(sums.sat * 10) / 10}g</span>
+        ${burned ? `<span style="grid-column:1/-1">Budget includes ${burned} kcal of logged exercise${week ? ' a day' : ''}</span>` : ''}
       </div>
     </div>` : `
     <div class="muted" style="margin-bottom:10px">
@@ -382,7 +398,18 @@ export async function renderMeals(app, date) {
     <div id="meal-list"></div>
   `;
 
-  renderList(app.querySelector('#meal-list'), meals, dateKey);
+  const $list = app.querySelector('#meal-list');
+  if (!week || !displayMeals.length) renderList($list, meals, dateKey);
+  else for (const d of [...new Set(displayMeals.map(m => m.date))].sort().reverse()) {
+    const dayMeals = displayMeals.filter(m => m.date === d);
+    const head = document.createElement('div');
+    head.className = 'group-label';
+    head.style.margin = '12px 0 6px';
+    head.textContent = `${d === todayStr() ? 'Today' : new Date(d + 'T12:00:00').toLocaleDateString(undefined, { weekday: 'short', month: 'short', day: 'numeric' })} · ${Math.round(sumMacros(dayMeals).cal)} kcal`;
+    const box = document.createElement('div');
+    $list.append(head, box);
+    renderList(box, dayMeals, d);
+  }
 
   app.querySelectorAll('[data-range]').forEach(b => {
     b.onclick = () => {
@@ -1217,7 +1244,8 @@ function wireIngredientRows(sheet, ingredients, onUpdate) {
   function resolve() {
     return ingredients.map((ing, i) => {
       const row = $rows.querySelector(`.cd-row[data-idx="${i}"]`);
-      const amt = numInput(row.querySelector('.cd-i-amount'), ing.amount);
+      const raw = parseFloat(row.querySelector('.cd-i-amount').value);
+      const amt = raw === 0 ? 0 : numInput(row.querySelector('.cd-i-amount'), ing.amount);   // 0 = left it out this time
       return { ...ing, amount: amt, ...scaleIngredient(ing, amt) };
     });
   }
@@ -1242,7 +1270,7 @@ function wireIngredientRows(sheet, ingredients, onUpdate) {
   $rows.querySelectorAll('.cd-i-amount').forEach(inp => inp.addEventListener('input', update));
   update();
   return () => {
-    const resolved = resolve();
+    const resolved = resolve().filter(i => i.amount > 0);
     return { resolved, totals: totalsOf(resolved) };
   };
 }
@@ -1255,7 +1283,7 @@ function openCompositeDetail(item, parentClose, dateKey) {
   openSheet((sheet, close) => {
     sheet.innerHTML = `
       <h2>${attrEsc(item.name)}</h2>
-      <div class="muted" style="margin-bottom:10px;font-size:13px">Adjust any ingredient's amount — the total updates as you go.</div>
+      <div class="muted" style="margin-bottom:10px;font-size:13px">Adjust any ingredient's amount, or set it to 0 to leave it out.</div>
       <div id="cd-rows">${renderIngredientRows(ingredients)}</div>
       <div id="cd-total" class="muted" style="margin:10px 0;font-size:14px"></div>
       <label style="display:flex;align-items:center;gap:8px;margin-bottom:6px;font-size:14px">
@@ -1270,6 +1298,7 @@ function openCompositeDetail(item, parentClose, dateKey) {
     sheet.querySelector('#cd-cancel').onclick = close;
     sheet.querySelector('#cd-log').onclick = async () => {
       const { resolved, totals } = getResolved();
+      if (!resolved.length) { toast('Every amount is 0: nothing to log'); return; }
       await put('meals', {
         date: dateKey,
         name: item.name,
@@ -1316,7 +1345,7 @@ function openLoggedComboEdit(m, dateKey) {
   openSheet((sheet, close) => {
     sheet.innerHTML = `
       <h2>${attrEsc(m.name)}</h2>
-      <div class="muted" style="margin-bottom:10px;font-size:13px">Adjust any ingredient's amount — the total updates as you go.</div>
+      <div class="muted" style="margin-bottom:10px;font-size:13px">Adjust any ingredient's amount, or set it to 0 to leave it out.</div>
       <div id="cd-rows">${renderIngredientRows(ingredients)}</div>
       <div id="cd-total" class="muted" style="margin:10px 0;font-size:14px"></div>
       ${m.comboId != null ? `
@@ -1332,6 +1361,7 @@ function openLoggedComboEdit(m, dateKey) {
     sheet.querySelector('#cd-cancel').onclick = close;
     sheet.querySelector('#cd-save').onclick = async () => {
       const { resolved, totals } = getResolved();
+      if (!resolved.length) { toast('Every amount is 0: nothing to log'); return; }
       await put('meals', {
         ...m,
         serving: `${resolved.length} ingredients`,
@@ -1371,7 +1401,9 @@ function openLoggedComboEdit(m, dateKey) {
 function openRecipeDetail(recipe, parentClose, dateKey) {
   dateKey = dateKey || todayStr();
   openSheet((sheet, close) => {
-    const variants = recipe.variants || [];
+    // The same version can come from two books: list it once.
+    const vKey = (v) => [v.calories, v.protein_g, v.carbs_g, v.fat_g].join('|');
+    const variants = (recipe.variants || []).filter((v, i, a) => a.findIndex(x => vKey(x) === vKey(v)) === i);
     const initial = variants.find(v => v.calories === recipe.calories) || variants[0] || {
       calories: recipe.calories, protein_g: recipe.protein, carbs_g: recipe.carbs, fat_g: recipe.fat
     };

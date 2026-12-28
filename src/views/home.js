@@ -443,7 +443,7 @@ export async function renderHome(app) {
         ${macroBox('Protein', eaten.p, macroT.protein_g, 'g')}
         ${macroBox('Carbs',   eaten.c, macroT.carb_g,    'g')}
         ${macroBox('Fat',     eaten.f, macroT.fat_g,     'g')}
-        ${macroBox('Cal',     eaten.cal, target,         '')}
+        ${macroBox('Cal',     eaten.cal, target + cardio_burned, '')}
       </div>
       ${renderMacroPct(eaten.p, eaten.c, eaten.f)}
       <div class="muted" style="font-size:11px;margin-top:6px">Fiber ${Math.round(eaten.fiber * 10) / 10}g · Sat. fat ${Math.round(eaten.sat * 10) / 10}g</div>
@@ -1116,7 +1116,7 @@ async function openCalendarExport() {
   const prof = learnProfile(sessions, { today: localDateStr() });
   const titles = {};
   (schedule?.slots || []).forEach((sl, i) => {
-    if (!sl) return;
+    if (!sl || sl.label === 'Rest') return;   // no reminder on rest days
     const prog = sl.program_id && programs.find(p => p.id === sl.program_id);
     titles[i] = sl.label || (prog ? `Workout · ${programName(prog)}` : 'Workout');
   });

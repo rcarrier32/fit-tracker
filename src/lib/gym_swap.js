@@ -21,8 +21,12 @@ const WORKING = new Set(['main', 'secondary', 'accessory']);
 const LOADABLE = new Set(['squat', 'hinge', 'lunge_single_leg', 'push_horizontal', 'push_vertical', 'pull_horizontal', 'pull_vertical',
   'isolation_upper', 'isolation_lower', 'carry']);
 const REQUIRED = /copenhagen|nordic/i;
+// Hip rotation has no gym-machine version: the abduction machine trains a different movement.
+const ROTATION = /\bIR\b|\bER\b|hip (internal|external) rotation/;
+/** A row that opens a follow-along video at its own moment: swapping it would break the video's order. */
+const FOLLOW_ALONG = /[?&]t=\d/;
 const COMBO = /\bto\b|\+|combo|complex|\bx\b/i;
-const STOP = new Set(['band', 'banded', 'mini', 'slider', 'resisted', 'bodyweight', 'with', 'and', 'the', 'single', 'arm', 'leg', 'cable', 'machine', 'barbell',
+const STOP = new Set(['easy', 'band', 'banded', 'mini', 'slider', 'resisted', 'bodyweight', 'with', 'and', 'the', 'single', 'arm', 'leg', 'cable', 'machine', 'barbell',
   'dumbbell', 'smith', 'seated', 'standing', 'lying', 'kneeling', 'half']);
 const words = (n) => new Set(String(n).toLowerCase().replace(/\(.*?\)/g, '').split(/[^a-z]+/).filter(w => w.length > 2 && !STOP.has(w)).map(w => w.replace(/s$/, '')));
 /** Share of the stand-in's meaningful words the candidate repeats (Pull-Aparts ↔ ?, Pullover ↔ Pullover). */
@@ -94,9 +98,9 @@ export function applyGymDay(rows, on, lookup, catalog, opts = {}) {
   }
   const used = new Set(out.map(x => x.name));
   for (const x of out) {
-    if (x.gym_swap || logged(x) || favs.has(x.name) || REQUIRED.test(x.name)) continue;
+    if (x.gym_swap || logged(x) || favs.has(x.name) || REQUIRED.test(x.name) || FOLLOW_ALONG.test(x.video_url || '')) continue;
     const e = lookup(x.name);
-    if (!isStandIn(e)) continue;
+    if (!isStandIn(e) || (e.pattern === 'isolation_lower' && ROTATION.test(x.name))) continue;
     // Lunges and step-ups: the gym upgrade is holding dumbbells, not a machine (a leg press changes the movement).
     if (e.pattern === 'lunge_single_leg') {
       if ((opts.gym || GYM_DEFAULT).includes('dumbbell') && (e.equipment || ['bodyweight']).every(q => q === 'bodyweight')) {

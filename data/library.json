@@ -6044,17 +6044,17 @@
       ],
       "aliases": [],
       "fallback_search": "https://www.youtube.com/@PJFPerformance/search?query=Razor%20Curl%20Progressions",
-      "primary_muscle": "biceps",
+      "primary_muscle": "hamstrings",
       "muscles": [
-        "biceps",
-        "forearms"
+        "hamstrings",
+        "glutes"
       ],
-      "pattern": "isolation_upper",
+      "pattern": "isolation_lower",
       "role": "accessory",
       "equipment": [
         "bodyweight"
       ],
-      "level": 2,
+      "level": 3,
       "unilateral": false,
       "plane": "sagittal",
       "hip_focus": false
@@ -8002,7 +8002,7 @@
       "pattern": "isolation_upper",
       "role": "accessory",
       "equipment": [
-        "bodyweight"
+        "cable"
       ],
       "level": 2,
       "unilateral": false,

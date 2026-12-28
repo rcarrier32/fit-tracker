@@ -3,6 +3,7 @@
  */
 import { loadCatalogs } from './lib/static_data.js';
 import { pref } from './db.js';
+import { localDateStr } from './lib/date.js';
 import { renderHome } from './views/home.js';
 import { renderWorkout } from './views/workout.js';
 import { renderMeals } from './views/meals.js';
@@ -28,6 +29,8 @@ const ROUTES = {
   programs:  renderPrograms,
 };
 
+const DATED = new Set(['meals', 'body', 'cardio']);
+
 export const $app = document.getElementById('app');
 
 // index.html loads app.js?v=N (cache-busting) while every view imports '../app.js', so the
@@ -48,7 +51,8 @@ async function render() {
   });
   $app.innerHTML = '<div class="empty"><div class="icon">⏳</div><div>Loading…</div></div>';
   try {
-    await fn($app);
+    // Opening a tab always starts on today; ‹ › inside Meals, Body and Move re-render without coming through here.
+    await (DATED.has(route) ? fn($app, localDateStr()) : fn($app));
   } catch (err) {
     console.error(err);
     const esc = (t) => String(t ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;');

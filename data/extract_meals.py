@@ -18,6 +18,10 @@ OUT = DATA / "meal_library.json"
 CAL_PROT_RE = re.compile(r'^\s*(\d{2,4})\s+(\d{1,3})g\s*$')
 FAT_SOD_RE = re.compile(r'^\s*(\d{1,3})g\s*Sodium\s+(\d+)mg\s*$')
 CARB_POT_RE = re.compile(r'^\s*(\d{1,3})g\s*Potassium\s+(\d+)mg\s*$')
+# Same two rows for reading the numbers: tip or hint text often shares the row ("66g Potassium 1389mg
+# Top with ketchup..."), and the end-anchored versions above then lost the recipe's fat or carbs.
+FAT_ROW_RE = re.compile(r'^\s*(\d{1,3})g\s*Sodium\s+\d+mg\b')
+CARB_ROW_RE = re.compile(r'^\s*(\d{1,3})g\s*Potassium\s+\d+mg\b')
 FIBER_RE = re.compile(r'^\s*Fiber\s+(\d+)g')
 # End-anchored variant of FIBER_RE, for skipping a line that's ONLY the fiber fact (no
 # hint/tip text sharing its row) — FIBER_RE itself isn't end-anchored, since it's also
@@ -69,11 +73,11 @@ def parse_page(page_text, source):
 
     for j in range(cal_idx + 1, min(cal_idx + 8, len(lines))):
         l = lines[j]
-        mf = FAT_SOD_RE.match(l)
+        mf = FAT_ROW_RE.match(l)
         if mf and 'fat_g' not in meal:
             meal['fat_g'] = int(mf.group(1))
             continue
-        mc = CARB_POT_RE.match(l)
+        mc = CARB_ROW_RE.match(l)
         if mc and 'carbs_g' not in meal:
             meal['carbs_g'] = int(mc.group(1))
             continue

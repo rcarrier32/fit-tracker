@@ -56,6 +56,7 @@ export function burnCalories(activity_id, intensity, duration_min, weight_lb) {
 
 export async function renderCardio(app, date) {
   if (date) _cardioDate = date;
+  if (_cardioDate === today()) _cardioDate = null;   // null follows the clock past midnight
   const dateKey = _cardioDate || today();
   const isToday = dateKey === today();
   const dateLabel = isToday

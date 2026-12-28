@@ -8,7 +8,6 @@
    ],
    "days_per_week": 6.0,
    "exercises": {
-    "Forward Lunge Isometric": 2,
     "1 Leg Supported TKE": 1,
     "2 Leg Full Range TKE": 1,
     "3D 1 Leg RDL": 1,
@@ -29,6 +28,7 @@
     "Double Arm Fly": 1,
     "Eccentric Forward Step with Reach": 1,
     "First Step Acceleration Hip Before Knee": 1,
+    "Forward Lunge Isometric": 1,
     "Front Raise": 1,
     "Front Raise with Lateral Step": 1,
     "Half Kneel Lateral Jump": 1,
@@ -75,7 +75,6 @@
     "Dumbbell Lateral Lunge": 1,
     "Dumbbell Romanian Deadlift": 1,
     "Falling Sprints": 1,
-    "Glute Bridge Hold": 1,
     "Half Kneeling Single Arm Dumbbell Press": 1,
     "Hollow Hold Sit Up": 1,
     "Hook Plank": 1,
@@ -84,6 +83,8 @@
     "Power Skip": 1,
     "Prone Pull Through": 1,
     "Reverse Step Back Lunge": 1,
+    "Single Leg ISO Heel Bridge Hold": 1,
+    "Single Leg ISO Hold": 1,
     "Single-Leg Elevated Hamstring Bridge": 1,
     "Single-Leg Glute Bridge": 1,
     "Yoga Pushup": 1
@@ -125,9 +126,9 @@
      "max": 6.0
     },
     "glutes": {
-     "median": 30.2,
+     "median": 31.2,
      "min": 18.5,
-     "max": 42.0
+     "max": 44.0
     },
     "hamstrings": {
      "median": 14.2,
@@ -135,9 +136,9 @@
      "max": 20.5
     },
     "hip_flexors": {
-     "median": 0.8,
+     "median": 2.8,
      "min": 0,
-     "max": 1.5
+     "max": 5.5
     },
     "lats": {
      "median": 3.0,
@@ -418,14 +419,14 @@
      "max": 7.5
     },
     "biceps": {
-     "median": 9.8,
+     "median": 6.8,
      "min": 1.5,
-     "max": 18.0
+     "max": 12.0
     },
     "calves": {
-     "median": 10.0,
+     "median": 13.0,
      "min": 2,
-     "max": 18
+     "max": 24
     },
     "chest": {
      "median": 9.5,
@@ -433,9 +434,9 @@
      "max": 12.0
     },
     "forearms": {
-     "median": 3.8,
+     "median": 2.2,
      "min": 1.5,
-     "max": 6.0
+     "max": 3.0
     },
     "front_delts": {
      "median": 5.8,
@@ -443,19 +444,19 @@
      "max": 6.5
     },
     "full_body": {
-     "median": 7.5,
+     "median": 4.5,
      "min": 0,
-     "max": 15
+     "max": 9
     },
     "glutes": {
-     "median": 22.2,
+     "median": 23.8,
      "min": 15.5,
-     "max": 29.0
+     "max": 32.0
     },
     "hamstrings": {
-     "median": 12.8,
+     "median": 15.8,
      "min": 5.5,
-     "max": 20.0
+     "max": 26.0
     },
     "hip_flexors": {
      "median": 4.0,
@@ -507,8 +508,8 @@
      "rest_secs": 30
     },
     "power": {
-     "n": 7,
-     "sets": 3,
+     "n": 8,
+     "sets": 3.0,
      "reps": 15.0,
      "hold_secs": null,
      "rest_secs": 60.0
@@ -521,8 +522,8 @@
      "rest_secs": 8
     },
     "secondary": {
-     "n": 27,
-     "sets": 3,
+     "n": 26,
+     "sets": 3.0,
      "reps": 8.0,
      "hold_secs": 10,
      "rest_secs": 60
@@ -1134,24 +1135,24 @@
    "weeks": 8,
    "days_per_week": 6,
    "weekly_sets_by_muscle": {
-    "glutes": 29.0,
+    "glutes": 32.0,
     "quads": 26.5,
-    "hamstrings": 20.0,
-    "calves": 18,
-    "biceps": 18.0,
-    "full_body": 15,
+    "hamstrings": 26.0,
+    "calves": 24,
     "triceps": 15.0,
     "obliques": 13.5,
     "abs": 12,
     "chest": 12.0,
+    "biceps": 12.0,
+    "full_body": 9,
     "lats": 9.0,
     "upper_back": 9.0,
     "adductors": 7,
-    "forearms": 6.0,
     "hip_flexors": 6,
     "rear_delts": 6,
     "front_delts": 5.0,
-    "lower_back": 4.5
+    "lower_back": 4.5,
+    "forearms": 3.0
    },
    "volume_growth": 1.19,
    "total_sets_by_week": [
@@ -2003,8 +2004,6 @@
     "Dumbbell Lateral Lunge",
     "Dumbbell Romanian Deadlift",
     "Falling Sprints",
-    "Forward Lunge Isometric",
-    "Glute Bridge Hold",
     "Half Kneeling Single Arm Dumbbell Press",
     "Hollow Hold Sit Up",
     "Hook Plank",
@@ -2013,6 +2012,8 @@
     "Power Skip",
     "Prone Pull Through",
     "Reverse Step Back Lunge",
+    "Single Leg ISO Heel Bridge Hold",
+    "Single Leg ISO Hold",
     "Single-Leg Elevated Hamstring Bridge",
     "Single-Leg Glute Bridge",
     "Yoga Pushup"
@@ -2023,7 +2024,7 @@
    "weeks": 8,
    "days_per_week": 7,
    "weekly_sets_by_muscle": {
-    "glutes": 42.0,
+    "glutes": 44.0,
     "quads": 28.0,
     "hamstrings": 20.5,
     "calves": 8.0,
@@ -2031,12 +2032,12 @@
     "chest": 6,
     "front_delts": 6.0,
     "lats": 6,
+    "hip_flexors": 5.5,
     "lower_back": 5.0,
     "triceps": 4.5,
     "upper_back": 4.5,
     "obliques": 3.5,
     "rear_delts": 3.0,
-    "hip_flexors": 1.5,
     "adductors": 1.5,
     "biceps": 1.5
    },
@@ -2210,7 +2211,7 @@
    "area": "volume",
    "what": "glutes",
    "rule": "9-15 sets/wk",
-   "coaches": "30.2 (range 18.5-42.0)"
+   "coaches": "31.2 (range 18.5-44.0)"
   },
   {
    "goal": "athletic",
@@ -2292,9 +2293,16 @@
   {
    "goal": "durability",
    "area": "volume",
+   "what": "calves",
+   "rule": "0-8 sets/wk",
+   "coaches": "13.0 (range 2-24)"
+  },
+  {
+   "goal": "durability",
+   "area": "volume",
    "what": "glutes",
    "rule": "9-15 sets/wk",
-   "coaches": "22.2 (range 15.5-29.0)"
+   "coaches": "23.8 (range 15.5-32.0)"
   },
   {
    "goal": "durability",

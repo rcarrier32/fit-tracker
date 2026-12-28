@@ -17,6 +17,7 @@ const waistLabel = (womens) => womens ? 'Waist, narrowest (in)' : 'Waist, at nav
 
 export async function renderBody(app, date) {
   if (date) _bodyDate = date;
+  if (_bodyDate === todayStr()) _bodyDate = null;   // null follows the clock past midnight
   const dateKey = _bodyDate || todayStr();
   const isToday = dateKey === todayStr();
   const all = (await getAll('body')).sort((a, b) => a.date.localeCompare(b.date));

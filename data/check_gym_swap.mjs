@@ -85,5 +85,13 @@ for (const w of lean.weeks) for (const d of w.days) {
   if (r.swaps.length) ok(`Lean & Tone W${w.week_num} D${d.day_num}: default home kit covers it`, false, JSON.stringify(r.swaps));
 }
 ok('Lean & Tone: checked every day against the default home kit', true);
+// v235: moves the gym must leave alone, and swaps that must keep the movement.
+const one = (name, extra = {}) => applyGymDay([{ name, orig_name: name, notes: null, sets: [], ...extra }], true, lookup, exercises, { gym: GYM_DEFAULT, learned }).swaps;
+ok('hip rotation is never swapped for the abduction machine', one('Side-Lying Hip IR Lift with Roller').length === 0);
+ok('a follow-along video row is never swapped', one('Fire Hydrants', { video_url: 'https://www.youtube.com/watch?v=x&t=1828' }).length === 0);
+ok('a row with a plain demo video still swaps', one('Fire Hydrants', { video_url: 'https://youtu.be/x' }).length === 1);
+ok('Razor Curl is a hamstring move', lookup('Razor Curl Progressions').primary_muscle === 'hamstrings');
+const bike = applyHomeKit([{ name: 'Easy Bike Ride', sets: [], alternates: ['Brisk Walk', 'Easy Outdoor Run'] }], lookup, exercises, { kit: new Set(['bodyweight', ...HOME_DEFAULT]) });
+ok('no bike on a recovery day → a walk, not a run', bike.swaps[0]?.to === 'Brisk Walk', JSON.stringify(bike.swaps));
 console.log(fail ? `${fail} failed` : 'all passed');
 process.exit(fail ? 1 : 0);

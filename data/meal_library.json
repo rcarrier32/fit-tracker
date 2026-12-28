@@ -185,7 +185,7 @@
           "cal_band": null,
           "calories": 330,
           "protein_g": 24,
-          "fat_g": null,
+          "fat_g": 4,
           "carbs_g": 50,
           "fiber_g": 0,
           "source": "BWS_Recipe_Book_200-800__Calorie_Fast_Food"
@@ -193,7 +193,7 @@
       ],
       "default_calories": 330,
       "default_protein_g": 24,
-      "default_fat_g": null,
+      "default_fat_g": 4,
       "default_carbs_g": 50
     },
     {
@@ -309,7 +309,7 @@
           "cal_band": null,
           "calories": 404,
           "protein_g": 34,
-          "fat_g": null,
+          "fat_g": 13,
           "carbs_g": 42,
           "fiber_g": 12,
           "source": "CSMs_Dinner"
@@ -318,7 +318,7 @@
           "cal_band": null,
           "calories": 542,
           "protein_g": 41,
-          "fat_g": null,
+          "fat_g": 15,
           "carbs_g": 63,
           "fiber_g": 15,
           "source": "CSMs_Dinner"
@@ -326,7 +326,7 @@
       ],
       "default_calories": 542,
       "default_protein_g": 41,
-      "default_fat_g": null,
+      "default_fat_g": 15,
       "default_carbs_g": 63
     },
     {
@@ -357,7 +357,7 @@
           "cal_band": null,
           "calories": 319,
           "protein_g": 27,
-          "fat_g": null,
+          "fat_g": 10,
           "carbs_g": 31,
           "fiber_g": 5,
           "source": "CSMs_Breakfast"
@@ -375,7 +375,7 @@
           "cal_band": null,
           "calories": 797,
           "protein_g": 47,
-          "fat_g": null,
+          "fat_g": 26,
           "carbs_g": 86,
           "fiber_g": 18,
           "source": "CSMs_Breakfast"
@@ -413,7 +413,7 @@
           "cal_band": "100-200",
           "calories": 872,
           "protein_g": 51,
-          "fat_g": null,
+          "fat_g": 26,
           "carbs_g": 96,
           "fiber_g": 17,
           "source": "CSMs_Breakfast"
@@ -421,7 +421,7 @@
       ],
       "default_calories": 872,
       "default_protein_g": 51,
-      "default_fat_g": null,
+      "default_fat_g": 26,
       "default_carbs_g": 96
     },
     {
@@ -456,7 +456,7 @@
           "calories": 409,
           "protein_g": 30,
           "fat_g": 10,
-          "carbs_g": null,
+          "carbs_g": 51,
           "fiber_g": 13,
           "source": "CSMs_Breakfast"
         },
@@ -465,7 +465,7 @@
           "calories": 529,
           "protein_g": 35,
           "fat_g": 14,
-          "carbs_g": null,
+          "carbs_g": 66,
           "fiber_g": 17,
           "source": "BWS_Meal_Plan_-_Males_Shred_V2_1900-2100"
         },
@@ -474,7 +474,7 @@
           "calories": 529,
           "protein_g": 35,
           "fat_g": 14,
-          "carbs_g": null,
+          "carbs_g": 66,
           "fiber_g": 17,
           "source": "CSMs_Breakfast"
         },
@@ -483,7 +483,7 @@
           "calories": 644,
           "protein_g": 42,
           "fat_g": 21,
-          "carbs_g": null,
+          "carbs_g": 73,
           "fiber_g": 19,
           "source": "BWS_Meal_Plan_-_Males_Shred_V2_2100-2300"
         },
@@ -492,7 +492,7 @@
           "calories": 644,
           "protein_g": 42,
           "fat_g": 21,
-          "carbs_g": null,
+          "carbs_g": 73,
           "fiber_g": 19,
           "source": "CSMs_Breakfast"
         },
@@ -501,7 +501,7 @@
           "calories": 704,
           "protein_g": 48,
           "fat_g": 23,
-          "carbs_g": null,
+          "carbs_g": 77,
           "fiber_g": 21,
           "source": "CSMs_Breakfast"
         }
@@ -509,7 +509,7 @@
       "default_calories": 529,
       "default_protein_g": 35,
       "default_fat_g": 14,
-      "default_carbs_g": null
+      "default_carbs_g": 66
     },
     {
       "name": "Black Forest Ham, Egg White and Cheese on Flatbread from Subway",
@@ -717,7 +717,7 @@
           "cal_band": "100-200",
           "calories": 787,
           "protein_g": 47,
-          "fat_g": null,
+          "fat_g": 23,
           "carbs_g": 107,
           "fiber_g": 27,
           "source": "CSMs_Breakfast"
@@ -725,7 +725,7 @@
       ],
       "default_calories": 787,
       "default_protein_g": 47,
-      "default_fat_g": null,
+      "default_fat_g": 23,
       "default_carbs_g": 107
     },
     {
@@ -864,7 +864,7 @@
           "calories": 696,
           "protein_g": 61,
           "fat_g": 19,
-          "carbs_g": null,
+          "carbs_g": 72,
           "fiber_g": 13,
           "source": "CSMs_Lunch"
         },
@@ -872,16 +872,16 @@
           "cal_band": "180-280",
           "calories": 772,
           "protein_g": 66,
-          "fat_g": null,
-          "carbs_g": null,
+          "fat_g": 20,
+          "carbs_g": 85,
           "fiber_g": 15,
           "source": "CSMs_Lunch"
         }
       ],
       "default_calories": 772,
       "default_protein_g": 66,
-      "default_fat_g": null,
-      "default_carbs_g": null
+      "default_fat_g": 20,
+      "default_carbs_g": 85
     },
     {
       "name": "Burrito Bowl from Chipotle - 500",
@@ -1081,8 +1081,8 @@
           "cal_band": null,
           "calories": 277,
           "protein_g": 26,
-          "fat_g": null,
-          "carbs_g": null,
+          "fat_g": 5,
+          "carbs_g": 32,
           "fiber_g": 3,
           "source": "CSMs_Lunch"
         },
@@ -1090,8 +1090,8 @@
           "cal_band": null,
           "calories": 414,
           "protein_g": 29,
-          "fat_g": null,
-          "carbs_g": null,
+          "fat_g": 13,
+          "carbs_g": 45,
           "fiber_g": 4,
           "source": "CSMs_Lunch"
         },
@@ -1099,8 +1099,8 @@
           "cal_band": null,
           "calories": 564,
           "protein_g": 35,
-          "fat_g": null,
-          "carbs_g": null,
+          "fat_g": 13,
+          "carbs_g": 77,
           "fiber_g": 7,
           "source": "CSMs_Lunch"
         },
@@ -1108,8 +1108,8 @@
           "cal_band": null,
           "calories": 643,
           "protein_g": 40,
-          "fat_g": null,
-          "carbs_g": null,
+          "fat_g": 15,
+          "carbs_g": 88,
           "fiber_g": 8,
           "source": "CSMs_Lunch"
         },
@@ -1117,8 +1117,8 @@
           "cal_band": null,
           "calories": 711,
           "protein_g": 45,
-          "fat_g": null,
-          "carbs_g": null,
+          "fat_g": 16,
+          "carbs_g": 95,
           "fiber_g": 9,
           "source": "CSMs_Lunch"
         },
@@ -1126,16 +1126,16 @@
           "cal_band": null,
           "calories": 828,
           "protein_g": 51,
-          "fat_g": null,
-          "carbs_g": null,
+          "fat_g": 19,
+          "carbs_g": 113,
           "fiber_g": 12,
           "source": "CSMs_Lunch"
         }
       ],
       "default_calories": 643,
       "default_protein_g": 40,
-      "default_fat_g": null,
-      "default_carbs_g": null
+      "default_fat_g": 15,
+      "default_carbs_g": 88
     },
     {
       "name": "Chicken Breast, Cooked",
@@ -1190,7 +1190,7 @@
           "calories": 448,
           "protein_g": 33,
           "fat_g": 18,
-          "carbs_g": null,
+          "carbs_g": 40,
           "fiber_g": 2,
           "source": "BWS_5Min_Meal_Guide_(Fat_Loss)"
         }
@@ -1198,7 +1198,7 @@
       "default_calories": 448,
       "default_protein_g": 33,
       "default_fat_g": 18,
-      "default_carbs_g": null
+      "default_carbs_g": 40
     },
     {
       "name": "Chicken Curry with Rice",
@@ -1228,8 +1228,8 @@
           "cal_band": null,
           "calories": 521,
           "protein_g": 38,
-          "fat_g": null,
-          "carbs_g": null,
+          "fat_g": 17,
+          "carbs_g": 52,
           "fiber_g": 3,
           "source": "CSMs_Dinner"
         },
@@ -1237,7 +1237,7 @@
           "cal_band": null,
           "calories": 826,
           "protein_g": 52,
-          "fat_g": null,
+          "fat_g": 28,
           "carbs_g": 89,
           "fiber_g": 6,
           "source": "CSMs_Dinner"
@@ -1245,7 +1245,7 @@
       ],
       "default_calories": 826,
       "default_protein_g": 52,
-      "default_fat_g": null,
+      "default_fat_g": 28,
       "default_carbs_g": 89
     },
     {
@@ -1263,7 +1263,7 @@
           "cal_band": null,
           "calories": 450,
           "protein_g": 33,
-          "fat_g": null,
+          "fat_g": 12,
           "carbs_g": 54,
           "fiber_g": 0,
           "source": "BWS_Recipe_Book_200-800__Calorie_Fast_Food"
@@ -1271,7 +1271,7 @@
       ],
       "default_calories": 450,
       "default_protein_g": 33,
-      "default_fat_g": null,
+      "default_fat_g": 12,
       "default_carbs_g": 54
     },
     {
@@ -1300,7 +1300,7 @@
           "calories": 213,
           "protein_g": 29,
           "fat_g": 6,
-          "carbs_g": null,
+          "carbs_g": 12,
           "fiber_g": 2,
           "source": "CSMs_Dinner"
         },
@@ -1631,8 +1631,8 @@
           "cal_band": null,
           "calories": 159,
           "protein_g": 8,
-          "fat_g": null,
-          "carbs_g": null,
+          "fat_g": 10,
+          "carbs_g": 12,
           "fiber_g": 4,
           "source": "BWS_Meal_Plan_-_Males_Shred_V1_1900-2100"
         },
@@ -1640,8 +1640,8 @@
           "cal_band": null,
           "calories": 159,
           "protein_g": 8,
-          "fat_g": null,
-          "carbs_g": null,
+          "fat_g": 10,
+          "carbs_g": 12,
           "fiber_g": 4,
           "source": "BWS_Meal_Plan_-_Males_Shred_V1_2100-2300"
         },
@@ -1649,16 +1649,16 @@
           "cal_band": null,
           "calories": 159,
           "protein_g": 8,
-          "fat_g": null,
-          "carbs_g": null,
+          "fat_g": 10,
+          "carbs_g": 12,
           "fiber_g": 4,
           "source": "CSMs_Regular_Snacks"
         }
       ],
       "default_calories": 159,
       "default_protein_g": 8,
-      "default_fat_g": null,
-      "default_carbs_g": null
+      "default_fat_g": 10,
+      "default_carbs_g": 12
     },
     {
       "name": "Cinnamon Yogurt Overnight Oats",
@@ -1805,8 +1805,8 @@
           "cal_band": "150-250",
           "calories": 374,
           "protein_g": 26,
-          "fat_g": null,
-          "carbs_g": null,
+          "fat_g": 13,
+          "carbs_g": 47,
           "fiber_g": 9,
           "source": "CSMs_Breakfast"
         },
@@ -1814,7 +1814,7 @@
           "cal_band": "150-250",
           "calories": 406,
           "protein_g": 30,
-          "fat_g": null,
+          "fat_g": 13,
           "carbs_g": 51,
           "fiber_g": 12,
           "source": "CSMs_Breakfast"
@@ -1823,8 +1823,8 @@
           "cal_band": "150-250",
           "calories": 532,
           "protein_g": 38,
-          "fat_g": null,
-          "carbs_g": null,
+          "fat_g": 17,
+          "carbs_g": 67,
           "fiber_g": 14,
           "source": "CSMs_Breakfast"
         },
@@ -1832,7 +1832,7 @@
           "cal_band": "150-250",
           "calories": 666,
           "protein_g": 40,
-          "fat_g": null,
+          "fat_g": 22,
           "carbs_g": 91,
           "fiber_g": 15,
           "source": "CSMs_Breakfast"
@@ -1841,7 +1841,7 @@
           "cal_band": "150-250",
           "calories": 741,
           "protein_g": 47,
-          "fat_g": null,
+          "fat_g": 24,
           "carbs_g": 99,
           "fiber_g": 16,
           "source": "CSMs_Breakfast"
@@ -1858,7 +1858,7 @@
       ],
       "default_calories": 666,
       "default_protein_g": 40,
-      "default_fat_g": null,
+      "default_fat_g": 22,
       "default_carbs_g": 91
     },
     {
@@ -2252,7 +2252,7 @@
           "calories": 419,
           "protein_g": 32,
           "fat_g": 13,
-          "carbs_g": null,
+          "carbs_g": 54,
           "fiber_g": 17,
           "source": "CSMs_Dinner"
         },
@@ -2261,7 +2261,7 @@
           "calories": 519,
           "protein_g": 39,
           "fat_g": 15,
-          "carbs_g": null,
+          "carbs_g": 69,
           "fiber_g": 21,
           "source": "CSMs_Dinner"
         },
@@ -2269,8 +2269,8 @@
           "cal_band": null,
           "calories": 629,
           "protein_g": 47,
-          "fat_g": null,
-          "carbs_g": null,
+          "fat_g": 19,
+          "carbs_g": 82,
           "fiber_g": 26,
           "source": "CSMs_Dinner"
         }
@@ -2278,7 +2278,7 @@
       "default_calories": 419,
       "default_protein_g": 32,
       "default_fat_g": 13,
-      "default_carbs_g": null
+      "default_carbs_g": 54
     },
     {
       "name": "Creamy Pesto Dip & Carrots",
@@ -2299,7 +2299,7 @@
           "calories": 190,
           "protein_g": 3,
           "fat_g": 13,
-          "carbs_g": null,
+          "carbs_g": 15,
           "fiber_g": 4,
           "source": "CSMs_Regular_Snacks"
         }
@@ -2307,7 +2307,7 @@
       "default_calories": 190,
       "default_protein_g": 3,
       "default_fat_g": 13,
-      "default_carbs_g": null
+      "default_carbs_g": 15
     },
     {
       "name": "Crispy Ground Tofu on Rice",
@@ -2336,8 +2336,8 @@
           "cal_band": null,
           "calories": 249,
           "protein_g": 20,
-          "fat_g": null,
-          "carbs_g": null,
+          "fat_g": 8,
+          "carbs_g": 30,
           "fiber_g": 4,
           "source": "CSMs_Dinner"
         },
@@ -2345,8 +2345,8 @@
           "cal_band": null,
           "calories": 378,
           "protein_g": 25,
-          "fat_g": null,
-          "carbs_g": null,
+          "fat_g": 9,
+          "carbs_g": 55,
           "fiber_g": 5,
           "source": "CSMs_Dinner"
         },
@@ -2354,8 +2354,8 @@
           "cal_band": null,
           "calories": 476,
           "protein_g": 30,
-          "fat_g": null,
-          "carbs_g": null,
+          "fat_g": 9,
+          "carbs_g": 74,
           "fiber_g": 7,
           "source": "CSMs_Dinner"
         },
@@ -2363,8 +2363,8 @@
           "cal_band": null,
           "calories": 589,
           "protein_g": 37,
-          "fat_g": null,
-          "carbs_g": null,
+          "fat_g": 17,
+          "carbs_g": 80,
           "fiber_g": 10,
           "source": "CSMs_Dinner"
         },
@@ -2372,8 +2372,8 @@
           "cal_band": null,
           "calories": 619,
           "protein_g": 40,
-          "fat_g": null,
-          "carbs_g": null,
+          "fat_g": 18,
+          "carbs_g": 82,
           "fiber_g": 11,
           "source": "CSMs_Dinner"
         },
@@ -2390,16 +2390,16 @@
           "cal_band": null,
           "calories": 808,
           "protein_g": 49,
-          "fat_g": null,
-          "carbs_g": null,
+          "fat_g": 27,
+          "carbs_g": 103,
           "fiber_g": 14,
           "source": "CSMs_Dinner"
         }
       ],
       "default_calories": 589,
       "default_protein_g": 37,
-      "default_fat_g": null,
-      "default_carbs_g": null
+      "default_fat_g": 17,
+      "default_carbs_g": 80
     },
     {
       "name": "Cucumber Soba Noodles with Tempeh",
@@ -2424,8 +2424,8 @@
           "cal_band": null,
           "calories": 290,
           "protein_g": 20,
-          "fat_g": null,
-          "carbs_g": null,
+          "fat_g": 9,
+          "carbs_g": 28,
           "fiber_g": 1,
           "source": "CSMs_Lunch"
         },
@@ -2433,8 +2433,8 @@
           "cal_band": null,
           "calories": 374,
           "protein_g": 25,
-          "fat_g": null,
-          "carbs_g": null,
+          "fat_g": 12,
+          "carbs_g": 37,
           "fiber_g": 1,
           "source": "CSMs_Lunch"
         },
@@ -2442,8 +2442,8 @@
           "cal_band": null,
           "calories": 458,
           "protein_g": 30,
-          "fat_g": null,
-          "carbs_g": null,
+          "fat_g": 13,
+          "carbs_g": 47,
           "fiber_g": 1,
           "source": "CSMs_Lunch"
         },
@@ -2451,8 +2451,8 @@
           "cal_band": null,
           "calories": 544,
           "protein_g": 35,
-          "fat_g": null,
-          "carbs_g": null,
+          "fat_g": 16,
+          "carbs_g": 56,
           "fiber_g": 2,
           "source": "CSMs_Lunch"
         },
@@ -2460,8 +2460,8 @@
           "cal_band": null,
           "calories": 641,
           "protein_g": 40,
-          "fat_g": null,
-          "carbs_g": null,
+          "fat_g": 18,
+          "carbs_g": 67,
           "fiber_g": 2,
           "source": "CSMs_Lunch"
         },
@@ -2469,8 +2469,8 @@
           "cal_band": null,
           "calories": 700,
           "protein_g": 44,
-          "fat_g": null,
-          "carbs_g": null,
+          "fat_g": 20,
+          "carbs_g": 73,
           "fiber_g": 2,
           "source": "CSMs_Lunch"
         },
@@ -2478,16 +2478,16 @@
           "cal_band": null,
           "calories": 810,
           "protein_g": 50,
-          "fat_g": null,
-          "carbs_g": null,
+          "fat_g": 22,
+          "carbs_g": 86,
           "fiber_g": 2,
           "source": "CSMs_Lunch"
         }
       ],
       "default_calories": 544,
       "default_protein_g": 35,
-      "default_fat_g": null,
-      "default_carbs_g": null
+      "default_fat_g": 16,
+      "default_carbs_g": 56
     },
     {
       "name": "Double Chocolate Mug Cake",
@@ -2511,7 +2511,7 @@
           "cal_band": null,
           "calories": 155,
           "protein_g": 5,
-          "fat_g": null,
+          "fat_g": 9,
           "carbs_g": 18,
           "fiber_g": 5,
           "source": "CSMs_Regular_Snacks"
@@ -2519,7 +2519,7 @@
       ],
       "default_calories": 155,
       "default_protein_g": 5,
-      "default_fat_g": null,
+      "default_fat_g": 9,
       "default_carbs_g": 18
     },
     {
@@ -2542,16 +2542,16 @@
           "cal_band": null,
           "calories": 203,
           "protein_g": 28,
-          "fat_g": null,
-          "carbs_g": null,
+          "fat_g": 7,
+          "carbs_g": 5,
           "fiber_g": 2,
           "source": "CSMs_Breakfast"
         }
       ],
       "default_calories": 203,
       "default_protein_g": 28,
-      "default_fat_g": null,
-      "default_carbs_g": null
+      "default_fat_g": 7,
+      "default_carbs_g": 5
     },
     {
       "name": "Egg & Beef Breakfast Bowl with Rice",
@@ -2577,8 +2577,8 @@
           "cal_band": null,
           "calories": 316,
           "protein_g": 29,
-          "fat_g": null,
-          "carbs_g": null,
+          "fat_g": 10,
+          "carbs_g": 26,
           "fiber_g": 3,
           "source": "CSMs_Breakfast"
         },
@@ -2586,16 +2586,16 @@
           "cal_band": null,
           "calories": 734,
           "protein_g": 46,
-          "fat_g": null,
-          "carbs_g": null,
+          "fat_g": 24,
+          "carbs_g": 82,
           "fiber_g": 12,
           "source": "CSMs_Breakfast"
         }
       ],
       "default_calories": 734,
       "default_protein_g": 46,
-      "default_fat_g": null,
-      "default_carbs_g": null
+      "default_fat_g": 24,
+      "default_carbs_g": 82
     },
     {
       "name": "Egg and Cheese Flatbread from Subway",
@@ -2735,16 +2735,16 @@
           "cal_band": null,
           "calories": 818,
           "protein_g": 54,
-          "fat_g": null,
-          "carbs_g": null,
+          "fat_g": 27,
+          "carbs_g": 94,
           "fiber_g": 9,
           "source": "CSMs_Breakfast"
         }
       ],
       "default_calories": 818,
       "default_protein_g": 54,
-      "default_fat_g": null,
-      "default_carbs_g": null
+      "default_fat_g": 27,
+      "default_carbs_g": 94
     },
     {
       "name": "Fried Egg Sandwich with Avocado",
@@ -2764,16 +2764,16 @@
           "cal_band": "100-200",
           "calories": 260,
           "protein_g": 21,
-          "fat_g": null,
-          "carbs_g": null,
+          "fat_g": 6,
+          "carbs_g": 29,
           "fiber_g": 7,
           "source": "CSMs_Breakfast"
         }
       ],
       "default_calories": 260,
       "default_protein_g": 21,
-      "default_fat_g": null,
-      "default_carbs_g": null
+      "default_fat_g": 6,
+      "default_carbs_g": 29
     },
     {
       "name": "Frozen Blueberries (1/2 cup)",
@@ -2854,7 +2854,7 @@
           "cal_band": null,
           "calories": 810,
           "protein_g": 97,
-          "fat_g": null,
+          "fat_g": 25,
           "carbs_g": 52,
           "fiber_g": 0,
           "source": "BWS_Recipe_Book_200-800__Calorie_Fast_Food"
@@ -2862,7 +2862,7 @@
       ],
       "default_calories": 810,
       "default_protein_g": 97,
-      "default_fat_g": null,
+      "default_fat_g": 25,
       "default_carbs_g": 52
     },
     {
@@ -2889,16 +2889,16 @@
           "cal_band": null,
           "calories": 760,
           "protein_g": 45,
-          "fat_g": null,
-          "carbs_g": null,
+          "fat_g": 28,
+          "carbs_g": 94,
           "fiber_g": 12,
           "source": "CSMs_Lunch"
         }
       ],
       "default_calories": 760,
       "default_protein_g": 45,
-      "default_fat_g": null,
-      "default_carbs_g": null
+      "default_fat_g": 28,
+      "default_carbs_g": 94
     },
     {
       "name": "High Protein Salad Bowl from Chipotle",
@@ -2916,7 +2916,7 @@
           "cal_band": null,
           "calories": 820,
           "protein_g": 68,
-          "fat_g": null,
+          "fat_g": 28,
           "carbs_g": 71,
           "fiber_g": 0,
           "source": "BWS_Recipe_Book_200-800__Calorie_Fast_Food"
@@ -2924,7 +2924,7 @@
       ],
       "default_calories": 820,
       "default_protein_g": 68,
-      "default_fat_g": null,
+      "default_fat_g": 28,
       "default_carbs_g": 71
     },
     {
@@ -2984,8 +2984,8 @@
           "cal_band": null,
           "calories": 299,
           "protein_g": 20,
-          "fat_g": null,
-          "carbs_g": null,
+          "fat_g": 10,
+          "carbs_g": 40,
           "fiber_g": 11,
           "source": "CSMs_Dinner"
         },
@@ -2993,8 +2993,8 @@
           "cal_band": null,
           "calories": 397,
           "protein_g": 26,
-          "fat_g": null,
-          "carbs_g": null,
+          "fat_g": 15,
+          "carbs_g": 51,
           "fiber_g": 15,
           "source": "CSMs_Dinner"
         },
@@ -3002,8 +3002,8 @@
           "cal_band": null,
           "calories": 450,
           "protein_g": 30,
-          "fat_g": null,
-          "carbs_g": null,
+          "fat_g": 16,
+          "carbs_g": 59,
           "fiber_g": 17,
           "source": "BWS_Meal_Plan_-_Males_Shred_Vegan_1900-2100"
         },
@@ -3011,8 +3011,8 @@
           "cal_band": null,
           "calories": 450,
           "protein_g": 30,
-          "fat_g": null,
-          "carbs_g": null,
+          "fat_g": 16,
+          "carbs_g": 59,
           "fiber_g": 17,
           "source": "CSMs_Dinner"
         },
@@ -3020,7 +3020,7 @@
           "cal_band": null,
           "calories": 562,
           "protein_g": 37,
-          "fat_g": null,
+          "fat_g": 20,
           "carbs_g": 74,
           "fiber_g": 21,
           "source": "BWS_Meal_Plan_-_Males_Shred_Vegan_2100-2300"
@@ -3029,7 +3029,7 @@
           "cal_band": null,
           "calories": 562,
           "protein_g": 37,
-          "fat_g": null,
+          "fat_g": 20,
           "carbs_g": 74,
           "fiber_g": 21,
           "source": "CSMs_Dinner"
@@ -3038,7 +3038,7 @@
           "cal_band": null,
           "calories": 611,
           "protein_g": 41,
-          "fat_g": null,
+          "fat_g": 22,
           "carbs_g": 80,
           "fiber_g": 23,
           "source": "CSMs_Dinner"
@@ -3047,7 +3047,7 @@
           "cal_band": null,
           "calories": 733,
           "protein_g": 48,
-          "fat_g": null,
+          "fat_g": 27,
           "carbs_g": 96,
           "fiber_g": 28,
           "source": "CSMs_Dinner"
@@ -3055,7 +3055,7 @@
       ],
       "default_calories": 562,
       "default_protein_g": 37,
-      "default_fat_g": null,
+      "default_fat_g": 20,
       "default_carbs_g": 74
     },
     {
@@ -3134,16 +3134,16 @@
           "cal_band": null,
           "calories": 365,
           "protein_g": 35,
-          "fat_g": null,
-          "carbs_g": null,
+          "fat_g": 3,
+          "carbs_g": 51,
           "fiber_g": 2,
           "source": "BWS_5Min_Meal_Guide_(Fat_Loss)"
         }
       ],
       "default_calories": 365,
       "default_protein_g": 35,
-      "default_fat_g": null,
-      "default_carbs_g": null
+      "default_fat_g": 3,
+      "default_carbs_g": 51
     },
     {
       "name": "Kung Pao Chicken",
@@ -3174,8 +3174,8 @@
           "cal_band": null,
           "calories": 494,
           "protein_g": 36,
-          "fat_g": null,
-          "carbs_g": null,
+          "fat_g": 16,
+          "carbs_g": 53,
           "fiber_g": 7,
           "source": "CSMs_Dinner"
         },
@@ -3183,8 +3183,8 @@
           "cal_band": null,
           "calories": 597,
           "protein_g": 42,
-          "fat_g": null,
-          "carbs_g": null,
+          "fat_g": 18,
+          "carbs_g": 69,
           "fiber_g": 8,
           "source": "CSMs_Dinner"
         },
@@ -3192,8 +3192,8 @@
           "cal_band": null,
           "calories": 652,
           "protein_g": 43,
-          "fat_g": null,
-          "carbs_g": null,
+          "fat_g": 19,
+          "carbs_g": 80,
           "fiber_g": 8,
           "source": "CSMs_Dinner"
         },
@@ -3201,7 +3201,7 @@
           "cal_band": null,
           "calories": 721,
           "protein_g": 47,
-          "fat_g": null,
+          "fat_g": 24,
           "carbs_g": 82,
           "fiber_g": 8,
           "source": "CSMs_Dinner"
@@ -3210,16 +3210,16 @@
           "cal_band": null,
           "calories": 829,
           "protein_g": 52,
-          "fat_g": null,
-          "carbs_g": null,
+          "fat_g": 27,
+          "carbs_g": 97,
           "fiber_g": 10,
           "source": "CSMs_Dinner"
         }
       ],
       "default_calories": 652,
       "default_protein_g": 43,
-      "default_fat_g": null,
-      "default_carbs_g": null
+      "default_fat_g": 19,
+      "default_carbs_g": 80
     },
     {
       "name": "Lemony Shrimp Pasta",
@@ -3246,7 +3246,7 @@
           "calories": 860,
           "protein_g": 62,
           "fat_g": 31,
-          "carbs_g": null,
+          "carbs_g": 98,
           "fiber_g": 18,
           "source": "CSMs_Dinner"
         }
@@ -3254,7 +3254,7 @@
       "default_calories": 860,
       "default_protein_g": 62,
       "default_fat_g": 31,
-      "default_carbs_g": null
+      "default_carbs_g": 98
     },
     {
       "name": "Lemony Shrimp Pasta - 400",
@@ -3281,7 +3281,7 @@
           "calories": 447,
           "protein_g": 36,
           "fat_g": 15,
-          "carbs_g": null,
+          "carbs_g": 49,
           "fiber_g": 9,
           "source": "CSMs_Dinner"
         }
@@ -3289,7 +3289,7 @@
       "default_calories": 447,
       "default_protein_g": 36,
       "default_fat_g": 15,
-      "default_carbs_g": null
+      "default_carbs_g": 49
     },
     {
       "name": "Lemony Shrimp Pasta - 500",
@@ -3316,7 +3316,7 @@
           "calories": 516,
           "protein_g": 41,
           "fat_g": 18,
-          "carbs_g": null,
+          "carbs_g": 56,
           "fiber_g": 10,
           "source": "CSMs_Dinner"
         }
@@ -3324,7 +3324,7 @@
       "default_calories": 516,
       "default_protein_g": 41,
       "default_fat_g": 18,
-      "default_carbs_g": null
+      "default_carbs_g": 56
     },
     {
       "name": "Lemony Shrimp Pasta - 600",
@@ -3387,7 +3387,7 @@
           "calories": 733,
           "protein_g": 49,
           "fat_g": 27,
-          "carbs_g": null,
+          "carbs_g": 87,
           "fiber_g": 16,
           "source": "CSMs_Dinner"
         }
@@ -3395,7 +3395,7 @@
       "default_calories": 733,
       "default_protein_g": 49,
       "default_fat_g": 27,
-      "default_carbs_g": null
+      "default_carbs_g": 87
     },
     {
       "name": "Mango Smoothie Bowl",
@@ -3617,8 +3617,8 @@
           "cal_band": null,
           "calories": 283,
           "protein_g": 20,
-          "fat_g": null,
-          "carbs_g": null,
+          "fat_g": 12,
+          "carbs_g": 28,
           "fiber_g": 7,
           "source": "CSMs_Lunch"
         },
@@ -3626,8 +3626,8 @@
           "cal_band": null,
           "calories": 426,
           "protein_g": 30,
-          "fat_g": null,
-          "carbs_g": null,
+          "fat_g": 16,
+          "carbs_g": 48,
           "fiber_g": 11,
           "source": "CSMs_Lunch"
         },
@@ -3635,7 +3635,7 @@
           "cal_band": null,
           "calories": 872,
           "protein_g": 50,
-          "fat_g": null,
+          "fat_g": 29,
           "carbs_g": 116,
           "fiber_g": 24,
           "source": "CSMs_Lunch"
@@ -3643,8 +3643,8 @@
       ],
       "default_calories": 426,
       "default_protein_g": 30,
-      "default_fat_g": null,
-      "default_carbs_g": null
+      "default_fat_g": 16,
+      "default_carbs_g": 48
     },
     {
       "name": "One Pan Salmon with Rainbow Veggies",
@@ -3815,7 +3815,7 @@
           "calories": 248,
           "protein_g": 20,
           "fat_g": 5,
-          "carbs_g": null,
+          "carbs_g": 30,
           "fiber_g": 5,
           "source": "CSMs_Dinner"
         }
@@ -3823,7 +3823,7 @@
       "default_calories": 248,
       "default_protein_g": 20,
       "default_fat_g": 5,
-      "default_carbs_g": null
+      "default_carbs_g": 30
     },
     {
       "name": "One Pan Steak Fajitas - 200",
@@ -4003,7 +4003,7 @@
           "calories": 755,
           "protein_g": 48,
           "fat_g": 24,
-          "carbs_g": null,
+          "carbs_g": 98,
           "fiber_g": 21,
           "source": "CSMs_Dinner"
         },
@@ -4113,7 +4113,7 @@
           "cal_band": null,
           "calories": 248,
           "protein_g": 31,
-          "fat_g": null,
+          "fat_g": 6,
           "carbs_g": 20,
           "fiber_g": 7,
           "source": "CSMs_Dinner"
@@ -4122,16 +4122,16 @@
           "cal_band": null,
           "calories": 304,
           "protein_g": 34,
-          "fat_g": null,
-          "carbs_g": null,
+          "fat_g": 11,
+          "carbs_g": 20,
           "fiber_g": 7,
           "source": "CSMs_Dinner"
         }
       ],
       "default_calories": 304,
       "default_protein_g": 34,
-      "default_fat_g": null,
-      "default_carbs_g": null
+      "default_fat_g": 11,
+      "default_carbs_g": 20
     },
     {
       "name": "Orange Chicken with Broccoli & Rice",
@@ -4257,7 +4257,7 @@
           "cal_band": null,
           "calories": 640,
           "protein_g": 46,
-          "fat_g": null,
+          "fat_g": 10,
           "carbs_g": 44,
           "fiber_g": 0,
           "source": "BWS_Recipe_Book_200-800__Calorie_Fast_Food"
@@ -4297,16 +4297,16 @@
           "cal_band": null,
           "calories": 807,
           "protein_g": 50,
-          "fat_g": null,
-          "carbs_g": null,
+          "fat_g": 25,
+          "carbs_g": 99,
           "fiber_g": 16,
           "source": "CSMs_Dinner"
         }
       ],
       "default_calories": 807,
       "default_protein_g": 50,
-      "default_fat_g": null,
-      "default_carbs_g": null
+      "default_fat_g": 25,
+      "default_carbs_g": 99
     },
     {
       "name": "Pasta with Meat Sauce - 200",
@@ -4389,7 +4389,7 @@
           "calories": 427,
           "protein_g": 30,
           "fat_g": 16,
-          "carbs_g": null,
+          "carbs_g": 42,
           "fiber_g": 7,
           "source": "CSMs_Dinner"
         }
@@ -4397,7 +4397,7 @@
       "default_calories": 427,
       "default_protein_g": 30,
       "default_fat_g": 16,
-      "default_carbs_g": null
+      "default_carbs_g": 42
     },
     {
       "name": "Pasta with Meat Sauce - 500",
@@ -4422,7 +4422,7 @@
           "calories": 560,
           "protein_g": 37,
           "fat_g": 18,
-          "carbs_g": null,
+          "carbs_g": 65,
           "fiber_g": 10,
           "source": "BWS_Meal_Plan_-_Males_Shred_V2_1900-2100"
         },
@@ -4431,7 +4431,7 @@
           "calories": 560,
           "protein_g": 37,
           "fat_g": 18,
-          "carbs_g": null,
+          "carbs_g": 65,
           "fiber_g": 10,
           "source": "BWS_Meal_Plan_-_Males_Shred_V2_2100-2300"
         },
@@ -4440,7 +4440,7 @@
           "calories": 560,
           "protein_g": 37,
           "fat_g": 18,
-          "carbs_g": null,
+          "carbs_g": 65,
           "fiber_g": 10,
           "source": "CSMs_Dinner"
         }
@@ -4448,7 +4448,7 @@
       "default_calories": 560,
       "default_protein_g": 37,
       "default_fat_g": 18,
-      "default_carbs_g": null
+      "default_carbs_g": 65
     },
     {
       "name": "Pasta with Meat Sauce - 600",
@@ -4470,16 +4470,16 @@
           "cal_band": null,
           "calories": 674,
           "protein_g": 40,
-          "fat_g": null,
-          "carbs_g": null,
+          "fat_g": 21,
+          "carbs_g": 85,
           "fiber_g": 13,
           "source": "CSMs_Dinner"
         }
       ],
       "default_calories": 674,
       "default_protein_g": 40,
-      "default_fat_g": null,
-      "default_carbs_g": null
+      "default_fat_g": 21,
+      "default_carbs_g": 85
     },
     {
       "name": "Pasta with Meat Sauce - 700",
@@ -4501,16 +4501,16 @@
           "cal_band": null,
           "calories": 723,
           "protein_g": 46,
-          "fat_g": null,
-          "carbs_g": null,
+          "fat_g": 24,
+          "carbs_g": 85,
           "fiber_g": 13,
           "source": "CSMs_Dinner"
         }
       ],
       "default_calories": 723,
       "default_protein_g": 46,
-      "default_fat_g": null,
-      "default_carbs_g": null
+      "default_fat_g": 24,
+      "default_carbs_g": 85
     },
     {
       "name": "Peaches & Cream Ice Cream",
@@ -4905,8 +4905,8 @@
           "cal_band": null,
           "calories": 723,
           "protein_g": 46,
-          "fat_g": null,
-          "carbs_g": null,
+          "fat_g": 27,
+          "carbs_g": 85,
           "fiber_g": 12,
           "source": "CSMs_Dinner"
         },
@@ -4914,16 +4914,16 @@
           "cal_band": null,
           "calories": 830,
           "protein_g": 53,
-          "fat_g": null,
-          "carbs_g": null,
+          "fat_g": 31,
+          "carbs_g": 98,
           "fiber_g": 12,
           "source": "CSMs_Dinner"
         }
       ],
       "default_calories": 830,
       "default_protein_g": 53,
-      "default_fat_g": null,
-      "default_carbs_g": null
+      "default_fat_g": 31,
+      "default_carbs_g": 98
     },
     {
       "name": "Protein Rice Cakes",
@@ -4945,7 +4945,7 @@
           "cal_band": null,
           "calories": 250,
           "protein_g": 23,
-          "fat_g": null,
+          "fat_g": 4,
           "carbs_g": 32,
           "fiber_g": 3,
           "source": "CSMs_Regular_Snacks"
@@ -4953,7 +4953,7 @@
       ],
       "default_calories": 250,
       "default_protein_g": 23,
-      "default_fat_g": null,
+      "default_fat_g": 4,
       "default_carbs_g": 32
     },
     {
@@ -5464,7 +5464,7 @@
           "calories": 871,
           "protein_g": 50,
           "fat_g": 28,
-          "carbs_g": null,
+          "carbs_g": 109,
           "fiber_g": 10,
           "source": "CSMs_Lunch"
         }
@@ -5472,7 +5472,7 @@
       "default_calories": 871,
       "default_protein_g": 50,
       "default_fat_g": 28,
-      "default_carbs_g": null
+      "default_carbs_g": 109
     },
     {
       "name": "Seitan & Broccoli Bowl - 200",
@@ -5498,16 +5498,16 @@
           "cal_band": null,
           "calories": 245,
           "protein_g": 21,
-          "fat_g": null,
-          "carbs_g": null,
+          "fat_g": 9,
+          "carbs_g": 23,
           "fiber_g": 6,
           "source": "CSMs_Lunch"
         }
       ],
       "default_calories": 245,
       "default_protein_g": 21,
-      "default_fat_g": null,
-      "default_carbs_g": null
+      "default_fat_g": 9,
+      "default_carbs_g": 23
     },
     {
       "name": "Seitan & Broccoli Bowl - 300",
@@ -5534,16 +5534,16 @@
           "cal_band": null,
           "calories": 383,
           "protein_g": 25,
-          "fat_g": null,
-          "carbs_g": null,
+          "fat_g": 13,
+          "carbs_g": 45,
           "fiber_g": 5,
           "source": "CSMs_Lunch"
         }
       ],
       "default_calories": 383,
       "default_protein_g": 25,
-      "default_fat_g": null,
-      "default_carbs_g": null
+      "default_fat_g": 13,
+      "default_carbs_g": 45
     },
     {
       "name": "Seitan & Broccoli Bowl - 400",
@@ -5572,8 +5572,8 @@
           "cal_band": null,
           "calories": 482,
           "protein_g": 31,
-          "fat_g": null,
-          "carbs_g": null,
+          "fat_g": 14,
+          "carbs_g": 63,
           "fiber_g": 7,
           "source": "BWS_Meal_Plan_-_Males_Shred_Vegan_1900-2100"
         },
@@ -5581,8 +5581,8 @@
           "cal_band": null,
           "calories": 482,
           "protein_g": 31,
-          "fat_g": null,
-          "carbs_g": null,
+          "fat_g": 14,
+          "carbs_g": 63,
           "fiber_g": 7,
           "source": "BWS_Meal_Plan_-_Males_Shred_Vegan_2100-2300"
         },
@@ -5590,16 +5590,16 @@
           "cal_band": null,
           "calories": 482,
           "protein_g": 31,
-          "fat_g": null,
-          "carbs_g": null,
+          "fat_g": 14,
+          "carbs_g": 63,
           "fiber_g": 7,
           "source": "CSMs_Lunch"
         }
       ],
       "default_calories": 482,
       "default_protein_g": 31,
-      "default_fat_g": null,
-      "default_carbs_g": null
+      "default_fat_g": 14,
+      "default_carbs_g": 63
     },
     {
       "name": "Seitan & Broccoli Bowl - 500",
@@ -5628,7 +5628,7 @@
           "calories": 529,
           "protein_g": 35,
           "fat_g": 14,
-          "carbs_g": null,
+          "carbs_g": 69,
           "fiber_g": 8,
           "source": "CSMs_Lunch"
         }
@@ -5636,7 +5636,7 @@
       "default_calories": 529,
       "default_protein_g": 35,
       "default_fat_g": 14,
-      "default_carbs_g": null
+      "default_carbs_g": 69
     },
     {
       "name": "Sesame Cucumber Salad with Nori",
@@ -5699,7 +5699,7 @@
           "calories": 295,
           "protein_g": 20,
           "fat_g": 8,
-          "carbs_g": null,
+          "carbs_g": 36,
           "fiber_g": 4,
           "source": "CSMs_Lunch"
         },
@@ -5707,8 +5707,8 @@
           "cal_band": null,
           "calories": 335,
           "protein_g": 27,
-          "fat_g": null,
-          "carbs_g": null,
+          "fat_g": 8,
+          "carbs_g": 38,
           "fiber_g": 4,
           "source": "CSMs_Lunch"
         },
@@ -5716,8 +5716,8 @@
           "cal_band": null,
           "calories": 439,
           "protein_g": 31,
-          "fat_g": null,
-          "carbs_g": null,
+          "fat_g": 11,
+          "carbs_g": 54,
           "fiber_g": 5,
           "source": "CSMs_Lunch"
         },
@@ -5725,8 +5725,8 @@
           "cal_band": null,
           "calories": 530,
           "protein_g": 37,
-          "fat_g": null,
-          "carbs_g": null,
+          "fat_g": 13,
+          "carbs_g": 67,
           "fiber_g": 7,
           "source": "CSMs_Lunch"
         },
@@ -5734,8 +5734,8 @@
           "cal_band": null,
           "calories": 639,
           "protein_g": 44,
-          "fat_g": null,
-          "carbs_g": null,
+          "fat_g": 15,
+          "carbs_g": 83,
           "fiber_g": 8,
           "source": "CSMs_Lunch"
         },
@@ -5743,8 +5743,8 @@
           "cal_band": null,
           "calories": 758,
           "protein_g": 48,
-          "fat_g": null,
-          "carbs_g": null,
+          "fat_g": 24,
+          "carbs_g": 89,
           "fiber_g": 8,
           "source": "CSMs_Lunch"
         },
@@ -5752,16 +5752,16 @@
           "cal_band": null,
           "calories": 874,
           "protein_g": 54,
-          "fat_g": null,
-          "carbs_g": null,
+          "fat_g": 25,
+          "carbs_g": 110,
           "fiber_g": 9,
           "source": "CSMs_Lunch"
         }
       ],
       "default_calories": 530,
       "default_protein_g": 37,
-      "default_fat_g": null,
-      "default_carbs_g": null
+      "default_fat_g": 13,
+      "default_carbs_g": 67
     },
     {
       "name": "Shrimp & Kale Quinoa Bowl",
@@ -5903,8 +5903,8 @@
           "cal_band": null,
           "calories": 394,
           "protein_g": 34,
-          "fat_g": null,
-          "carbs_g": null,
+          "fat_g": 11,
+          "carbs_g": 36,
           "fiber_g": 4,
           "source": "CSMs_Dinner"
         },
@@ -5913,7 +5913,7 @@
           "calories": 453,
           "protein_g": 36,
           "fat_g": 12,
-          "carbs_g": null,
+          "carbs_g": 51,
           "fiber_g": 6,
           "source": "CSMs_Dinner"
         },
@@ -5922,7 +5922,7 @@
           "calories": 574,
           "protein_g": 42,
           "fat_g": 12,
-          "carbs_g": null,
+          "carbs_g": 73,
           "fiber_g": 7,
           "source": "CSMs_Dinner"
         },
@@ -5931,7 +5931,7 @@
           "calories": 681,
           "protein_g": 47,
           "fat_g": 22,
-          "carbs_g": null,
+          "carbs_g": 73,
           "fiber_g": 7,
           "source": "CSMs_Dinner"
         }
@@ -5939,7 +5939,7 @@
       "default_calories": 574,
       "default_protein_g": 42,
       "default_fat_g": 12,
-      "default_carbs_g": null
+      "default_carbs_g": 73
     },
     {
       "name": "Shrimp Madras Curry - 300",
@@ -5967,7 +5967,7 @@
           "calories": 386,
           "protein_g": 38,
           "fat_g": 13,
-          "carbs_g": null,
+          "carbs_g": 31,
           "fiber_g": 6,
           "source": "CSMs_Dinner"
         }
@@ -5975,7 +5975,7 @@
       "default_calories": 386,
       "default_protein_g": 38,
       "default_fat_g": 13,
-      "default_carbs_g": null
+      "default_carbs_g": 31
     },
     {
       "name": "Shrimp Madras Curry - 400",
@@ -6003,7 +6003,7 @@
           "calories": 441,
           "protein_g": 39,
           "fat_g": 13,
-          "carbs_g": null,
+          "carbs_g": 43,
           "fiber_g": 7,
           "source": "CSMs_Dinner"
         }
@@ -6011,7 +6011,7 @@
       "default_calories": 441,
       "default_protein_g": 39,
       "default_fat_g": 13,
-      "default_carbs_g": null
+      "default_carbs_g": 43
     },
     {
       "name": "Shrimp Madras Curry - 500",
@@ -6039,7 +6039,7 @@
           "calories": 549,
           "protein_g": 41,
           "fat_g": 17,
-          "carbs_g": null,
+          "carbs_g": 58,
           "fiber_g": 7,
           "source": "CSMs_Dinner"
         }
@@ -6047,7 +6047,7 @@
       "default_calories": 549,
       "default_protein_g": 41,
       "default_fat_g": 17,
-      "default_carbs_g": null
+      "default_carbs_g": 58
     },
     {
       "name": "Shrimp Madras Curry with Rice",
@@ -6075,7 +6075,7 @@
           "calories": 604,
           "protein_g": 42,
           "fat_g": 18,
-          "carbs_g": null,
+          "carbs_g": 70,
           "fiber_g": 8,
           "source": "CSMs_Dinner"
         },
@@ -6084,7 +6084,7 @@
           "calories": 703,
           "protein_g": 45,
           "fat_g": 25,
-          "carbs_g": null,
+          "carbs_g": 75,
           "fiber_g": 8,
           "source": "CSMs_Dinner"
         },
@@ -6092,8 +6092,8 @@
           "cal_band": null,
           "calories": 818,
           "protein_g": 51,
-          "fat_g": null,
-          "carbs_g": null,
+          "fat_g": 26,
+          "carbs_g": 96,
           "fiber_g": 12,
           "source": "CSMs_Dinner"
         }
@@ -6101,7 +6101,7 @@
       "default_calories": 703,
       "default_protein_g": 45,
       "default_fat_g": 25,
-      "default_carbs_g": null
+      "default_carbs_g": 75
     },
     {
       "name": "Single Serving Vanilla Greek",
@@ -6185,7 +6185,7 @@
           "calories": 538,
           "protein_g": 38,
           "fat_g": 17,
-          "carbs_g": null,
+          "carbs_g": 54,
           "fiber_g": 10,
           "source": "CSMs_Breakfast"
         },
@@ -6194,7 +6194,7 @@
           "calories": 622,
           "protein_g": 45,
           "fat_g": 20,
-          "carbs_g": null,
+          "carbs_g": 61,
           "fiber_g": 10,
           "source": "CSMs_Breakfast"
         },
@@ -6203,7 +6203,7 @@
           "calories": 778,
           "protein_g": 54,
           "fat_g": 24,
-          "carbs_g": null,
+          "carbs_g": 81,
           "fiber_g": 13,
           "source": "CSMs_Breakfast"
         },
@@ -6211,8 +6211,8 @@
           "cal_band": "100-200",
           "calories": 826,
           "protein_g": 59,
-          "fat_g": null,
-          "carbs_g": null,
+          "fat_g": 26,
+          "carbs_g": 82,
           "fiber_g": 13,
           "source": "CSMs_Breakfast"
         }
@@ -6220,7 +6220,7 @@
       "default_calories": 538,
       "default_protein_g": 38,
       "default_fat_g": 17,
-      "default_carbs_g": null
+      "default_carbs_g": 54
     },
     {
       "name": "Spaghetti (dry)",
@@ -6246,7 +6246,7 @@
           "calories": 395,
           "protein_g": 18,
           "fat_g": 10,
-          "carbs_g": null,
+          "carbs_g": 67,
           "fiber_g": 15,
           "source": "BWS_Budget_-_Meal_Prep_Guide_(Fat_Loss)"
         }
@@ -6254,7 +6254,7 @@
       "default_calories": 395,
       "default_protein_g": 18,
       "default_fat_g": 10,
-      "default_carbs_g": null
+      "default_carbs_g": 67
     },
     {
       "name": "Spicy Chicken Sweet Potato Meal Prep",
@@ -6353,7 +6353,7 @@
           "calories": 266,
           "protein_g": 20,
           "fat_g": 8,
-          "carbs_g": null,
+          "carbs_g": 30,
           "fiber_g": 7,
           "source": "CSMs_Lunch"
         },
@@ -6362,7 +6362,7 @@
           "calories": 302,
           "protein_g": 24,
           "fat_g": 10,
-          "carbs_g": null,
+          "carbs_g": 32,
           "fiber_g": 7,
           "source": "CSMs_Lunch"
         },
@@ -6371,7 +6371,7 @@
           "calories": 463,
           "protein_g": 31,
           "fat_g": 17,
-          "carbs_g": null,
+          "carbs_g": 50,
           "fiber_g": 10,
           "source": "CSMs_Lunch"
         },
@@ -6379,8 +6379,8 @@
           "cal_band": null,
           "calories": 540,
           "protein_g": 36,
-          "fat_g": null,
-          "carbs_g": null,
+          "fat_g": 19,
+          "carbs_g": 61,
           "fiber_g": 12,
           "source": "CSMs_Lunch"
         },
@@ -6388,8 +6388,8 @@
           "cal_band": null,
           "calories": 716,
           "protein_g": 48,
-          "fat_g": null,
-          "carbs_g": null,
+          "fat_g": 24,
+          "carbs_g": 83,
           "fiber_g": 18,
           "source": "CSMs_Lunch"
         }
@@ -6397,7 +6397,7 @@
       "default_calories": 463,
       "default_protein_g": 31,
       "default_fat_g": 17,
-      "default_carbs_g": null
+      "default_carbs_g": 50
     },
     {
       "name": "Spinach, Feta, Egg White Wrap, Milk & Banana from Starbucks",
@@ -6442,7 +6442,7 @@
           "cal_band": null,
           "calories": 560,
           "protein_g": 36,
-          "fat_g": null,
+          "fat_g": 16,
           "carbs_g": 68,
           "fiber_g": 0,
           "source": "BWS_Recipe_Book_200-800__Calorie_Fast_Food"
@@ -6450,7 +6450,7 @@
       ],
       "default_calories": 560,
       "default_protein_g": 36,
-      "default_fat_g": null,
+      "default_fat_g": 16,
       "default_carbs_g": 68
     },
     {
@@ -6521,7 +6521,7 @@
           "calories": 388,
           "protein_g": 25,
           "fat_g": 10,
-          "carbs_g": null,
+          "carbs_g": 55,
           "fiber_g": 7,
           "source": "CSMs_Lunch"
         },
@@ -6529,7 +6529,7 @@
           "cal_band": null,
           "calories": 492,
           "protein_g": 30,
-          "fat_g": null,
+          "fat_g": 14,
           "carbs_g": 69,
           "fiber_g": 11,
           "source": "CSMs_Lunch"
@@ -6548,7 +6548,7 @@
           "calories": 716,
           "protein_g": 45,
           "fat_g": 23,
-          "carbs_g": null,
+          "carbs_g": 91,
           "fiber_g": 18,
           "source": "CSMs_Lunch"
         }
@@ -6674,7 +6674,7 @@
           "cal_band": "100-200",
           "calories": 188,
           "protein_g": 13,
-          "fat_g": null,
+          "fat_g": 7,
           "carbs_g": 19,
           "fiber_g": 4,
           "source": "BWS_Meal_Plan_-_Males_Shred_V3_1900-2100 (1)"
@@ -6683,7 +6683,7 @@
           "cal_band": "100-200",
           "calories": 188,
           "protein_g": 13,
-          "fat_g": null,
+          "fat_g": 7,
           "carbs_g": 19,
           "fiber_g": 4,
           "source": "BWS_Meal_Plan_-_Males_Shred_V3_1900-2100"
@@ -6692,7 +6692,7 @@
           "cal_band": "100-200",
           "calories": 188,
           "protein_g": 13,
-          "fat_g": null,
+          "fat_g": 7,
           "carbs_g": 19,
           "fiber_g": 4,
           "source": "BWS_Meal_Plan_-_Males_Shred_V3_2100-2300"
@@ -6701,7 +6701,7 @@
           "cal_band": "100-200",
           "calories": 188,
           "protein_g": 13,
-          "fat_g": null,
+          "fat_g": 7,
           "carbs_g": 19,
           "fiber_g": 4,
           "source": "CSMs_Regular_Snacks"
@@ -6709,7 +6709,7 @@
       ],
       "default_calories": 188,
       "default_protein_g": 13,
-      "default_fat_g": null,
+      "default_fat_g": 7,
       "default_carbs_g": 19
     },
     {
@@ -6772,7 +6772,7 @@
           "cal_band": null,
           "calories": 526,
           "protein_g": 37,
-          "fat_g": null,
+          "fat_g": 15,
           "carbs_g": 60,
           "fiber_g": 13,
           "source": "CSMs_Breakfast"
@@ -6781,7 +6781,7 @@
           "cal_band": null,
           "calories": 708,
           "protein_g": 50,
-          "fat_g": null,
+          "fat_g": 23,
           "carbs_g": 74,
           "fiber_g": 17,
           "source": "CSMs_Breakfast"
@@ -6789,7 +6789,7 @@
       ],
       "default_calories": 708,
       "default_protein_g": 50,
-      "default_fat_g": null,
+      "default_fat_g": 23,
       "default_carbs_g": 74
     },
     {
@@ -6817,7 +6817,7 @@
           "cal_band": null,
           "calories": 829,
           "protein_g": 54,
-          "fat_g": null,
+          "fat_g": 27,
           "carbs_g": 103,
           "fiber_g": 13,
           "source": "CSMs_Dinner"
@@ -6825,7 +6825,7 @@
       ],
       "default_calories": 829,
       "default_protein_g": 54,
-      "default_fat_g": null,
+      "default_fat_g": 27,
       "default_carbs_g": 103
     },
     {
@@ -6853,7 +6853,7 @@
           "cal_band": null,
           "calories": 261,
           "protein_g": 20,
-          "fat_g": null,
+          "fat_g": 10,
           "carbs_g": 27,
           "fiber_g": 4,
           "source": "CSMs_Dinner"
@@ -6861,7 +6861,7 @@
       ],
       "default_calories": 261,
       "default_protein_g": 20,
-      "default_fat_g": null,
+      "default_fat_g": 10,
       "default_carbs_g": 27
     },
     {
@@ -6889,7 +6889,7 @@
           "cal_band": null,
           "calories": 328,
           "protein_g": 26,
-          "fat_g": null,
+          "fat_g": 13,
           "carbs_g": 32,
           "fiber_g": 4,
           "source": "CSMs_Dinner"
@@ -6897,7 +6897,7 @@
       ],
       "default_calories": 328,
       "default_protein_g": 26,
-      "default_fat_g": null,
+      "default_fat_g": 13,
       "default_carbs_g": 32
     },
     {
@@ -6925,7 +6925,7 @@
           "cal_band": null,
           "calories": 431,
           "protein_g": 33,
-          "fat_g": null,
+          "fat_g": 17,
           "carbs_g": 44,
           "fiber_g": 5,
           "source": "CSMs_Dinner"
@@ -6933,7 +6933,7 @@
       ],
       "default_calories": 431,
       "default_protein_g": 33,
-      "default_fat_g": null,
+      "default_fat_g": 17,
       "default_carbs_g": 44
     },
     {
@@ -6961,7 +6961,7 @@
           "cal_band": null,
           "calories": 579,
           "protein_g": 37,
-          "fat_g": null,
+          "fat_g": 18,
           "carbs_g": 74,
           "fiber_g": 9,
           "source": "CSMs_Dinner"
@@ -6969,7 +6969,7 @@
       ],
       "default_calories": 579,
       "default_protein_g": 37,
-      "default_fat_g": null,
+      "default_fat_g": 18,
       "default_carbs_g": 74
     },
     {
@@ -6997,7 +6997,7 @@
           "cal_band": null,
           "calories": 644,
           "protein_g": 43,
-          "fat_g": null,
+          "fat_g": 22,
           "carbs_g": 78,
           "fiber_g": 10,
           "source": "CSMs_Dinner"
@@ -7005,7 +7005,7 @@
       ],
       "default_calories": 644,
       "default_protein_g": 43,
-      "default_fat_g": null,
+      "default_fat_g": 22,
       "default_carbs_g": 78
     },
     {
@@ -7033,7 +7033,7 @@
           "cal_band": null,
           "calories": 755,
           "protein_g": 47,
-          "fat_g": null,
+          "fat_g": 23,
           "carbs_g": 97,
           "fiber_g": 12,
           "source": "CSMs_Dinner"
@@ -7041,7 +7041,7 @@
       ],
       "default_calories": 755,
       "default_protein_g": 47,
-      "default_fat_g": null,
+      "default_fat_g": 23,
       "default_carbs_g": 97
     },
     {
@@ -7156,7 +7156,7 @@
           "cal_band": null,
           "calories": 933,
           "protein_g": 63,
-          "fat_g": null,
+          "fat_g": 29,
           "carbs_g": 115,
           "fiber_g": 23,
           "source": "CSMs_Lunch"
@@ -7164,7 +7164,7 @@
       ],
       "default_calories": 933,
       "default_protein_g": 63,
-      "default_fat_g": null,
+      "default_fat_g": 29,
       "default_carbs_g": 115
     },
     {
@@ -7192,7 +7192,7 @@
           "calories": 295,
           "protein_g": 21,
           "fat_g": 8,
-          "carbs_g": null,
+          "carbs_g": 36,
           "fiber_g": 5,
           "source": "CSMs_Dinner"
         },
@@ -7201,7 +7201,7 @@
           "calories": 362,
           "protein_g": 25,
           "fat_g": 9,
-          "carbs_g": null,
+          "carbs_g": 46,
           "fiber_g": 7,
           "source": "CSMs_Dinner"
         }
@@ -7209,7 +7209,7 @@
       "default_calories": 362,
       "default_protein_g": 25,
       "default_fat_g": 9,
-      "default_carbs_g": null
+      "default_carbs_g": 46
     },
     {
       "name": "Tofu Veggie and Sweet Potato Scramble",
@@ -7547,7 +7547,7 @@
           "calories": 459,
           "protein_g": 32,
           "fat_g": 13,
-          "carbs_g": null,
+          "carbs_g": 51,
           "fiber_g": 0,
           "source": "CSMs_Breakfast"
         },
@@ -7564,7 +7564,7 @@
       "default_calories": 459,
       "default_protein_g": 32,
       "default_fat_g": 13,
-      "default_carbs_g": null
+      "default_carbs_g": 51
     },
     {
       "name": "Turkey Bacon Breakfast Sandwich with Fruit",
@@ -7591,7 +7591,7 @@
           "cal_band": "150-250",
           "calories": 320,
           "protein_g": 27,
-          "fat_g": null,
+          "fat_g": 10,
           "carbs_g": 39,
           "fiber_g": 10,
           "source": "CSMs_Breakfast"
@@ -7600,7 +7600,7 @@
           "cal_band": "250-350",
           "calories": 525,
           "protein_g": 37,
-          "fat_g": null,
+          "fat_g": 14,
           "carbs_g": 63,
           "fiber_g": 3,
           "source": "CSMs_Breakfast"
@@ -7608,7 +7608,7 @@
       ],
       "default_calories": 525,
       "default_protein_g": 37,
-      "default_fat_g": null,
+      "default_fat_g": 14,
       "default_carbs_g": 63
     },
     {
@@ -7655,7 +7655,7 @@
           "cal_band": null,
           "calories": 560,
           "protein_g": 36,
-          "fat_g": null,
+          "fat_g": 8,
           "carbs_g": 92,
           "fiber_g": 0,
           "source": "BWS_Recipe_Book_200-800__Calorie_Fast_Food"
@@ -7663,7 +7663,7 @@
       ],
       "default_calories": 560,
       "default_protein_g": 36,
-      "default_fat_g": null,
+      "default_fat_g": 8,
       "default_carbs_g": 92
     },
     {
@@ -7898,7 +7898,7 @@
           "cal_band": null,
           "calories": 255,
           "protein_g": 20,
-          "fat_g": null,
+          "fat_g": 9,
           "carbs_g": 29,
           "fiber_g": 8,
           "source": "CSMs_High_Protein_Snacks"
@@ -7906,7 +7906,7 @@
       ],
       "default_calories": 255,
       "default_protein_g": 20,
-      "default_fat_g": null,
+      "default_fat_g": 9,
       "default_carbs_g": 29
     },
     {
@@ -8049,7 +8049,7 @@
           "calories": 227,
           "protein_g": 22,
           "fat_g": 6,
-          "carbs_g": null,
+          "carbs_g": 22,
           "fiber_g": 5,
           "source": "CSMs_Breakfast"
         },
@@ -8092,8 +8092,8 @@
           "cal_band": "100-200",
           "calories": 403,
           "protein_g": 30,
-          "fat_g": null,
-          "carbs_g": null,
+          "fat_g": 12,
+          "carbs_g": 36,
           "fiber_g": 7,
           "source": "CSMs_Breakfast"
         },
@@ -8102,7 +8102,7 @@
           "calories": 567,
           "protein_g": 36,
           "fat_g": 15,
-          "carbs_g": null,
+          "carbs_g": 61,
           "fiber_g": 13,
           "source": "CSMs_Breakfast"
         },
@@ -8111,7 +8111,7 @@
           "calories": 685,
           "protein_g": 41,
           "fat_g": 20,
-          "carbs_g": null,
+          "carbs_g": 76,
           "fiber_g": 14,
           "source": "CSMs_Breakfast"
         },
@@ -8120,7 +8120,7 @@
           "calories": 794,
           "protein_g": 45,
           "fat_g": 21,
-          "carbs_g": null,
+          "carbs_g": 94,
           "fiber_g": 16,
           "source": "CSMs_Breakfast"
         },
@@ -8129,7 +8129,7 @@
           "calories": 923,
           "protein_g": 52,
           "fat_g": 26,
-          "carbs_g": null,
+          "carbs_g": 107,
           "fiber_g": 19,
           "source": "CSMs_Breakfast"
         }
@@ -8137,7 +8137,7 @@
       "default_calories": 685,
       "default_protein_g": 41,
       "default_fat_g": 20,
-      "default_carbs_g": null
+      "default_carbs_g": 76
     },
     {
       "name": "Winter Berry Smoothie",
@@ -8297,8 +8297,8 @@
           "cal_band": null,
           "calories": 206,
           "protein_g": 21,
-          "fat_g": null,
-          "carbs_g": null,
+          "fat_g": 9,
+          "carbs_g": 13,
           "fiber_g": 4,
           "source": "CSMs_Dinner"
         },
@@ -8307,7 +8307,7 @@
           "calories": 353,
           "protein_g": 28,
           "fat_g": 11,
-          "carbs_g": null,
+          "carbs_g": 42,
           "fiber_g": 8,
           "source": "CSMs_Dinner"
         },
@@ -8359,7 +8359,7 @@
           "cal_band": "100-200",
           "calories": 257,
           "protein_g": 23,
-          "fat_g": null,
+          "fat_g": 8,
           "carbs_g": 27,
           "fiber_g": 7,
           "source": "CSMs_Breakfast"
@@ -8368,7 +8368,7 @@
           "cal_band": "100-200",
           "calories": 366,
           "protein_g": 28,
-          "fat_g": null,
+          "fat_g": 10,
           "carbs_g": 45,
           "fiber_g": 10,
           "source": "CSMs_Breakfast"
@@ -8377,7 +8377,7 @@
           "cal_band": "100-200",
           "calories": 420,
           "protein_g": 34,
-          "fat_g": null,
+          "fat_g": 10,
           "carbs_g": 52,
           "fiber_g": 13,
           "source": "CSMs_Breakfast"
@@ -8394,7 +8394,7 @@
       ],
       "default_calories": 420,
       "default_protein_g": 34,
-      "default_fat_g": null,
+      "default_fat_g": 10,
       "default_carbs_g": 52
     },
     {
@@ -8448,14 +8448,14 @@
     "with_ingredients": 183,
     "with_instructions": 183,
     "by_category": {
-      "snack": 24,
-      "quick": 10,
-      "budget": 5,
-      "dinner": 38,
       "recipe": 17,
-      "breakfast": 44,
+      "quick": 10,
       "lunch": 28,
-      "plan": 17
+      "snack": 24,
+      "plan": 17,
+      "budget": 5,
+      "breakfast": 44,
+      "dinner": 38
     },
     "total_variants": 432
   }

@@ -131,3 +131,20 @@ added on top. Today asks once; the old budget stays until it's answered.
 
 Closed (v233): the body-fat calculator has a women's formula (adds hips). Hip-tab level-ups stay out of reach on
 purpose: Lean & Tone steps its hip moves up every 2 weeks (HIP_LADDER in build_lean_tone.py).
+
+## Third audit: Meals, home beginner plan, gym day, other programs, extras (v235, 2026-12-28)
+
+Fixed:
+- **BWS recipes:** 160 of 432 versions had no carbs and/or fat (tip text shared the row in the PDF dump). `extract_meals.py` reads them now; calories and protein were always right. Entries logged before v235 keep their old macros.
+- **Meals 7 days:** compared a 7-day total with 7× the target even when days weren't logged. Now a daily average over logged days (not today), listed by day.
+- **Budget:** Meals and Today's Cal box left out logged exercise; now they match Today's budget line.
+- **Wrong day:** Meals, Body and Move stayed on a past date when reopened. Opening a tab starts on today.
+- **Combos:** 0 for an ingredient logged the full amount; now it's left out.
+- **Check-ins:** a check-in weight didn't move the calorie target, and dropped that day's Body note.
+- **Gym day:** hip internal rotation was swapped for the abduction machine; follow-along video rows could be swapped. Neither is now.
+- **Tags:** Razor Curl is a hamstring move (was biceps); PJF's Towel Curl uses a cable. No bike at home → a walk, not a run.
+- **Calendar export** added events on rest days. **Stats** "7 days" counted 8.
+
+Checked, no problems: barcode/library/edit/undo, progress photos, all 26 programs open (gym toggle on and off), the home beginner plan's video links.
+
+Open: the BWS book's Subway Oven Roasted Chicken footlong lists 640 kcal, but its macros add up to about 450 (the book's own numbers).
