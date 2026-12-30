@@ -249,8 +249,11 @@ for k, extra in {
     'Side Plank with Top-Leg Raise': ['Single Leg Lateral Tilts'],
 }.items():
     ALTS[k] = ALTS[k] + [n for n in extra if n not in ALTS[k]]
-# v234: jump rope and ankle-weight options.
+# v234: jump rope and ankle-weight options. v236: Knees Over Toes (ATG) options.
+ALTS['Tib Raise'] = ['Knees-Over-Toes Calf Raise', 'Soleus Raise', 'Seated Banded Dorsiflexion']
 for n, keys in {
+    'ATG Split Squat': ['Bulgarian Split Squat', 'FFE Dumbbell Split Squats', 'FFE Floating Heel'],
+    'ATG Split Squat (Front Foot Elevated)': ['Bulgarian Split Squat', 'FFE Dumbbell Split Squats'],
     'Jump Rope Intervals': ['Sprint 10s/Jog 20s/Walk 40s', 'Zone 4 Workout'],
     'Ankle-Weight Standing Hip Flexion': ['Kettlebell Loaded Hip Flexor Lift', 'Banded Hip Flexion Using A Medicine Ball'],
     'Ankle-Weight Side-Lying Hip Adduction': ['90/90 Copenhagen', 'Copenhagen Straight Leg', 'Dynamic Copenhagen'],
@@ -403,14 +406,16 @@ def days(wk):
               notes='Side hip through its range, hips stacked. ' + ('' if p == 3 else 'Ankle weight on the working leg. ' + ANKLE_NOTE + ' ') + HIP_NOTE),
             r('Zone 4 Workout', f'{intervals} rounds', sets=1, rest=None, group='Treadmill finisher', notes='1 min hard, 1 min easy.'),
         ]},
-        {'focus': 'Day 4 · Conditioning + Glutes', 'warmup': PREP['lower'][p][:2], 'notes': notes + ['Treadmill first, then the band circuit 3 times through.'], 'exercises': [
+        {'focus': 'Day 4 · Conditioning + Glutes', 'warmup': PREP['lower'][p][:2] + ([{**w('Patrick Step', reps='10 each leg', notes='Knees Over Toes: knee slides over the toes, heel stays down. Low step.'), 'sets': 2}] if p == 3 else []), 'notes': notes + ['Treadmill first, then the band circuit 3 times through.'], 'exercises': [
             r('Zone 2 Low Impact', time=z2, sets=1, rest=None, group='Treadmill', notes='Incline walk or easy jog, conversational pace.'),
             r(pick('Banded Glute Bridge', 'Banded Bridge Hold Abductions', 'Single-Leg Hip Thrust Hold'), '15' if p == 1 else None,
               time=None if p == 1 else hold, sets=s, rest='0s', group='Band circuit', notes=None if p < 3 else 'Each leg.'),
             r('Mini Band Monster Walk', '10 each way', sets=s, rest='0s', group='Band circuit'),
             r('Banded Hip Flexion Using A Medicine Ball' if p == 3 else 'Kettlebell Loaded Hip Flexor Lift', '6 each leg' if p == 3 else '8 each leg', sets=s, rest='0s', group='Band circuit',
               notes='Hip flexor strength (Griffith): tall posture, lift without leaning back.'),
-            r('Band Pull-Aparts', '15', sets=s, rest='0s', group='Band circuit'),
+            # v236: Tib Raise took Band Pull-Aparts' place (the band circuit had no shin or ankle work; the three lifting days carry the pulling).
+            r('Tib Raise', '15-20', sets=s, rest='0s', group='Band circuit',
+              notes='Knees Over Toes: back on a wall, legs straight, toes up high, lower slowly. Feet further out = harder.'),
             r('Squat Hold' if p == 3 else 'Dumbbell Sumo Squat', None if p == 3 else '15', time=hold if p == 3 else None, sets=s, rest='60s', group='Band circuit'),
         ]},
     ]
@@ -445,10 +450,16 @@ WARMUP_POOL = [
 COOLDOWN_REPORT = []
 
 
+def session_work(day):
+    """What warm-ups and cooldowns are matched to. Tib Raise works the shins, but the taxonomy files it under calves:
+    counting it would add pogos and calf stretches the day doesn't need."""
+    return [x for x in day['exercises'] if x['name'] != 'Tib Raise']
+
+
 def add_cooldown(day, n):
     """PJF closes every session the same way: length-under-load holds, then 3 min of 7/11 breathing.
     The holds follow the day's work (session_prep.pick_cooldown)."""
-    holds, missing = pick_cooldown(lib, day['exercises'], COOLDOWN_POOL)
+    holds, missing = pick_cooldown(lib, session_work(day), COOLDOWN_POOL)
     COOLDOWN_REPORT.append((day['focus'], [h[0] for h in holds], missing))
     for name, t, note, _ in holds:
         day['exercises'].append(r(name, time=t, sets=1, rest=None, group='Cooldown', notes=note))
@@ -462,7 +473,7 @@ def add_cooldown(day, n):
 
 def match_warmup(day):
     """Griffith's prep stays; anything the day works hard that it doesn't reach gets a top-up move."""
-    moves, missing = fill_warmup(lib, day['exercises'], day.get('warmup') or [], WARMUP_POOL)
+    moves, missing = fill_warmup(lib, session_work(day), day.get('warmup') or [], WARMUP_POOL)
     for m in moves[len(day.get('warmup') or []):]:
         m.setdefault('time', None)
         m['sets'] = 2

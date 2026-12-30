@@ -84,3 +84,15 @@ usual review-file video search (their own channels first). The rest only where t
 - `python3 data/tag_exercises.py` → `node data/check_catalog.mjs` → generator `--sanity`.
 - They join warm-up pools and Swap lists (same pattern/level neighbours) automatically once tagged.
   Nothing replaces a plan's own moves unless you ask.
+
+## ATG, second pass (2026-12-30, v236)
+
+Ben Patrick's own long videos show most of his moves, so each one links to its second (frames checked):
+ATG Zero `Xy_MF9GA9k0`, 7-step mobility `omuAtS7zOa0`, 10 mobility exercises `3U22w013uQY`, foot and ankle `_2RZkfw6Y1g`,
+shoulder `GcpTEyAQHMg`. Added 12 moves (`data/build_coach_moves.py`); Tib Raise now plays his own demo.
+
+- **Already here under another name:** couch stretch = PJF's Hip Flexor/Quad Bridge (search alias added); Patrick Step =
+  Griffith's Poliquin Step Down.
+- **Not added (gear not at home):** sled, 45-degree back extension, QL extension, Garhammer raise, slant-board stretches,
+  seated calf and tib machines.
+- PJF rates soleus and calf work above tib raises, so Tib Raise has one small slot and the calf raise is its first swap.

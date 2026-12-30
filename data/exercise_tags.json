@@ -438,6 +438,129 @@
    "plane": "sagittal",
    "hip_focus": true
   },
+  "atg-atg-split-squat": {
+   "name": "ATG Split Squat",
+   "primary_muscle": "quads",
+   "muscles": [
+    "quads",
+    "glutes",
+    "hip_flexors",
+    "adductors"
+   ],
+   "pattern": "lunge_single_leg",
+   "role": "secondary",
+   "equipment": [
+    "dumbbell"
+   ],
+   "level": 3,
+   "unilateral": true,
+   "plane": "sagittal",
+   "hip_focus": true
+  },
+  "atg-atg-split-squat-front-foot-elevated": {
+   "name": "ATG Split Squat (Front Foot Elevated)",
+   "primary_muscle": "quads",
+   "muscles": [
+    "quads",
+    "hip_flexors",
+    "glutes"
+   ],
+   "pattern": "lunge_single_leg",
+   "role": "accessory",
+   "equipment": [
+    "box"
+   ],
+   "level": 1,
+   "unilateral": true,
+   "plane": "sagittal",
+   "hip_focus": true
+  },
+  "atg-big-toe-stretch": {
+   "name": "Big Toe Stretch",
+   "primary_muscle": "calves",
+   "muscles": [
+    "calves"
+   ],
+   "pattern": "mobility",
+   "role": "warmup",
+   "equipment": [
+    "bodyweight"
+   ],
+   "level": 1,
+   "unilateral": false,
+   "plane": "sagittal",
+   "hip_focus": false
+  },
+  "atg-butterfly-stretch": {
+   "name": "Butterfly Stretch",
+   "primary_muscle": "adductors",
+   "muscles": [
+    "adductors"
+   ],
+   "pattern": "mobility",
+   "role": "cooldown",
+   "equipment": [
+    "bodyweight"
+   ],
+   "level": 1,
+   "unilateral": false,
+   "plane": "frontal",
+   "hip_focus": true
+  },
+  "atg-elephant-walk": {
+   "name": "Elephant Walk",
+   "primary_muscle": "hamstrings",
+   "muscles": [
+    "hamstrings",
+    "calves",
+    "lower_back"
+   ],
+   "pattern": "mobility",
+   "role": "warmup",
+   "equipment": [
+    "bodyweight"
+   ],
+   "level": 1,
+   "unilateral": true,
+   "plane": "sagittal",
+   "hip_focus": true
+  },
+  "atg-knees-over-toes-calf-raise": {
+   "name": "Knees-Over-Toes Calf Raise",
+   "primary_muscle": "calves",
+   "muscles": [
+    "calves",
+    "quads"
+   ],
+   "pattern": "isolation_lower",
+   "role": "accessory",
+   "equipment": [
+    "box"
+   ],
+   "level": 2,
+   "unilateral": true,
+   "plane": "sagittal",
+   "hip_focus": false
+  },
+  "atg-l-sit-hold": {
+   "name": "L-Sit Hold",
+   "primary_muscle": "abs",
+   "muscles": [
+    "abs",
+    "hip_flexors",
+    "quads",
+    "triceps"
+   ],
+   "pattern": "flexion",
+   "role": "core",
+   "equipment": [
+    "bench"
+   ],
+   "level": 2,
+   "unilateral": false,
+   "plane": "sagittal",
+   "hip_focus": true
+  },
   "atg-patrick-step": {
    "name": "Patrick Step",
    "primary_muscle": "quads",
@@ -455,6 +578,79 @@
    "plane": "sagittal",
    "hip_focus": false
   },
+  "atg-piriformis-push-up": {
+   "name": "Piriformis Push-Up",
+   "primary_muscle": "glutes",
+   "muscles": [
+    "glutes",
+    "abductors"
+   ],
+   "pattern": "mobility",
+   "role": "warmup",
+   "equipment": [
+    "bodyweight"
+   ],
+   "level": 2,
+   "unilateral": true,
+   "plane": "transverse",
+   "hip_focus": true
+  },
+  "atg-powell-raise": {
+   "name": "Powell Raise",
+   "primary_muscle": "rear_delts",
+   "muscles": [
+    "rear_delts",
+    "upper_back"
+   ],
+   "pattern": "isolation_upper",
+   "role": "accessory",
+   "equipment": [
+    "dumbbell",
+    "bench"
+   ],
+   "level": 2,
+   "unilateral": true,
+   "plane": "transverse",
+   "hip_focus": false
+  },
+  "atg-seated-good-morning": {
+   "name": "Seated Good Morning",
+   "primary_muscle": "lower_back",
+   "muscles": [
+    "lower_back",
+    "adductors",
+    "glutes",
+    "hamstrings"
+   ],
+   "pattern": "hinge",
+   "role": "accessory",
+   "equipment": [
+    "dumbbell",
+    "bench"
+   ],
+   "level": 2,
+   "unilateral": false,
+   "plane": "sagittal",
+   "hip_focus": true
+  },
+  "atg-standing-pancake": {
+   "name": "Standing Pancake",
+   "primary_muscle": "adductors",
+   "muscles": [
+    "adductors",
+    "hamstrings",
+    "glutes"
+   ],
+   "pattern": "mobility",
+   "role": "accessory",
+   "equipment": [
+    "bodyweight"
+   ],
+   "level": 2,
+   "unilateral": false,
+   "plane": "sagittal",
+   "hip_focus": true
+  },
   "atg-tib-raise": {
    "name": "Tib Raise",
    "primary_muscle": "calves",
@@ -467,6 +663,24 @@
     "bodyweight"
    ],
    "level": 1,
+   "unilateral": false,
+   "plane": "sagittal",
+   "hip_focus": false
+  },
+  "atg-trap-3-raise": {
+   "name": "Trap-3 Raise",
+   "primary_muscle": "upper_back",
+   "muscles": [
+    "upper_back",
+    "rear_delts"
+   ],
+   "pattern": "isolation_upper",
+   "role": "accessory",
+   "equipment": [
+    "dumbbell",
+    "bench"
+   ],
+   "level": 2,
    "unilateral": false,
    "plane": "sagittal",
    "hip_focus": false

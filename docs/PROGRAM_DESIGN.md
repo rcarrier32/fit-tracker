@@ -495,6 +495,8 @@ Their work adds four habits, and their moves are in the catalog (`data/build_coa
    lunge reach, Copenhagen) because groin trouble comes from tissue that can't handle load, not "tightness".
 4. **Feet, ankles and shins count.** Banded dorsiflexion, tib raises and the Patrick step build the bottom of the chain
    the knees and hips sit on.
+   Lean & Tone (v236) has Tib Raises in Day 4's band circuit and the step-down (Patrick Step, the same move as Griffith's
+   Poliquin Step Down) in the lower-body warm-ups. The other ATG moves are swaps and generator options.
 
 Dosing as these coaches run it: slow and controlled, 5–8 each side, holds 20–30 s, CARs 3 slow circles each way.
 In plans, they're options in the same pools as everything else (no preference): the warm-up builder can pick the

@@ -3885,7 +3885,9 @@
       "sources": [
         "pjf"
       ],
-      "aliases": [],
+      "aliases": [
+        "Couch Stretch"
+      ],
       "fallback_search": "https://www.youtube.com/@PJFPerformance/search?query=Hip%20Flexor/Quad%20Bridge",
       "primary_muscle": "quads",
       "muscles": [
@@ -15255,7 +15257,7 @@
     {
       "id": "atg-tib-raise",
       "name": "Tib Raise",
-      "video_url": "https://youtu.be/pQcvW08rnAk",
+      "video_url": "https://youtu.be/Xy_MF9GA9k0?t=928",
       "sources": [
         "atg"
       ],
@@ -17115,6 +17117,388 @@
       "unilateral": true,
       "plane": "sagittal",
       "hip_focus": true
+    },
+    {
+      "id": "atg-atg-split-squat",
+      "name": "ATG Split Squat",
+      "video_url": "https://youtu.be/omuAtS7zOa0?t=506",
+      "sources": [
+        "atg"
+      ],
+      "aliases": [],
+      "fallback_search": "https://www.youtube.com/results?search_query=ATG+Split+Squat+form",
+      "video_own": true,
+      "cues": [
+        "Long split stance. Drive the front knee forward over the toes until the hamstring covers the calf, chest tall, back leg long.",
+        "Front heel stays down; the back knee stays just off the floor. Front foot on a box makes it easier, a hand on a chair easier still.",
+        "Work down to flat ground before adding dumbbells. 8-12 each side."
+      ],
+      "credit": "Ben Patrick (Knees Over Toes)",
+      "primary_muscle": "quads",
+      "muscles": [
+        "quads",
+        "glutes",
+        "hip_flexors",
+        "adductors"
+      ],
+      "pattern": "lunge_single_leg",
+      "role": "secondary",
+      "equipment": [
+        "dumbbell"
+      ],
+      "level": 3,
+      "unilateral": true,
+      "plane": "sagittal",
+      "hip_focus": true
+    },
+    {
+      "id": "atg-atg-split-squat-front-foot-elevated",
+      "name": "ATG Split Squat (Front Foot Elevated)",
+      "video_url": "https://youtu.be/Xy_MF9GA9k0?t=238",
+      "sources": [
+        "atg"
+      ],
+      "aliases": [],
+      "fallback_search": "https://www.youtube.com/results?search_query=ATG+Split+Squat+(Front+Foot+Elevated)+form",
+      "video_own": true,
+      "cues": [
+        "Front foot up on a sturdy chair, step or box. Glide the front knee over the toes while the back hip stretches.",
+        "Hold the bottom 5 s, come back up. Higher front foot = easier; use a hand for balance.",
+        "5 slow reps each side (his ATG Zero dose)."
+      ],
+      "credit": "Ben Patrick (Knees Over Toes)",
+      "primary_muscle": "quads",
+      "muscles": [
+        "quads",
+        "hip_flexors",
+        "glutes"
+      ],
+      "pattern": "lunge_single_leg",
+      "role": "accessory",
+      "equipment": [
+        "box"
+      ],
+      "level": 1,
+      "unilateral": true,
+      "plane": "sagittal",
+      "hip_focus": true
+    },
+    {
+      "id": "atg-seated-good-morning",
+      "name": "Seated Good Morning",
+      "video_url": "https://youtu.be/3U22w013uQY?t=266",
+      "sources": [
+        "atg"
+      ],
+      "aliases": [],
+      "fallback_search": "https://www.youtube.com/results?search_query=Seated+Good+Morning+form",
+      "video_own": true,
+      "cues": [
+        "Sit on the end of a bench, feet wide, dumbbells hanging between the legs.",
+        "Hinge forward with a flat back until the inner thighs stretch, then sit back up. No rounding.",
+        "New to it? No weight and a short range first. 8-10 slow reps."
+      ],
+      "credit": "Ben Patrick (Knees Over Toes)",
+      "primary_muscle": "lower_back",
+      "muscles": [
+        "lower_back",
+        "adductors",
+        "glutes",
+        "hamstrings"
+      ],
+      "pattern": "hinge",
+      "role": "accessory",
+      "equipment": [
+        "dumbbell",
+        "bench"
+      ],
+      "level": 2,
+      "unilateral": false,
+      "plane": "sagittal",
+      "hip_focus": true
+    },
+    {
+      "id": "atg-elephant-walk",
+      "name": "Elephant Walk",
+      "video_url": "https://youtu.be/Xy_MF9GA9k0?t=790",
+      "sources": [
+        "atg"
+      ],
+      "aliases": [],
+      "fallback_search": "https://www.youtube.com/results?search_query=Elephant+Walk+form",
+      "video_own": true,
+      "cues": [
+        "Fold forward, hands on the floor or a box, both knees bent.",
+        "Straighten one leg, then the other, like walking on the spot. Let the back round.",
+        "Higher hands = easier. 20 each leg."
+      ],
+      "credit": "Ben Patrick (Knees Over Toes)",
+      "primary_muscle": "hamstrings",
+      "muscles": [
+        "hamstrings",
+        "calves",
+        "lower_back"
+      ],
+      "pattern": "mobility",
+      "role": "warmup",
+      "equipment": [
+        "bodyweight"
+      ],
+      "level": 1,
+      "unilateral": true,
+      "plane": "sagittal",
+      "hip_focus": true
+    },
+    {
+      "id": "atg-piriformis-push-up",
+      "name": "Piriformis Push-Up",
+      "video_url": "https://youtu.be/Xy_MF9GA9k0?t=804",
+      "sources": [
+        "atg"
+      ],
+      "aliases": [],
+      "fallback_search": "https://www.youtube.com/results?search_query=Piriformis+Push-Up+form",
+      "video_own": true,
+      "cues": [
+        "Front shin across you on the floor, knee near 90 degrees, back leg long.",
+        "Lower your chest over the shin, then press the shin into the floor and push back up.",
+        "Move the chest from the knee side to the foot side. 10-20 each side."
+      ],
+      "credit": "Ben Patrick (Knees Over Toes)",
+      "primary_muscle": "glutes",
+      "muscles": [
+        "glutes",
+        "abductors"
+      ],
+      "pattern": "mobility",
+      "role": "warmup",
+      "equipment": [
+        "bodyweight"
+      ],
+      "level": 2,
+      "unilateral": true,
+      "plane": "transverse",
+      "hip_focus": true
+    },
+    {
+      "id": "atg-butterfly-stretch",
+      "name": "Butterfly Stretch",
+      "video_url": "https://youtu.be/omuAtS7zOa0?t=316",
+      "sources": [
+        "atg"
+      ],
+      "aliases": [],
+      "fallback_search": "https://www.youtube.com/results?search_query=Butterfly+Stretch+form",
+      "video_own": true,
+      "cues": [
+        "Sit against a wall, soles of the feet together, heels close.",
+        "Ease the knees toward the floor with your hands. Light weights on the knees: lift them with the groin, then relax.",
+        "30-60 s."
+      ],
+      "credit": "Ben Patrick (Knees Over Toes)",
+      "primary_muscle": "adductors",
+      "muscles": [
+        "adductors"
+      ],
+      "pattern": "mobility",
+      "role": "cooldown",
+      "equipment": [
+        "bodyweight"
+      ],
+      "level": 1,
+      "unilateral": false,
+      "plane": "frontal",
+      "hip_focus": true
+    },
+    {
+      "id": "atg-standing-pancake",
+      "name": "Standing Pancake",
+      "video_url": "https://youtu.be/3U22w013uQY?t=964",
+      "sources": [
+        "atg"
+      ],
+      "aliases": [],
+      "fallback_search": "https://www.youtube.com/results?search_query=Standing+Pancake+form",
+      "video_own": true,
+      "cues": [
+        "Stand wide, legs straight. Hinge down: hands to the floor first, then elbows, then head.",
+        "Come back up with the inner thighs and hips. Only as wide as you can control.",
+        "8-10 slow reps."
+      ],
+      "credit": "Ben Patrick (Knees Over Toes)",
+      "primary_muscle": "adductors",
+      "muscles": [
+        "adductors",
+        "hamstrings",
+        "glutes"
+      ],
+      "pattern": "mobility",
+      "role": "accessory",
+      "equipment": [
+        "bodyweight"
+      ],
+      "level": 2,
+      "unilateral": false,
+      "plane": "sagittal",
+      "hip_focus": true
+    },
+    {
+      "id": "atg-knees-over-toes-calf-raise",
+      "name": "Knees-Over-Toes Calf Raise",
+      "video_url": "https://youtu.be/_2RZkfw6Y1g?t=470",
+      "sources": [
+        "atg"
+      ],
+      "aliases": [],
+      "fallback_search": "https://www.youtube.com/results?search_query=Knees-Over-Toes+Calf+Raise+form",
+      "video_own": true,
+      "cues": [
+        "Ball of one foot on a step, knee bent forward over the toes, hand on a wall.",
+        "Keep the knee bent there and raise and lower the heel through the full range.",
+        "Trains the soleus, the deep calf that protects the Achilles. Less bend = easier; dumbbell to progress. 15-20 each side."
+      ],
+      "credit": "Ben Patrick (Knees Over Toes)",
+      "primary_muscle": "calves",
+      "muscles": [
+        "calves",
+        "quads"
+      ],
+      "pattern": "isolation_lower",
+      "role": "accessory",
+      "equipment": [
+        "box"
+      ],
+      "level": 2,
+      "unilateral": true,
+      "plane": "sagittal",
+      "hip_focus": false
+    },
+    {
+      "id": "atg-big-toe-stretch",
+      "name": "Big Toe Stretch",
+      "video_url": "https://youtu.be/omuAtS7zOa0?t=30",
+      "sources": [
+        "atg"
+      ],
+      "aliases": [],
+      "fallback_search": "https://www.youtube.com/results?search_query=Big+Toe+Stretch+form",
+      "video_own": true,
+      "cues": [
+        "Kneel with the toes tucked under. Sit back toward the heels, pressing through the big toes.",
+        "Lean forward onto your hands to ease it.",
+        "30-60 s."
+      ],
+      "credit": "Ben Patrick (Knees Over Toes)",
+      "primary_muscle": "calves",
+      "muscles": [
+        "calves"
+      ],
+      "pattern": "mobility",
+      "role": "warmup",
+      "equipment": [
+        "bodyweight"
+      ],
+      "level": 1,
+      "unilateral": false,
+      "plane": "sagittal",
+      "hip_focus": false
+    },
+    {
+      "id": "atg-l-sit-hold",
+      "name": "L-Sit Hold",
+      "video_url": "https://youtu.be/Xy_MF9GA9k0?t=422",
+      "sources": [
+        "atg"
+      ],
+      "aliases": [],
+      "fallback_search": "https://www.youtube.com/results?search_query=L-Sit+Hold+form",
+      "video_own": true,
+      "cues": [
+        "Sit on a chair or bench, hands beside the hips. Level 1: lift the feet.",
+        "Level 2: lift the hips too. Level 3: straighten the legs.",
+        "20 s at the level you can hold."
+      ],
+      "credit": "Ben Patrick (Knees Over Toes)",
+      "primary_muscle": "abs",
+      "muscles": [
+        "abs",
+        "hip_flexors",
+        "quads",
+        "triceps"
+      ],
+      "pattern": "flexion",
+      "role": "core",
+      "equipment": [
+        "bench"
+      ],
+      "level": 2,
+      "unilateral": false,
+      "plane": "sagittal",
+      "hip_focus": true
+    },
+    {
+      "id": "atg-powell-raise",
+      "name": "Powell Raise",
+      "video_url": "https://youtu.be/omuAtS7zOa0?t=948",
+      "sources": [
+        "atg"
+      ],
+      "aliases": [],
+      "fallback_search": "https://www.youtube.com/results?search_query=Powell+Raise+form",
+      "video_own": true,
+      "cues": [
+        "Chest against an incline bench, one light dumbbell. Let the arm hang across your body.",
+        "Raise it out to the side with a straight arm until it points up, then lower for 4 s.",
+        "Start near 5% of your bodyweight. 8 each arm."
+      ],
+      "credit": "Ben Patrick (Knees Over Toes)",
+      "primary_muscle": "rear_delts",
+      "muscles": [
+        "rear_delts",
+        "upper_back"
+      ],
+      "pattern": "isolation_upper",
+      "role": "accessory",
+      "equipment": [
+        "dumbbell",
+        "bench"
+      ],
+      "level": 2,
+      "unilateral": true,
+      "plane": "transverse",
+      "hip_focus": false
+    },
+    {
+      "id": "atg-trap-3-raise",
+      "name": "Trap-3 Raise",
+      "video_url": "https://youtu.be/GcpTEyAQHMg?t=398",
+      "sources": [
+        "atg"
+      ],
+      "aliases": [],
+      "fallback_search": "https://www.youtube.com/results?search_query=Trap-3+Raise+form",
+      "video_own": true,
+      "cues": [
+        "Chest on an incline bench, light dumbbells hanging.",
+        "Raise straight arms forward and out into a Y, lower for 4 s. No swinging.",
+        "Works the lower traps. Go light. 8 reps."
+      ],
+      "credit": "Ben Patrick (Knees Over Toes)",
+      "primary_muscle": "upper_back",
+      "muscles": [
+        "upper_back",
+        "rear_delts"
+      ],
+      "pattern": "isolation_upper",
+      "role": "accessory",
+      "equipment": [
+        "dumbbell",
+        "bench"
+      ],
+      "level": 2,
+      "unilateral": false,
+      "plane": "sagittal",
+      "hip_focus": false
     }
   ],
   "programs": {
@@ -58713,7 +59097,9 @@
                       "Heel Elevated Split Squat",
                       "Reverse Lunges",
                       "Front Foot Elevated Reverse Lunge",
-                      "FFE Rotational Split Squat"
+                      "FFE Rotational Split Squat",
+                      "ATG Split Squat",
+                      "ATG Split Squat (Front Foot Elevated)"
                     ]
                   },
                   {
@@ -59046,19 +59432,20 @@
                     ]
                   },
                   {
-                    "name": "Band Pull-Aparts",
+                    "name": "Tib Raise",
                     "round_group": "Band circuit",
                     "is_alternate": false,
                     "sets": 3,
-                    "reps": "15",
+                    "reps": "15-20",
                     "weight": null,
                     "distance": null,
                     "time": null,
                     "rest": "0s",
-                    "notes": null,
+                    "notes": "Knees Over Toes: back on a wall, legs straight, toes up high, lower slowly. Feet further out = harder.",
                     "alternates": [
-                      "Bent Over Dumbbell Face Pulls",
-                      "Band Pull Apart"
+                      "Knees-Over-Toes Calf Raise",
+                      "Soleus Raise",
+                      "Seated Banded Dorsiflexion"
                     ]
                   },
                   {
@@ -59079,7 +59466,23 @@
                     ]
                   },
                   {
-                    "name": "Lateral Lunge Length Under Load",
+                    "name": "Hip Flexor Length Under Load",
+                    "round_group": "Cooldown",
+                    "is_alternate": false,
+                    "sets": 1,
+                    "reps": null,
+                    "weight": null,
+                    "distance": null,
+                    "time": "45s",
+                    "rest": null,
+                    "notes": "Each side. Slow breaths, sink a little deeper each exhale. For today's hip flexors (Kettlebell Loaded Hip Flexor Lift).",
+                    "alternates": [
+                      "Half-Kneeling Hip Flexor Stretch",
+                      "Optional Static Stretch"
+                    ]
+                  },
+                  {
+                    "name": "Rotational RDL Length Under Load",
                     "round_group": "Cooldown",
                     "is_alternate": false,
                     "sets": 1,
@@ -59090,24 +59493,8 @@
                     "rest": null,
                     "notes": "Each side. For today's glutes (Banded Glute Bridge, Mini Band Monster Walk).",
                     "alternates": [
-                      "Optional Adductor Stretch Progressions",
-                      "Wide Stance Length Under Load"
-                    ]
-                  },
-                  {
-                    "name": "World's Greatest Stretch",
-                    "round_group": "Cooldown",
-                    "is_alternate": false,
-                    "sets": 1,
-                    "reps": null,
-                    "weight": null,
-                    "distance": null,
-                    "time": "30s",
-                    "rest": null,
-                    "notes": "Each side. For today's glutes (Banded Glute Bridge, Mini Band Monster Walk); hip flexors (Kettlebell Loaded Hip Flexor Lift); upper back (Band Pull-Aparts).",
-                    "alternates": [
-                      "Front Chain Stretch w/ Reach and Tu",
-                      "Wall Side T Spine Opener"
+                      "Optional Post Chain Stretch",
+                      "Hamstring Floss"
                     ]
                   },
                   {
@@ -59922,7 +60309,9 @@
                       "Heel Elevated Split Squat",
                       "Reverse Lunges",
                       "Front Foot Elevated Reverse Lunge",
-                      "FFE Rotational Split Squat"
+                      "FFE Rotational Split Squat",
+                      "ATG Split Squat",
+                      "ATG Split Squat (Front Foot Elevated)"
                     ]
                   },
                   {
@@ -60255,19 +60644,20 @@
                     ]
                   },
                   {
-                    "name": "Band Pull-Aparts",
+                    "name": "Tib Raise",
                     "round_group": "Band circuit",
                     "is_alternate": false,
                     "sets": 3,
-                    "reps": "15",
+                    "reps": "15-20",
                     "weight": null,
                     "distance": null,
                     "time": null,
                     "rest": "0s",
-                    "notes": null,
+                    "notes": "Knees Over Toes: back on a wall, legs straight, toes up high, lower slowly. Feet further out = harder.",
                     "alternates": [
-                      "Bent Over Dumbbell Face Pulls",
-                      "Band Pull Apart"
+                      "Knees-Over-Toes Calf Raise",
+                      "Soleus Raise",
+                      "Seated Banded Dorsiflexion"
                     ]
                   },
                   {
@@ -60288,7 +60678,23 @@
                     ]
                   },
                   {
-                    "name": "Lateral Lunge Length Under Load",
+                    "name": "Hip Flexor Length Under Load",
+                    "round_group": "Cooldown",
+                    "is_alternate": false,
+                    "sets": 1,
+                    "reps": null,
+                    "weight": null,
+                    "distance": null,
+                    "time": "45s",
+                    "rest": null,
+                    "notes": "Each side. Slow breaths, sink a little deeper each exhale. For today's hip flexors (Kettlebell Loaded Hip Flexor Lift).",
+                    "alternates": [
+                      "Half-Kneeling Hip Flexor Stretch",
+                      "Optional Static Stretch"
+                    ]
+                  },
+                  {
+                    "name": "Rotational RDL Length Under Load",
                     "round_group": "Cooldown",
                     "is_alternate": false,
                     "sets": 1,
@@ -60299,24 +60705,8 @@
                     "rest": null,
                     "notes": "Each side. For today's glutes (Banded Glute Bridge, Mini Band Monster Walk).",
                     "alternates": [
-                      "Optional Adductor Stretch Progressions",
-                      "Wide Stance Length Under Load"
-                    ]
-                  },
-                  {
-                    "name": "World's Greatest Stretch",
-                    "round_group": "Cooldown",
-                    "is_alternate": false,
-                    "sets": 1,
-                    "reps": null,
-                    "weight": null,
-                    "distance": null,
-                    "time": "30s",
-                    "rest": null,
-                    "notes": "Each side. For today's glutes (Banded Glute Bridge, Mini Band Monster Walk); hip flexors (Kettlebell Loaded Hip Flexor Lift); upper back (Band Pull-Aparts).",
-                    "alternates": [
-                      "Front Chain Stretch w/ Reach and Tu",
-                      "Wall Side T Spine Opener"
+                      "Optional Post Chain Stretch",
+                      "Hamstring Floss"
                     ]
                   },
                   {
@@ -61135,7 +61525,9 @@
                     "alternates": [
                       "Bulgarian Split Squat",
                       "FFE Floating Heel",
-                      "FFE Goblet Split Squat Isometric"
+                      "FFE Goblet Split Squat Isometric",
+                      "ATG Split Squat",
+                      "ATG Split Squat (Front Foot Elevated)"
                     ]
                   },
                   {
@@ -61471,19 +61863,20 @@
                     ]
                   },
                   {
-                    "name": "Band Pull-Aparts",
+                    "name": "Tib Raise",
                     "round_group": "Band circuit",
                     "is_alternate": false,
                     "sets": 3,
-                    "reps": "15",
+                    "reps": "15-20",
                     "weight": null,
                     "distance": null,
                     "time": null,
                     "rest": "0s",
-                    "notes": null,
+                    "notes": "Knees Over Toes: back on a wall, legs straight, toes up high, lower slowly. Feet further out = harder.",
                     "alternates": [
-                      "Bent Over Dumbbell Face Pulls",
-                      "Band Pull Apart"
+                      "Knees-Over-Toes Calf Raise",
+                      "Soleus Raise",
+                      "Seated Banded Dorsiflexion"
                     ]
                   },
                   {
@@ -61504,6 +61897,22 @@
                     ]
                   },
                   {
+                    "name": "Hip Flexor Length Under Load",
+                    "round_group": "Cooldown",
+                    "is_alternate": false,
+                    "sets": 1,
+                    "reps": null,
+                    "weight": null,
+                    "distance": null,
+                    "time": "45s",
+                    "rest": null,
+                    "notes": "Each side. Slow breaths, sink a little deeper each exhale. For today's hip flexors (Kettlebell Loaded Hip Flexor Lift).",
+                    "alternates": [
+                      "Half-Kneeling Hip Flexor Stretch",
+                      "Optional Static Stretch"
+                    ]
+                  },
+                  {
                     "name": "Lateral Lunge Length Under Load",
                     "round_group": "Cooldown",
                     "is_alternate": false,
@@ -61517,22 +61926,6 @@
                     "alternates": [
                       "Optional Adductor Stretch Progressions",
                       "Wide Stance Length Under Load"
-                    ]
-                  },
-                  {
-                    "name": "World's Greatest Stretch",
-                    "round_group": "Cooldown",
-                    "is_alternate": false,
-                    "sets": 1,
-                    "reps": null,
-                    "weight": null,
-                    "distance": null,
-                    "time": "30s",
-                    "rest": null,
-                    "notes": "Each side. For today's glutes (Banded Bridge Hold Abductions, Mini Band Monster Walk); hip flexors (Kettlebell Loaded Hip Flexor Lift); upper back (Band Pull-Aparts).",
-                    "alternates": [
-                      "Front Chain Stretch w/ Reach and Tu",
-                      "Wall Side T Spine Opener"
                     ]
                   },
                   {
@@ -62351,7 +62744,9 @@
                     "alternates": [
                       "Bulgarian Split Squat",
                       "FFE Floating Heel",
-                      "FFE Goblet Split Squat Isometric"
+                      "FFE Goblet Split Squat Isometric",
+                      "ATG Split Squat",
+                      "ATG Split Squat (Front Foot Elevated)"
                     ]
                   },
                   {
@@ -62687,19 +63082,20 @@
                     ]
                   },
                   {
-                    "name": "Band Pull-Aparts",
+                    "name": "Tib Raise",
                     "round_group": "Band circuit",
                     "is_alternate": false,
                     "sets": 3,
-                    "reps": "15",
+                    "reps": "15-20",
                     "weight": null,
                     "distance": null,
                     "time": null,
                     "rest": "0s",
-                    "notes": null,
+                    "notes": "Knees Over Toes: back on a wall, legs straight, toes up high, lower slowly. Feet further out = harder.",
                     "alternates": [
-                      "Bent Over Dumbbell Face Pulls",
-                      "Band Pull Apart"
+                      "Knees-Over-Toes Calf Raise",
+                      "Soleus Raise",
+                      "Seated Banded Dorsiflexion"
                     ]
                   },
                   {
@@ -62720,6 +63116,22 @@
                     ]
                   },
                   {
+                    "name": "Hip Flexor Length Under Load",
+                    "round_group": "Cooldown",
+                    "is_alternate": false,
+                    "sets": 1,
+                    "reps": null,
+                    "weight": null,
+                    "distance": null,
+                    "time": "45s",
+                    "rest": null,
+                    "notes": "Each side. Slow breaths, sink a little deeper each exhale. For today's hip flexors (Kettlebell Loaded Hip Flexor Lift).",
+                    "alternates": [
+                      "Half-Kneeling Hip Flexor Stretch",
+                      "Optional Static Stretch"
+                    ]
+                  },
+                  {
                     "name": "Lateral Lunge Length Under Load",
                     "round_group": "Cooldown",
                     "is_alternate": false,
@@ -62733,22 +63145,6 @@
                     "alternates": [
                       "Optional Adductor Stretch Progressions",
                       "Wide Stance Length Under Load"
-                    ]
-                  },
-                  {
-                    "name": "World's Greatest Stretch",
-                    "round_group": "Cooldown",
-                    "is_alternate": false,
-                    "sets": 1,
-                    "reps": null,
-                    "weight": null,
-                    "distance": null,
-                    "time": "30s",
-                    "rest": null,
-                    "notes": "Each side. For today's glutes (Banded Bridge Hold Abductions, Mini Band Monster Walk); hip flexors (Kettlebell Loaded Hip Flexor Lift); upper back (Band Pull-Aparts).",
-                    "alternates": [
-                      "Front Chain Stretch w/ Reach and Tu",
-                      "Wall Side T Spine Opener"
                     ]
                   },
                   {
@@ -63517,7 +63913,8 @@
                     "alternates": [
                       "FFE Dumbbell Split Squats",
                       "Dynamic Kettlebell Split Squat Drops",
-                      "Bulgarian Split Squat"
+                      "Bulgarian Split Squat",
+                      "ATG Split Squat"
                     ]
                   },
                   {
@@ -63778,17 +64175,10 @@
                     "sets": 2
                   },
                   {
-                    "name": "Poliquin Step Down",
-                    "reps": "8 each leg",
-                    "notes": "Wakes up the quads for Squat Hold.",
+                    "name": "Patrick Step",
+                    "reps": "10 each leg",
                     "time": null,
-                    "sets": 2
-                  },
-                  {
-                    "name": "Band Pull-Aparts",
-                    "reps": "15",
-                    "notes": "Wakes up the upper back for Band Pull-Aparts.",
-                    "time": null,
+                    "notes": "Knees Over Toes: knee slides over the toes, heel stays down. Low step.",
                     "sets": 2
                   }
                 ],
@@ -63865,19 +64255,20 @@
                     ]
                   },
                   {
-                    "name": "Band Pull-Aparts",
+                    "name": "Tib Raise",
                     "round_group": "Band circuit",
                     "is_alternate": false,
                     "sets": 3,
-                    "reps": "15",
+                    "reps": "15-20",
                     "weight": null,
                     "distance": null,
                     "time": null,
                     "rest": "0s",
-                    "notes": null,
+                    "notes": "Knees Over Toes: back on a wall, legs straight, toes up high, lower slowly. Feet further out = harder.",
                     "alternates": [
-                      "Bent Over Dumbbell Face Pulls",
-                      "Band Pull Apart"
+                      "Knees-Over-Toes Calf Raise",
+                      "Soleus Raise",
+                      "Seated Banded Dorsiflexion"
                     ]
                   },
                   {
@@ -63909,20 +64300,19 @@
                     "notes": "Each side. PJF's couch stretch: back knee down, foot up on the couch or bench. Level 1 = elbows resting on the couch or bench. Knee pain: use Hip Flexor Length Under Load instead. For today's quads (Squat Hold)."
                   },
                   {
-                    "name": "Wall Side T Spine Opener",
+                    "name": "Rotational RDL Length Under Load",
                     "round_group": "Cooldown",
                     "is_alternate": false,
                     "sets": 1,
                     "reps": null,
                     "weight": null,
                     "distance": null,
-                    "time": "30s",
+                    "time": "45s",
                     "rest": null,
-                    "notes": "Each side. PJF's open-book against the wall: thoracic rotation that opens the chest. For today's upper back (Band Pull-Aparts).",
+                    "notes": "Each side. For today's glutes (Single-Leg Hip Thrust Hold, Mini Band Monster Walk).",
                     "alternates": [
-                      "Half Kneeling Thoracic Rotations",
-                      "Wall Side T Spine Band Rotations",
-                      "T-Spine Wall Contour"
+                      "Optional Post Chain Stretch",
+                      "Hamstring Floss"
                     ]
                   },
                   {
@@ -64691,7 +65081,8 @@
                     "alternates": [
                       "FFE Dumbbell Split Squats",
                       "Dynamic Kettlebell Split Squat Drops",
-                      "Bulgarian Split Squat"
+                      "Bulgarian Split Squat",
+                      "ATG Split Squat"
                     ]
                   },
                   {
@@ -64952,17 +65343,10 @@
                     "sets": 2
                   },
                   {
-                    "name": "Poliquin Step Down",
-                    "reps": "8 each leg",
-                    "notes": "Wakes up the quads for Squat Hold.",
+                    "name": "Patrick Step",
+                    "reps": "10 each leg",
                     "time": null,
-                    "sets": 2
-                  },
-                  {
-                    "name": "Band Pull-Aparts",
-                    "reps": "15",
-                    "notes": "Wakes up the upper back for Band Pull-Aparts.",
-                    "time": null,
+                    "notes": "Knees Over Toes: knee slides over the toes, heel stays down. Low step.",
                     "sets": 2
                   }
                 ],
@@ -65039,19 +65423,20 @@
                     ]
                   },
                   {
-                    "name": "Band Pull-Aparts",
+                    "name": "Tib Raise",
                     "round_group": "Band circuit",
                     "is_alternate": false,
                     "sets": 2,
-                    "reps": "15",
+                    "reps": "15-20",
                     "weight": null,
                     "distance": null,
                     "time": null,
                     "rest": "0s",
-                    "notes": null,
+                    "notes": "Knees Over Toes: back on a wall, legs straight, toes up high, lower slowly. Feet further out = harder.",
                     "alternates": [
-                      "Bent Over Dumbbell Face Pulls",
-                      "Band Pull Apart"
+                      "Knees-Over-Toes Calf Raise",
+                      "Soleus Raise",
+                      "Seated Banded Dorsiflexion"
                     ]
                   },
                   {
@@ -65083,20 +65468,19 @@
                     "notes": "Each side. PJF's couch stretch: back knee down, foot up on the couch or bench. Level 1 = elbows resting on the couch or bench. Knee pain: use Hip Flexor Length Under Load instead. For today's quads (Squat Hold)."
                   },
                   {
-                    "name": "Wall Side T Spine Opener",
+                    "name": "Rotational RDL Length Under Load",
                     "round_group": "Cooldown",
                     "is_alternate": false,
                     "sets": 1,
                     "reps": null,
                     "weight": null,
                     "distance": null,
-                    "time": "30s",
+                    "time": "45s",
                     "rest": null,
-                    "notes": "Each side. PJF's open-book against the wall: thoracic rotation that opens the chest. For today's upper back (Band Pull-Aparts).",
+                    "notes": "Each side. For today's glutes (Single-Leg Hip Thrust Hold, Mini Band Monster Walk).",
                     "alternates": [
-                      "Half Kneeling Thoracic Rotations",
-                      "Wall Side T Spine Band Rotations",
-                      "T-Spine Wall Contour"
+                      "Optional Post Chain Stretch",
+                      "Hamstring Floss"
                     ]
                   },
                   {

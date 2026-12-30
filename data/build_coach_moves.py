@@ -20,6 +20,8 @@ lib = Library()
 PORTIA = 'Portia Mitchell (FramedFIT)'
 PROFORMANCE = 'Proformance'
 JAH = 'JAH Wellness'
+ATG = 'Ben Patrick (Knees Over Toes)'
+ATGV = lambda vid, t: f'https://youtu.be/{vid}?t={t}'   # his own long YouTube videos, from the move's second (frames checked 2026-12-30)
 REEL = lambda rid: f'https://www.facebook.com/reel/{rid}'
 # Her YouTube short of the hip-IR reel (FB 4146226679040642): same four moves, plays in the app.
 PF_IR = 'https://youtu.be/iQhEqtez11k'
@@ -130,6 +132,68 @@ MOVES = {
         'Stand on a low step on one leg. Slowly lower the other heel to the floor in front by letting the knee travel over the toes, then stand back up.',
         'Heel of the standing foot stays down. Start on a very low step.', '2 sets of 10-15 each side.'],
         T('quads', ['quads', 'glutes'], 'lunge_single_leg', 'accessory', ['box'], 1, hip_focus=False, progresses_by='variation')),
+
+    # More ATG (2026-12-30), all from his own videos: ATG Zero (Xy_MF9GA9k0), 7-step mobility routine (omuAtS7zOa0),
+    # 10 mobility exercises (3U22w013uQY), foot/ankle guide (_2RZkfw6Y1g), shoulder routine (GcpTEyAQHMg).
+    # Not added: his couch stretch (PJF's Hip Flexor/Quad Bridge is the same move) and machine/sled work.
+    'ATG Split Squat': ('atg', ATGV('omuAtS7zOa0', 506), ATG, [
+        'Long split stance. Drive the front knee forward over the toes until the hamstring covers the calf, chest tall, back leg long.',
+        'Front heel stays down; the back knee stays just off the floor. Front foot on a box makes it easier, a hand on a chair easier still.',
+        'Work down to flat ground before adding dumbbells. 8-12 each side.'],
+        T('quads', ['quads', 'glutes', 'hip_flexors', 'adductors'], 'lunge_single_leg', 'secondary', ['dumbbell'], 3, progresses_by='load')),
+    'ATG Split Squat (Front Foot Elevated)': ('atg', ATGV('Xy_MF9GA9k0', 238), ATG, [
+        'Front foot up on a sturdy chair, step or box. Glide the front knee over the toes while the back hip stretches.',
+        'Hold the bottom 5 s, come back up. Higher front foot = easier; use a hand for balance.',
+        '5 slow reps each side (his ATG Zero dose).'],
+        T('quads', ['quads', 'hip_flexors', 'glutes'], 'lunge_single_leg', 'accessory', ['box'], 1)),
+    'Seated Good Morning': ('atg', ATGV('3U22w013uQY', 266), ATG, [
+        'Sit on the end of a bench, feet wide, dumbbells hanging between the legs.',
+        'Hinge forward with a flat back until the inner thighs stretch, then sit back up. No rounding.',
+        'New to it? No weight and a short range first. 8-10 slow reps.'],
+        T('lower_back', ['lower_back', 'adductors', 'glutes', 'hamstrings'], 'hinge', 'accessory', ['dumbbell', 'bench'], 2, unilateral=False, progresses_by='load')),
+    'Elephant Walk': ('atg', ATGV('Xy_MF9GA9k0', 790), ATG, [
+        'Fold forward, hands on the floor or a box, both knees bent.',
+        'Straighten one leg, then the other, like walking on the spot. Let the back round.',
+        'Higher hands = easier. 20 each leg.'],
+        T('hamstrings', ['hamstrings', 'calves', 'lower_back'], 'mobility', 'warmup', ['bodyweight'], 1)),
+    'Piriformis Push-Up': ('atg', ATGV('Xy_MF9GA9k0', 804), ATG, [
+        'Front shin across you on the floor, knee near 90 degrees, back leg long.',
+        'Lower your chest over the shin, then press the shin into the floor and push back up.',
+        'Move the chest from the knee side to the foot side. 10-20 each side.'],
+        T('glutes', ['glutes', 'abductors'], 'mobility', 'warmup', ['bodyweight'], 2, plane='transverse')),
+    'Butterfly Stretch': ('atg', ATGV('omuAtS7zOa0', 316), ATG, [
+        'Sit against a wall, soles of the feet together, heels close.',
+        'Ease the knees toward the floor with your hands. Light weights on the knees: lift them with the groin, then relax.',
+        '30-60 s.'],
+        T('adductors', ['adductors'], 'mobility', 'cooldown', ['bodyweight'], 1, unilateral=False, plane='frontal')),
+    'Standing Pancake': ('atg', ATGV('3U22w013uQY', 964), ATG, [
+        'Stand wide, legs straight. Hinge down: hands to the floor first, then elbows, then head.',
+        'Come back up with the inner thighs and hips. Only as wide as you can control.',
+        '8-10 slow reps.'],
+        T('adductors', ['adductors', 'hamstrings', 'glutes'], 'mobility', 'accessory', ['bodyweight'], 2, unilateral=False)),
+    'Knees-Over-Toes Calf Raise': ('atg', ATGV('_2RZkfw6Y1g', 470), ATG, [
+        'Ball of one foot on a step, knee bent forward over the toes, hand on a wall.',
+        'Keep the knee bent there and raise and lower the heel through the full range.',
+        'Trains the soleus, the deep calf that protects the Achilles. Less bend = easier; dumbbell to progress. 15-20 each side.'],
+        T('calves', ['calves', 'quads'], 'isolation_lower', 'accessory', ['box'], 2, hip_focus=False, progresses_by='load')),
+    'Big Toe Stretch': ('atg', ATGV('omuAtS7zOa0', 30), ATG, [
+        'Kneel with the toes tucked under. Sit back toward the heels, pressing through the big toes.',
+        'Lean forward onto your hands to ease it.', '30-60 s.'],
+        T('calves', ['calves'], 'mobility', 'warmup', ['bodyweight'], 1, unilateral=False, hip_focus=False)),
+    'L-Sit Hold': ('atg', ATGV('Xy_MF9GA9k0', 422), ATG, [
+        'Sit on a chair or bench, hands beside the hips. Level 1: lift the feet.',
+        'Level 2: lift the hips too. Level 3: straighten the legs.', '20 s at the level you can hold.'],
+        T('abs', ['abs', 'hip_flexors', 'quads', 'triceps'], 'flexion', 'core', ['bench'], 2, unilateral=False)),
+    'Powell Raise': ('atg', ATGV('omuAtS7zOa0', 948), ATG, [
+        'Chest against an incline bench, one light dumbbell. Let the arm hang across your body.',
+        'Raise it out to the side with a straight arm until it points up, then lower for 4 s.',
+        'Start near 5% of your bodyweight. 8 each arm.'],
+        T('rear_delts', ['rear_delts', 'upper_back'], 'isolation_upper', 'accessory', ['dumbbell', 'bench'], 2, plane='transverse', hip_focus=False, progresses_by='load')),
+    'Trap-3 Raise': ('atg', ATGV('GcpTEyAQHMg', 398), ATG, [
+        'Chest on an incline bench, light dumbbells hanging.',
+        'Raise straight arms forward and out into a Y, lower for 4 s. No swinging.',
+        'Works the lower traps. Go light. 8 reps.'],
+        T('upper_back', ['upper_back', 'rear_delts'], 'isolation_upper', 'accessory', ['dumbbell', 'bench'], 2, unilateral=False, hip_focus=False, progresses_by='load')),
 
     # ── Proformance (a physical therapist; the user's saved reels, read frame by frame 2026-11-21) ──
     # Hip internal rotation, which she says is what usually limits tight, pinchy hips. Survey of her other
@@ -370,11 +434,11 @@ for name, (src, video, credit, cues, tags) in MOVES.items():
     e['credit'] = credit
 
 # Neither coach's own channel has a clean single-move demo, so: FRC-certified coaches for Spina's moves,
-# a physio for the tib raise, and Griffith (a provider) for the Patrick step. Picked 2026-11-14.
+# and Griffith (a provider) for the Patrick step. Picked 2026-11-14.
 YT = {
     'Hip CARs': 'https://youtu.be/NNMW_h-fzLg',              # The FARM with Dr. Beau Beard (FRC instructor)
     '90/90 Hip Lift-Offs': 'https://youtu.be/C3SY7eL0WUk',   # The Sustainable Training Method, "FRC 90/90 Hip IR Lift-offs"
-    'Tib Raise': 'https://youtu.be/pQcvW08rnAk',             # Physio Room Co, wall tib raise
+    'Tib Raise': ATGV('Xy_MF9GA9k0', 928),           # his own wall version (ATG Zero, step 8)
     'Patrick Step': 'https://youtu.be/XI4NdfD3Xfo',          # Vernon Griffith's Poliquin Step Down: the same move Patrick's step comes from
 }
 YT['Seated Leg Hurdle Lift-Overs'] = PF('InrgFXjTsTE', 11)   # Proformance's seated straddle lift-overs: same move, plays in-app
@@ -383,6 +447,11 @@ for name, url in YT.items():
     e['video_url'] = url
     e['video_own'] = True
     e.pop('video_standin', None)
+
+# His couch stretch is already in the app under PJF's name: let search find it.
+_c = lib.by_name['hip flexor/quad bridge']
+if 'Couch Stretch' not in _c['aliases']:
+    _c['aliases'].append('Couch Stretch')
 
 lib.save()
 print('added/updated', len(MOVES), 'coach moves')

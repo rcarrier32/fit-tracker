@@ -1501,6 +1501,8 @@ async function pickExerciseFromLibrary(allExercises, { filterMuscle = null, titl
         const filtered = (q ? pool.filter(e =>
           e.name.toLowerCase().includes(q) ||
           (e.aliases || []).some(a => a.toLowerCase().includes(q)) ||
+          (e.credit || '').toLowerCase().includes(q) ||            // the coach: "knees over toes"
+          (q === 'atg' && (e.sources || []).includes('atg')) ||
           (e.primary_muscle || '').includes(q) ||
           (e.category || '').toLowerCase().includes(q) ||
           (e.pattern || '').includes(q) ||
