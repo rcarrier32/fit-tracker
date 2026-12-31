@@ -1,7 +1,7 @@
 /**
  * Service worker — offline fallback for catalogs; app code always loads from network.
  */
-const CACHE = 'fit-tracker-v236';
+const CACHE = 'fit-tracker-v237';
 
 self.addEventListener('install', e => {
   self.skipWaiting(); // activate immediately so stale HTTP-cached JS gets bypassed on next reload
@@ -54,38 +54,67 @@ self.addEventListener('message', e => {
   if (e.data?.type === 'SKIP_WAITING') self.skipWaiting();
 });
 
+// Connected but dead wifi: a fetch neither answers nor fails, so "network first" used to wait forever
+// and the app sat on its opening logo. Every fetch with a saved copy now has a time limit.
+const NAV_WAIT_MS = 4000;    // the page itself
+const FILE_WAIT_MS = 6000;   // code and styles
+const DATA_WAIT_MS = 10000;  // catalogs (library.json is 2.6 MB)
+const SAVED_MODE_MS = 60000;
+// After one timeout, use saved copies straight away for a minute: the ~60 files load in chains, so
+// waiting on each would add up, and one source keeps the page and its code from the same release.
+let savedUntil = 0;
+
+/** Network first, saved copy when it fails or takes too long. A late answer still refreshes the saved copy. */
+async function networkFirst(e, { net = e.request, init, wait, saved, fresh = false }) {
+  const load = (async () => {
+    const res = await fetch(net, init);
+    if (!res.ok) return res;
+    const copy = res.clone();
+    await res.clone().arrayBuffer();   // headers can arrive and the rest stall, so wait for all of it
+    caches.open(CACHE).then(c => c.put(e.request, copy)).catch(() => {});
+    return res;
+  })();
+  e.waitUntil(load.catch(() => {}));
+
+  if (!fresh && Date.now() < savedUntil) {
+    const hit = await saved();
+    if (hit) return hit;
+  }
+  let timer;
+  const late = new Promise(r => { timer = setTimeout(r, wait, 'late'); });
+  try {
+    const first = await Promise.race([load, late]);
+    if (first !== 'late') { if (fresh) savedUntil = 0; return first; }
+    const hit = await saved();
+    if (!hit) return await load;       // nothing saved: keep waiting
+    savedUntil = Date.now() + SAVED_MODE_MS;
+    return hit;
+  } catch (err) {
+    const hit = await saved();
+    if (hit) return hit;
+    throw err;
+  } finally { clearTimeout(timer); }
+}
+
 self.addEventListener('fetch', e => {
   const url = new URL(e.request.url);
-  if (url.origin !== location.origin) return;
+  if (url.origin !== location.origin || e.request.method !== 'GET') return;
+  // Never saved: an old version number would fight the update checker.
+  if (url.pathname.endsWith('version.json')) return;
 
   // Navigations ("/" has no .html suffix, so the extension test below never catches it).
-  // Network-first, then the cached shell — without this the app cannot boot offline at all.
+  // Without a saved shell the app cannot boot offline at all.
   if (e.request.mode === 'navigate') {
-    e.respondWith(
-      fetch(e.request, { cache: 'no-store' })
-        .then(res => {
-          if (res.ok) {
-            const copy = res.clone();
-            caches.open(CACHE).then(c => c.put(e.request, copy)).catch(() => {});
-          }
-          return res;
-        })
-        .catch(() => caches.match(e.request)
-          .then(hit => hit || caches.match('./index.html'))
-          .then(hit => hit || Promise.reject(new Error('offline, no cached shell'))))
-    );
+    e.respondWith(networkFirst(e, {
+      init: { cache: 'no-store' }, wait: NAV_WAIT_MS,
+      fresh: url.searchParams.has('_fit'),   // "Update now" was tapped: always try the network
+      saved: async () => (await caches.match(e.request)) || caches.match('./index.html'),
+    }));
     return;
   }
 
-  // App shell + modules: network ALWAYS wins so stale code never serves (the v33 fix).
-  // The only change from "network only" is a cache fallback when the fetch itself fails —
-  // i.e. offline. Online behaviour is byte-identical to before: no-store, straight to network.
-  if (
-    url.pathname.endsWith('.js') ||
-    url.pathname.endsWith('.html') ||
-    url.pathname.endsWith('.css') ||
-    url.pathname.endsWith('version.json')
-  ) {
+  // App code: the network wins whenever it answers, so stale code never serves (the v33 fix).
+  if (/\.(js|html|css)$/.test(url.pathname)) {
     // GitHub Pages' CDN keeps a file for up to ~10 min after a deploy, so a new app.js could load
     // old views. Modules without their own ?v= are fetched with this build's number, so every file
     // comes from the same release (cached under the plain URL for offline).
@@ -94,35 +123,16 @@ self.addEventListener('fetch', e => {
       const u = new URL(url); u.searchParams.set('sv', CACHE.replace(/\D/g, ''));
       net = new Request(u.href, { credentials: e.request.credentials });
     }
-    e.respondWith(
-      fetch(net, { cache: 'no-store' })
-        .then(res => {
-          // Stash a copy for offline. version.json is deliberately excluded — serving a
-          // stale version number offline would fight the update checker.
-          if (res.ok && !url.pathname.endsWith('version.json')) {
-            const copy = res.clone();
-            caches.open(CACHE).then(c => c.put(e.request, copy)).catch(() => {});
-          }
-          return res;
-        })
-        .catch(() => caches.match(e.request)
-          // Offline right after an update: app.js?v=<new> isn't cached yet, the previous build's is.
-          .then(hit => hit || caches.match(e.request, { ignoreSearch: true }))
-          .then(hit => hit || Promise.reject(new Error('offline, not cached'))))
-    );
+    e.respondWith(networkFirst(e, {
+      net, init: { cache: 'no-store' }, wait: FILE_WAIT_MS,
+      // Right after an update app.js?v=<new> isn't saved yet, the previous build's is.
+      saved: async () => (await caches.match(e.request)) || caches.match(e.request, { ignoreSearch: true }),
+    }));
     return;
   }
 
-  // Data JSON: network-first, cache fallback for offline
+  // Data JSON
   if (url.pathname.endsWith('.json')) {
-    e.respondWith(
-      fetch(e.request).then(res => {
-        if (res.ok) {
-          const clone = res.clone();
-          caches.open(CACHE).then(c => c.put(e.request, clone));
-        }
-        return res;
-      }).catch(() => caches.match(e.request))
-    );
+    e.respondWith(networkFirst(e, { wait: DATA_WAIT_MS, saved: () => caches.match(e.request) }));
   }
 });
