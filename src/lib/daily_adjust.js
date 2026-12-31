@@ -53,7 +53,7 @@ export function yesterdayLoad(sessions, lookup, { skipProgram = 'daily_mobility'
   const sets = {}, by = {}, direct = {};
   let impact = 0, legSets = 0;
   for (const s of sessions) {
-    if (!s.done || s.skipped || s.program_id === skipProgram) continue;
+    if (s.skipped || s.program_id === skipProgram) continue;   // only ticked sets count below, finished or not
     for (const x of s.exercises || []) {
       const n = (x.sets || []).filter(st => st?.done).length;
       const e = lookup(x.name);

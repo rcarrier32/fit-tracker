@@ -7,7 +7,7 @@
  *   add the smallest weight step and aim for the bottom of the range. If that step is more than
  *   10% of the load (light dumbbells), aim for 2 more reps at the same weight first.
  * - Below the range on two sessions in a row at that weight: drop about 8% and rebuild.
- * - Back after 14+ days: start at about 90% of the last weight; with no weight, the same move at the bottom of the range.
+ * - Back after 14+ days: start at about 90% of the last weight (light dumbbells where that rounds back: same weight, stop short); with no weight, the same move at the bottom of the range.
  * - Otherwise: same weight, beat last time's reps.
  * - What was logged is the baseline, so a weight the person changed by hand carries forward.
  * - No load logged (bodyweight): every set at the top of the range → move to a harder version.
@@ -68,7 +68,9 @@ export function nextTarget({ history = [], target, sets = 3, equipment = [], tod
   }
   const step = weightStep(w, equipment);
   if (gap >= 14) {
-    return { weight: roundTo(w * 0.9, step), reps: lo, kind: 'back', note: `${gap} days since last time: start at about 90% and build back.` };
+    const back = Math.min(w, roundTo(w * 0.9, step));
+    return { weight: back, reps: lo, kind: 'back', note: back < w ? `${gap} days since last time: start at about 90% and build back.`
+      : `${gap} days since last time: same weight (the next one down is a big drop), but stop 2-3 reps short and build back.` };
   }
   const allHit = last.count >= sets && last.reps.length >= Math.min(sets, last.count) && last.reps.every(r => r >= hi);
   // Volume only where it's working (RP; the research report's volume rule): weight went up between the
@@ -82,14 +84,15 @@ export function nextTarget({ history = [], target, sets = 3, equipment = [], tod
     return { weight: w, reps: hi, kind: 'hold', note: `Every set hit ${hi}, but at RPE ${grind}: same weight until it feels easier.` };
   }
   if (allHit) {
-    if (step / w > 0.1) {
+    // ...first: once those 2 extra reps are there too, it's time for the jump.
+    if (step / w > 0.1 && !last.reps.every(r => r >= hi + 2)) {
       return { weight: w, reps: hi + 2, kind: 'reps', note: `Every set hit ${hi}. A ${step} lb jump is big at ${w} lb: aim for ${hi + 2} reps first.` };
     }
     // Learned (src/lib/learn.js): if you usually beat the top of the range by 2+, and did again, jump twice as far.
     if (profile?.progression?.overshoot_rate >= 0.3 && last.reps.every(r => r >= hi + 2) && (2 * step) / w <= 0.1) {
       return withSet({ weight: w + 2 * step, reps: lo, kind: 'up', note: `↑ ${2 * step} lb: you beat ${hi} on every set, as you often do.` });
     }
-    return withSet({ weight: w + step, reps: lo, kind: 'up', note: `↑ ${step} lb: every set hit ${hi} last time.` });
+    return withSet({ weight: w + step, reps: lo, kind: 'up', note: `↑ ${step} lb: every set hit ${Math.min(...last.reps) >= hi + 2 ? hi + 2 : hi} last time.` });
   }
   const under = (s) => { const x = working(s); return x && x.weight >= w && x.reps.some(r => r < lo); };
   if (under(history[0]) && under(history[1])) {

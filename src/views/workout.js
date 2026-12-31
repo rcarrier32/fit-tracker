@@ -1935,7 +1935,7 @@ export async function openProgressionChart(exName) {
   const all = await getAll('sessions');
   const weekBests = {};
   for (const s of all) {
-    if (!s.done || !s.date) continue;
+    if (s.skipped || !s.date) continue;   // ticked sets count even if Finish was never tapped
     for (const ex of (s.exercises || [])) {
       if (ex.name !== exName) continue;
       for (const set of (ex.sets || [])) {
@@ -2000,10 +2000,13 @@ export async function openProgressionChart(exName) {
 async function buildPrevReference(programId, currentSessionId, todayStr) {
   const all = await getAll('sessions');
 
-  // All-time best e1RM per exercise across every completed session (all programs)
+  // Ticked sets are history whether or not Finish was tapped: a workout left open still happened, and
+  // skipping it told you "41 days since last time" for lifts done three days ago.
+
+  // All-time best e1RM per exercise across every session (all programs)
   const bestE1RM = {};
   for (const s of all) {
-    if (!s.done || s.id === currentSessionId) continue;
+    if (s.skipped || s.id === currentSessionId) continue;
     for (const ex of (s.exercises || [])) {
       for (const set of (ex.sets || [])) {
         if (!set?.done || !set.weight || !set.reps) continue;
@@ -2015,17 +2018,17 @@ async function buildPrevReference(programId, currentSessionId, todayStr) {
 
   // Most recent same-program sets per exercise (for the "Last: …" reference display)
   const past = all
-    .filter(s => s.program_id === programId && s.id !== currentSessionId && s.date < todayStr && s.done && !s.skipped)
-    .sort((a, b) => b.date.localeCompare(a.date));
+    .filter(s => s.program_id === programId && s.id !== currentSessionId && s.date < todayStr && !s.skipped)
+    .sort((a, b) => b.date.localeCompare(a.date) || (b.id || 0) - (a.id || 0));
 
   // Every program's sessions, newest first, up to 3 per exercise: what the next-session targets
   // (src/lib/adapt.js) work from. The same lift logged in another plan still counts.
   const history = {};
-  const allDone = all.filter(s => s.id !== currentSessionId && s.date < todayStr && s.done && !s.skipped)
-    .sort((a, b) => b.date.localeCompare(a.date));
+  const allLogged = all.filter(s => s.id !== currentSessionId && s.date < todayStr && !s.skipped)
+    .sort((a, b) => b.date.localeCompare(a.date) || (b.id || 0) - (a.id || 0));
   _notes = {};
-  for (const s of allDone) for (const ex of (s.exercises || [])) if (ex.user_note && !(ex.name in _notes)) _notes[ex.name] = ex.user_note;
-  for (const s of allDone) for (const ex of (s.exercises || [])) {
+  for (const s of allLogged) for (const ex of (s.exercises || [])) if (ex.user_note && !(ex.name in _notes)) _notes[ex.name] = ex.user_note;
+  for (const s of allLogged) for (const ex of (s.exercises || [])) {
     const sets = (ex.sets || []).filter(st => st?.done && st.reps);
     if (!sets.length) continue;
     const h = (history[ex.name] ||= []);
@@ -2076,7 +2079,13 @@ function targetFor(ex, lookup) {
   const loaded = (lookup?.equipment || []).some(q => ['dumbbell', 'kettlebell', 'barbell', 'cable', 'machine', 'smith', 'trap_bar', 'landmine'].includes(q));
   const past = _history[ex.name] || [];
   // Logged, but never with a weight: a weighted move still needs its first one.
-  if (!range || !loaded || past.some(h => working0(h))) return t;
+  // Done without a weight last time (forgotten, or on purpose): say what the last logged one was.
+  const lastW = past.find(h => working0(h));
+  if (range && loaded && lastW && lastW !== past[0]) {
+    const when = new Date(lastW.date + 'T12:00').toLocaleDateString(undefined, { month: 'short', day: 'numeric' });
+    return { weight: null, reps: t?.reps ?? range[0], kind: 'hold', note: `No weight logged last time. On ${when} you used ${working0(lastW)} lb.` };
+  }
+  if (!range || !loaded || lastW) return t;
   const [lo, hi] = range;
   if (past.length) return { weight: null, reps: lo, kind: 'start', note: `No weight logged yet: pick one you could lift about ${hi + 2} times.` };
   const was = ex.orig_name && working0(_history[ex.orig_name]?.[0]);

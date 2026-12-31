@@ -87,10 +87,10 @@ async function computeWeeklySummary() {
   // Best e1RM per exercise from all sessions before last week
   const priorBest = {};
   for (const s of allSessions) {
-    if (!s.done || s.date >= startStr) continue;
+    if (s.skipped || s.date >= startStr) continue;
     for (const ex of (s.exercises || [])) {
       for (const set of (ex.sets || [])) {
-        if (!set?.weight || !set?.reps) continue;
+        if (!set?.done || !set.weight || !set.reps) continue;
         const e = rpeE1RM(set.weight, set.reps, set.rpe);
         if (e > (priorBest[ex.name] ?? 0)) priorBest[ex.name] = e;
       }

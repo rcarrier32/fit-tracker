@@ -91,6 +91,10 @@ export async function loadLocalVideos() {
       sources = old ? { [old.source || 'pjf']: old } : {};
       if (old) await pref('local_sources', sources);
     }
+    else if (await pref('local_videos')) {       // its copy is in local_sources: drop the old one (half of every backup)
+      const old = await pref('local_videos');
+      if (JSON.stringify(sources[old.source || 'pjf']) === JSON.stringify(old)) await pref('local_videos', null);
+    }
     index({ ...sources, ...(await bundled()) });
   } catch { /* storage unavailable: no local videos */ }
   await loadClips();

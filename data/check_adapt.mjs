@@ -29,6 +29,9 @@ eq('one set short → hold, beat it',
 eq('light dumbbells: jump too big → reps first',
   pick(nextTarget({ history: [at('2026-11-07', s([20, 15], [20, 15], [20, 15]))], target: '12-15', sets: 3, equipment: ['dumbbell'], today })),
   { weight: 20, reps: 17, kind: 'reps' });
+eq('light dumbbells: the 2 extra reps are there → go up',
+  pick(nextTarget({ history: [at('2026-11-07', s([20, 17], [20, 17], [20, 17]))], target: '12-15', sets: 3, equipment: ['dumbbell'], today })),
+  { weight: 25, reps: 12, kind: 'up' });
 eq('small dumbbells step 2.5',
   pick(nextTarget({ history: [at('2026-11-07', s([10, 12], [10, 12]))], target: '10-12', sets: 2, equipment: ['dumbbell'], today })),
   { weight: 10, reps: 14, kind: 'reps' });
@@ -41,6 +44,8 @@ eq('under range once → hold',
 eq('two weeks off → 90%',
   pick(nextTarget({ history: [at('2026-10-20', s([200, 8], [200, 8]))], target: '6-8', sets: 2, equipment: ['barbell'], today })),
   { weight: 180, reps: 6, kind: 'back' });
+const light = nextTarget({ history: [at('2026-10-20', s([15, 12], [15, 12]))], target: '10', sets: 2, equipment: ['dumbbell'], today });
+eq('two weeks off, light dumbbell → same weight, and the note says so', [light.weight, /same weight/.test(light.note), /90%/.test(light.note)], [15, true, false]);
 eq('fewer sets than prescribed → no weight jump',
   pick(nextTarget({ history: [at('2026-11-07', s([100, 10], [100, 10]))], target: '8-10', sets: 3, equipment: ['barbell'], today })).kind,
   'hold');

@@ -366,7 +366,7 @@ export async function renderHip(app) {
     // Hip strength lives in the workouts, so a PT needs those too.
     const lifted = {}, liftDays = new Set();
     for (const s of allSessions) {
-      if (!s.done || s.skipped) continue;
+      if (s.skipped) continue;
       const names = new Set((s.exercises || []).filter(e => hipNameSet.has(String(e.name).toLowerCase()) && (e.sets || []).some(st => st?.done)).map(e => e.name));
       for (const n of names) lifted[n] = (lifted[n] || 0) + 1;
       if (names.size) liftDays.add(s.date);
