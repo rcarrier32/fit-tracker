@@ -20,7 +20,7 @@ import { profile, actualTdee, DAY_LEVELS, LOW_TARGET } from '../lib/tdee.js';
 import { navigate, openSheet, toast } from '../app.js';
 import { openScheduleEditor, todaysWorkout, dailyWorkout, DAILY_ID, selectSingleProgram, positionLabel, programName, catchUpOffer, setCatchUp } from './schedule.js';
 import { dailyStreak, activeStreak, dailyState, rowTarget, prevDay } from '../lib/daily_card.js';
-import { yesterdayLoad, adjustDaily, soreFromNotes, helpedMoves, isGameLabel, prepForTomorrow } from '../lib/daily_adjust.js';
+import { yesterdayLoad, adjustDaily, soreFromNotes, helpedMoves, isGameLabel, prepForTomorrow, warmupSwitchHtml, PJF_WARMUP } from '../lib/daily_adjust.js';
 import { buildIcs } from '../lib/calendar.js';
 import { learnProfile } from '../lib/learn.js';
 import { getAllPrograms } from '../lib/static_data.js';
@@ -402,6 +402,17 @@ export async function renderHome(app) {
   const workoutDoneToday = isWorkoutDoneToday(today_w, todaysSessions);
   // A workout still to do today: the hip warm-up goes first, above it (the hip plan says to warm up before any lift).
   const hipInWorkout = !!hip && today_w.type === 'program';
+  // Usual or PJF dynamic warm-up, picked here because Start goes straight into the first move (v241).
+  if (today_w.type === 'program' && today_w.program && !workoutDoneToday && today_w.program.id !== DAILY_ID && today_w.program.source !== 'PJF') {
+    const p = today_w.program;
+    const day = today_w.day_index != null ? p.days?.[today_w.day_index]
+      : p.weeks?.find(w => w.week_num === today_w.week)?.days?.find(d => d.day_num === today_w.day);
+    if ((hipInWorkout || day?.warmup?.length) && day?.exercises?.length && !day.exercises.some(x => x.name === PJF_WARMUP)) {
+      const pick = await pref('warmup_pick');
+      today_w.pjfWarmup = pick?.date === today() ? !!pick.pjf
+        : todaysSessions.some(x => x.program_id === p.id && !x.done && x.pjf_warmup);
+    }
+  }
   const trainStreak = activeStreak(await getAll('sessions'), today());
   const game = today_w.type === 'tag' && today_w.tag === 'Basketball' ? await gameOn() : null;   // the workout starts with the hip warm-up
   // Didn't play: the free day can be the next workout, whether or not a day was missed this week.
@@ -570,6 +581,12 @@ export async function renderHome(app) {
     }
     navigate('workout');
   };
+  app.querySelector('[data-warmup-switch]')?.addEventListener('click', async (e) => {
+    const b = e.target.closest('[data-pjf]');
+    if (!b) return;
+    await pref('warmup_pick', { date: today(), pjf: !!b.dataset.pjf });
+    app.querySelectorAll('[data-pjf]').forEach(x => { x.classList.toggle('accent', x === b); x.setAttribute('aria-pressed', x === b); });
+  });
   app.querySelectorAll('[data-day-level]').forEach(b => b.onclick = async () => {
     const next = { ...((await pref('profile')) || {}), day_level: b.dataset.dayLevel };
     await pref('profile', next);
@@ -866,11 +883,12 @@ function renderTodayBody(today_w, schedule, workoutDoneToday = false, hipFirst =
     const extra = mw ? (p.weeks?.find(w => w.week_num === today_w.week)?.days?.find(d => d.day_num === mw.add_day)?.exercises || [])
       .filter(e => mw.add_groups.includes(e.round_group)) : [];
     const moves = [...(day?.exercises || []), ...extra].filter(e => !e.is_alternate && !isHeaderRow(e.name)).length;
-    const line = [p.program_name || p.name || p.id, extra.length ? `+ Day ${mw.add_day}'s ${mw.add_groups.join(', ').toLowerCase()}` : '', moves ? `${moves} moves` : '', hipFirst ? 'hip + plan warm-up' : ''].filter(Boolean).join(' · ');
+    const line = [p.program_name || p.name || p.id, extra.length ? `+ Day ${mw.add_day}'s ${mw.add_groups.join(', ').toLowerCase()}` : '', moves ? `${moves} moves` : '', hipFirst && today_w.pjfWarmup == null ? 'hip + plan warm-up' : ''].filter(Boolean).join(' · ');
     return `
       <div style="font-size:17px;font-weight:600;margin-top:6px">${escH(title)}${workoutDoneToday ? ' ✓' : ''}</div>
       <div class="muted" style="font-size:12px">${escH(line)}</div>
       ${today_w.away && !workoutDoneToday ? `<div style="font-size:12px;margin-top:6px;color:var(--accent)">👋 Welcome back: ${today_w.away} days off. Go about 10% lighter today and stop 2-3 reps short; you'll be back to full in a session or two.</div>` : ''}
+      ${today_w.pjfWarmup != null ? warmupSwitchHtml(today_w.pjfWarmup) : ''}
       <div class="btn-row" style="margin-top:10px;margin-bottom:0">
         <button class="btn" data-action="start-workout" style="flex:2">${workoutDoneToday ? 'View workout' : 'Start workout'}</button>
         <button class="btn ghost" data-action="schedule" style="flex:1">Edit week</button>

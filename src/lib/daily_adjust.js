@@ -351,6 +351,13 @@ export function mergeHipWarmup(hipRows, planRows = [], cooldown = []) {
   return { rows: [...head, ...plan], cooldownCovers, dropped };
 }
 
+/** Usual or PJF dynamic: the same small switch on Today's workout card and the Lift page (v241). */
+export function warmupSwitchHtml(pjf) {
+  return `<div data-warmup-switch role="group" aria-label="Warm-up" style="display:flex;align-items:center;gap:6px;margin:10px 0 0">
+    <span class="muted" style="font-size:13px;margin-right:2px">Warm-up</span>${[['', 'Usual'], ['1', 'PJF dynamic']].map(([v, label]) =>
+    `<button class="pill ${!!pjf === !!v ? 'accent' : ''}" data-pjf="${v}" aria-pressed="${!!pjf === !!v}" style="flex:1;cursor:pointer;padding:9px 8px;font-size:14px">${label}</button>`).join('')}</div>`;
+}
+
 /** PJF's follow-along warm-up from Fat Don't Fly (v234), with the hip warm-up moves its video already does. */
 export const PJF_WARMUP = 'Dynamic Warm Up 2';
 const PJF_COVERS = ['wu-walk', 'wu-pelvic-tilt', 'wu-half-kneel-flexor', 'wu-hamstring', 'wu-adductor-rock'];
