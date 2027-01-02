@@ -602,8 +602,11 @@ export async function renderWorkout(app, { keepRest = false } = {}) {
     <button class="btn ghost" id="short-day" style="margin:4px 0;font-size:13px">${session.short
       ? `↺ Back to the full workout (${session.short.removed.length} moves set aside)` : '⏱ Short on time? Keep the main lifts, 2 sets each'}</button>` : ''}
     ${canPjfWarmup && !bandDay && !session.done ? `
-    <button class="btn ghost" id="pjf-warmup" style="margin:4px 0;font-size:13px">${session.pjf_warmup
-      ? '↺ Back to the usual warm-up' : '🏃 PJF dynamic warm-up today (karaokes, marches, 6 min video)'}</button>` : ''}
+    <div class="group-label" style="margin-top:12px">Warm-up for today</div>
+    <div id="warmup-choice" role="group" aria-label="Warm-up for today" style="display:flex;gap:8px;margin:6px 0">${[['', '🚶 Usual'], ['1', '🏃 PJF dynamic']].map(([v, label]) => {
+      const on = !!session.pjf_warmup === !!v;
+      return `<button class="pill ${on ? 'accent' : ''}" data-pjf="${v}" aria-pressed="${on}" style="flex:1;cursor:pointer;padding:10px 8px;font-size:14px">${on ? '✓ ' : ''}${label}</button>`;
+    }).join('')}</div>` : ''}
     ${warmup ? _warmupBlockHtml(warmup, exMap) : ''}
     ${warmup ? '<div class="group-label" style="margin-top:14px">💪 Workout</div>' : ''}
     <div id="exercises"></div>
@@ -1147,6 +1150,14 @@ export async function renderWorkout(app, { keepRest = false } = {}) {
     });
   }
 
+  /** Today's warm-up: PJF's dynamic one or the usual. `restart` reopens the flow at its first move. */
+  async function setPjfWarmup(on, restart = false) {
+    session.pjf_warmup = on || undefined;
+    await saveSession(session);
+    if (restart) try { sessionStorage.setItem('lift-autostart', '1'); } catch { /* private mode */ }
+    renderWorkout(app, { keepRest: true });
+  }
+
   function openStep(k) {
     const st = steps[k];
     if (!st) return;
@@ -1180,6 +1191,10 @@ export async function renderWorkout(app, { keepRest = false } = {}) {
           save: async (arr) => { try { sessionStorage.setItem(setsKey, JSON.stringify(arr)); } catch { /* private mode */ } },
         },
         menu: [{ label: '🔄 Swap', onClick: (close) => { _noRefresh = true; close(false); openWarmupSwap(w); } }],
+        // Today's Start button opens this screen directly, past the Lift page's warm-up choice.
+        actions: k === 0 && canPjfWarmup && !bandDay && !session.done ? [{
+          label: session.pjf_warmup ? '🚶 Do the usual warm-up instead' : '🏃 Do PJF dynamic instead (6 min video, karaokes, marches)',
+          onClick: (close) => { _noRefresh = true; close(false); setPjfWarmup(!session.pjf_warmup, true); } }] : [],
         isDone: () => wuDone(w.name),
         setDone: async (v) => {
           try { sessionStorage.setItem(wuKey(w.name), v ? '1' : '0'); } catch { /* private mode */ }
@@ -1274,10 +1289,9 @@ export async function renderWorkout(app, { keepRest = false } = {}) {
     }
   }
   // 🏋 Gym today (src/lib/gym_swap.js): swap home stand-ins for better gym versions, or put the plan back.
-  app.querySelector('#pjf-warmup')?.addEventListener('click', async () => {
-    session.pjf_warmup = session.pjf_warmup ? undefined : true;
-    await saveSession(session);
-    renderWorkout(app, { keepRest: true });
+  app.querySelector('#warmup-choice')?.addEventListener('click', (e) => {
+    const b = e.target.closest('[data-pjf]');
+    if (b && !!b.dataset.pjf !== !!session.pjf_warmup) setPjfWarmup(!!b.dataset.pjf);
   });
   app.querySelector('#gym-toggle')?.addEventListener('click', async () => {
     const on = !session.gym_day;
